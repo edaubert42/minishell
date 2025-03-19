@@ -1,0 +1,24 @@
+# Fichiers compilés
+*.o
+*.out
+minishell
+
+# Fichiers temporaires
+*~
+.*.swp
+.DS_Store
+
+# Dossiers de build
+/obj/
+/bin/
+
+# Fichiers de configuration de l'IDE
+.vscode/
+.idea/
+
+# Fichiers de dépendances
+/libft/*.o
+
+# Autres fichiers à ignorer
+.env
+*.dSYM/
