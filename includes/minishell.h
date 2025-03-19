@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/18 21:07:23 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/19 17:48:44 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,14 @@ typedef enum type
 	NONE,
 	ARG,
 	PIPE,
-	FILE_IN,
-	FILE_OUT,
-	HERE_DOC,
-	FILE_OUT_SUR,
-	OPEN_FILE,
-	LIMITOR,
-	EXIT_FILE,
-	EXIT_FILE_RET,
+	REDIR_IN,
+	REDIR_OUT,
+	REDIR_HEREDOC,
+	REDIR_APPEND,
+	FILE_IN_NAME,
+	HEREDOC_DELIM,
+	FILE_OUT_NAME,
+	FILE_APPEND_NAME,
 }			t_type;
 
 typedef struct s_token
@@ -46,6 +46,16 @@ typedef struct s_token
 	struct s_token	*next;
 }				t_token;
 
+typedef struct s_cmd
+{
+	char			**args;
+	int				arg_count;
+	char			*input_file;
+	char			*output_file;
+	int				append_output;
+	char			*heredoc_delim;
+	struct s_cmd	*next;
+}				t_cmd;
 
 typedef struct s_prompt
 {
@@ -55,7 +65,7 @@ typedef struct s_prompt
 }				t_prompt;
 
 char	**free_tab(char **tab, int nb);
-char    *find_var(char *var, char **env);
+char	*find_var(char *var, char **env);
 void	handle_var(t_token **token, char **env, t_prompt prompt);
 void	print_list(t_token *tokens);
 void	add_token(t_token **head, char *value);
