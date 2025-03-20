@@ -6,18 +6,22 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/18 21:14:23 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/20 19:47:40 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-char	**free_tab(char **tab, int nb)
+char	**free_tab(char **tab)
 {
 	int	i;
-
+	int	len;
+	
+	len = 0;
 	i = 0;
-	while (tab[i] && i < nb)
+	while (tab[len])
+		len++;
+	while (i < len)
 		free(tab[i++]);
 	free(tab);
 	tab = NULL;
@@ -61,6 +65,33 @@ void	print_list(t_token *tokens)
 		tokens = tokens->next;
 	}
 	printf("\n");
+}
+
+void	print_cmd(t_cmd *cmd)
+{
+	int		i;
+	int		n;
+	t_cmd	*cur;
+	
+	i = 0;
+	cur = cmd;
+	while (cur)
+	{
+		n = 0;
+		printf("full command [%d] : ", i++);
+		if (cur->args)
+		{
+			while (cur->args[n])
+				printf("[%s] ", cur->args[n++]);
+		}
+		else
+			printf("NO ARGS\n");
+		printf("\n");
+		printf("Nom du infile : %s\n", cur->input_file);
+		printf("Nom du outfile : %s\n", cur->output_file);
+		printf("Append mode : %d\n\n", cur->append_mode);
+		cur = cur->next;
+	}
 }
 
 void	add_token(t_token **head, char *value)

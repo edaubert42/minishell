@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/18 20:41:23 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/20 12:27:12 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,13 +49,13 @@ void	token_type_operator(t_token *tokens)
 	while (tokens)
 	{
 		if (!ft_strncmp(tokens->value, "<<", 2))
-			tokens->type = HERE_DOC;
+			tokens->type = REDIR_HEREDOC;
 		else if (!ft_strncmp(tokens->value, ">>", 2))
-			tokens->type = FILE_OUT_SUR;
+			tokens->type = REDIR_APPEND;
 		else if (!ft_strncmp(tokens->value, "<", 1))
-			tokens->type = FILE_IN;
+			tokens->type = REDIR_IN;
 		else if (!ft_strncmp(tokens->value, ">", 1))
-			tokens->type = FILE_OUT;
+			tokens->type = REDIR_OUT;
 		else if (!ft_strncmp(tokens->value, "|", 1))
 			tokens->type = PIPE;
 		tokens = tokens->next;

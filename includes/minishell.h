@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/19 17:48:44 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/20 19:35:22 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ typedef struct s_cmd
 	int				arg_count;
 	char			*input_file;
 	char			*output_file;
-	int				append_output;
+	int				append_mode;
 	char			*heredoc_delim;
 	struct s_cmd	*next;
 }				t_cmd;
@@ -64,7 +64,7 @@ typedef struct s_prompt
 	pid_t	pid;
 }				t_prompt;
 
-char	**free_tab(char **tab, int nb);
+char	**free_tab(char **tab);
 char	*find_var(char *var, char **env);
 void	handle_var(t_token **token, char **env, t_prompt prompt);
 void	print_list(t_token *tokens);
@@ -76,5 +76,9 @@ void	add_special_char(t_token **token, char *value, int *i);
 void	add_substr_token(t_token **tokens, char *str, int start, int end);
 char	*switch_content(char *token, int start, int end, char *value);
 void	token_type_operator(t_token *tokens);
+void	define_cmds(t_cmd **cmd, t_token *token);
+void	print_cmd(t_cmd *cmd);
+void	token_type_args_files(t_token *tokens);
+void	free_cmds(t_cmd *cmd);
 
 #endif

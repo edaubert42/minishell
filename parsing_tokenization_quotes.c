@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/18 21:14:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/20 19:44:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,8 +124,9 @@ int	main(int ac, char **av, char **env)
 	char **tab;
 	t_prompt prompt;
 	t_token *token;
+	t_cmd	*cmd;
 	pid_t	child_pid;
-	char *input = "echo \"hello there\" how are 'you'doing? $$ $USER |wc -l >outfile";
+	char *input = "echo \"hello there\" how are 'you'doing? | <infile << infile22 $$ $USER USER |wc -l -a >outfile";
 	//char *input = "< logs.txt cat | grep \"error\" | $USER | wc > error_nb.txt -l";
 
 	if (ac != 1)
@@ -152,7 +153,14 @@ int	main(int ac, char **av, char **env)
 	token_type_operator(token);
 	printf("APRES TRI TYPE OPERATOR\n");
 	print_list(token);
+	token_type_args_files(token);
+	printf("APRES TRI ARG\n");
+	print_list(token);
+	define_cmds(&cmd, token);
+	printf("INPUT : %s\n", input);
+	print_cmd(cmd);
 	free_tokens(token);
+	free_cmds(cmd);
 	// handle_var(tab, env, prompt);
 	// while (tab[++n])
 	// 	printf("token [%d] : %s\n", n, tab[n]);

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 17:15:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/19 18:11:01 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/20 17:23:28 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	is_not_operator(char *value)
 	return (1);
 }
 
-void	token_type_args(t_token *tokens)
+void	token_type_args_files(t_token *tokens)
 {
 	t_token	*cur;
 	t_token	*next;
