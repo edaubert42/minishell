@@ -1,0 +1,90 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
+/*   Updated: 2025/03/21 13:08:12 by edaubert         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdio.h>
+# include <string.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+# include <sys/wait.h>
+# include "../libft/libft.h"
+
+extern int	g_status;
+
+typedef enum type
+{
+	NONE,
+	ARG,
+	PIPE,
+	REDIR_IN,
+	REDIR_OUT,
+	REDIR_HEREDOC,
+	REDIR_APPEND,
+	FILE_IN_NAME,
+	HEREDOC_DELIM,
+	FILE_OUT_NAME,
+	FILE_APPEND_NAME,
+}			t_type;
+
+typedef struct s_token
+{
+	char			*value;
+	t_type			type;
+	struct s_token	*next;
+}				t_token;
+
+typedef struct s_cmd
+{
+	char			**args;
+	int				arg_count;
+	char			**input_file;
+	char			**output_file;
+	int				append_mode;
+	char			*heredoc_delim;
+	struct s_cmd	*next;
+}				t_cmd;
+
+typedef struct s_prompt
+{
+	t_list	*cmds;
+	char	**env;
+	pid_t	pid;
+}				t_prompt;
+
+char	**free_tab(char **tab);
+char	*find_var(char *var, char **env);
+void	handle_var(t_token **token, char **env, t_prompt prompt);
+void	print_list(t_token *tokens);
+void	add_token(t_token **head, char *value);
+void	free_tokens(t_token *tokens);
+char	*ft_chardup(char c, int nb);
+void	parse_special_char(t_token **tokens);
+void	add_special_char(t_token **token, char *value, int *i);
+void	add_substr_token(t_token **tokens, char *str, int start, int end);
+char	*switch_content(char *token, int start, int end, char *value);
+void	token_type_operator(t_token *tokens);
+void	define_cmds(t_cmd **cmd, t_token *token);
+void	print_cmd(t_cmd *cmd);
+void	token_type_args_files(t_token *tokens);
+void	free_cmds(t_cmd *cmd);
+void	init_args(t_cmd **cmd, t_token *token);
+void	add_redir_in_out(t_token *cur, t_cmd *cur_cmd);
+void	add_argument(t_cmd *cmd, char *arg);
+void	init_files(t_cmd **cmd, t_token *token);
+void	ft_strreplace(char **str, char *new_value);
+void	add_files_in_out(t_token *cur, t_cmd *cur_cmd);
+
+#endif
