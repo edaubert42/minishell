@@ -5,38 +5,53 @@
 #                                                     +:+ +:+         +:+      #
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/03/10 10:59:16 by edaubert          #+#    #+#              #
-#    Updated: 2025/03/17 18:05:48 by edaubert         ###   ########.fr        #
+#    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
+#    Updated: 2025/03/21 17:18:35 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = minishell
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+NAME	= minishell
+
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror
 LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
+SRCS	= $(wildcard *.c)
+OBJS	= $(SRCS:.c=.o)
+
 INCLUDES = -I./includes
-SRCS = main.c \
-		parsing_tokenization_quotes.c parsing_utils.c \
-		parsing_tokenization_operators.c parsing_tokenization_operators_2.c\
-		parsing_expender.c parsing_expender_2.c \
-OBJS = $(SRCS:.c=.o)
 
 LIBFT_DIR = libft
-LIBFT = libft/libft.a
+LIBFT	= $(LIBFT_DIR)/libft.a
 
 GREEN = \033[0;32m
 ORANGE = \033[0;33m
+BLUE = \033[0;34m
 BOLD = \033[1m
+CLEAR_LINE = \033[K
 BROOM = 🧹
 CHECK = ✅
 SMILEY = 😀
 RESET = \033[0m
 
-all: $(NAME)
+TOTAL_FILES = $(words $(SRCS))
+COMPILED_FILES = 0
+
+all: $(LIBFT) $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
+	@printf "$(BLUE)[$(GREEN)100%%$(BLUE)] %2d/%-2d - \
+	$(GREEN)$(BOLD)Compilation complete $(SMILEY)\
+	$(CLEAR_LINE)$(RESET)\n" $(TOTAL_FILES) $(TOTAL_FILES)
+	
 	@$(CC) $(CFLAGS) $(INCLUDES) -o $(NAME) $(OBJS) $(LDFLAGS)
-	@echo "$(GREEN)$(BOLD)Compilation done $(RESET)$(SMILEY)"
+
+%.o: %.c
+	@$(eval CURRENT=$(shell echo $$(($(CURRENT) + 1))))
+	@printf "$(BLUE)[$(GREEN)%3d%%$(BLUE)] %2d/%-2d - %-30s$(CLEAR_LINE)$(RESET)\r" \
+		$$(($(CURRENT) * 100 / $(TOTAL_FILES))) $(CURRENT) $(TOTAL_FILES) "$<"	
+	
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@sleep 0.075
 
 $(LIBFT):
 	@make -s -C $(LIBFT_DIR)
