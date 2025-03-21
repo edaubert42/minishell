@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/20 19:44:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 13:01:46 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,6 @@ void	parse_spaces_quotes(char *input, t_token **token)
 		add_token(token, token_value);
 		i += len_token;
 	}
-
 }
 
 int	main(int ac, char **av, char **env)
@@ -126,7 +125,7 @@ int	main(int ac, char **av, char **env)
 	t_token *token;
 	t_cmd	*cmd;
 	pid_t	child_pid;
-	char *input = "echo \"hello there\" how are 'you'doing? | <infile << infile22 $$ $USER USER |wc -l -a >outfile";
+	char *input = "< infile0 >outfile15 echo \"hello there\" how are 'you'doing? >>file1 | <infile << infile22 <infile2 <<infile42 $$ $USER USER |<infile5 <infile10 wc -l -a >outfile > outfile2 > outfile3 >>outfile17";
 	//char *input = "< logs.txt cat | grep \"error\" | $USER | wc > error_nb.txt -l";
 
 	if (ac != 1)

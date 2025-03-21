@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/20 19:35:22 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 13:08:12 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 # include <sys/wait.h>
 # include "../libft/libft.h"
 
-extern int g_status;
+extern int	g_status;
 
 typedef enum type
 {
@@ -50,8 +50,8 @@ typedef struct s_cmd
 {
 	char			**args;
 	int				arg_count;
-	char			*input_file;
-	char			*output_file;
+	char			**input_file;
+	char			**output_file;
 	int				append_mode;
 	char			*heredoc_delim;
 	struct s_cmd	*next;
@@ -80,5 +80,11 @@ void	define_cmds(t_cmd **cmd, t_token *token);
 void	print_cmd(t_cmd *cmd);
 void	token_type_args_files(t_token *tokens);
 void	free_cmds(t_cmd *cmd);
+void	init_args(t_cmd **cmd, t_token *token);
+void	add_redir_in_out(t_token *cur, t_cmd *cur_cmd);
+void	add_argument(t_cmd *cmd, char *arg);
+void	init_files(t_cmd **cmd, t_token *token);
+void	ft_strreplace(char **str, char *new_value);
+void	add_files_in_out(t_token *cur, t_cmd *cur_cmd);
 
 #endif
