@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 11:24:12 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/21 14:02:16 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,11 @@ void	if_not(void *ptr, t_cmd *cmd, char *msg)
 void	exit_error(t_cmd *cmd, char *msg)
 {
 	ft_putstr_fd(msg, 2);
-	free_cmd(cmd);
-	free(cmd);
+	if (cmd && cmd->cmd_free == 0)
+	{
+		free_cmd(cmd);
+		cmd->cmd_free = 1;
+		free(cmd);
+	}
 	exit(EXIT_FAILURE);
 }

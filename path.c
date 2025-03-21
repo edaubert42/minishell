@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 11:23:22 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/21 14:02:15 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 void	get_path_from_env(t_cmd *cmd)
 {
-	int	i = 0;
-
+	int	i;
+	
+	i = 0;
 	while (cmd->envp[i])
 	{
 		if (ft_strncmp(cmd->envp[i], "PATH=", 5) == 0)
@@ -35,35 +36,44 @@ void	search_path(t_cmd *cmd)
 	if (access(cmd->args[0], X_OK) == 0)
 	{
 		cmd->final_path = ft_strdup(cmd->args[0]);
-		if_not(cmd->final_path, cmd, "Erreur malloc final_path\n");
+		if_not(cmd->final_path, cmd, "Error: malloc final_path failed\n");
 		return;
 	}
 	get_path_from_env(cmd);
-	if_not(cmd->path_info.raw, cmd, "Erreur : PATH introuvable\n");
+	if_not(cmd->path_info.raw, cmd, "Error: PATH not found\n");
+
 	cmd->path_info.paths = ft_split(cmd->path_info.raw, ':');
-	if_not(cmd->path_info.paths, cmd, "Erreur : split PATH\n");
+	if_not(cmd->path_info.paths, cmd, "Error: split PATH failed\n");
+
 	while (cmd->path_info.paths[i])
 	{
 		concat_full_path(cmd, cmd->path_info.paths[i], cmd->args[0]);
 		if (access(cmd->path_info.full, X_OK) == 0)
 		{
 			cmd->final_path = cmd->path_info.full;
-			free_tab(cmd->path_info.paths);
 			return;
 		}
 		free(cmd->path_info.full);
+		cmd->path_info.full = NULL;
 		i++;
 	}
 	free_tab(cmd->path_info.paths);
+	cmd->path_info.paths = NULL;
 }
 
 void	concat_full_path(t_cmd *cmd, char *dir, char *arg)
 {
 	char	*tmp;
 
+	if (cmd->path_info.full)
+	{
+		free(cmd->path_info.full);
+		cmd->path_info.full = NULL;
+	}
 	tmp = ft_strjoin(dir, "/");
-	if_not(tmp, cmd, "Erreur malloc (strjoin 1)\n");
+	if_not(tmp, cmd, "Error: malloc (strjoin 1) failed\n");
+
 	cmd->path_info.full = ft_strjoin(tmp, arg);
 	free(tmp);
-	if_not(cmd->path_info.full, cmd, "Erreur malloc (strjoin 2)\n");
+	if_not(cmd->path_info.full, cmd, "Error: malloc (strjoin 2) failed\n");
 }

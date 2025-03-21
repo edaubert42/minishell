@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 11:24:02 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/21 11:48:12 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_cmd
 	char	*input; // recup du parsing
 	char	*output; // Recup du parsing
 	t_path	path_info;
+	int		cmd_free;
 }	t_cmd;
 
 

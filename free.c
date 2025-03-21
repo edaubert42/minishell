@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 11:24:06 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/21 14:02:17 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,11 @@ void	free_tab(char **tab)
 	if (!tab)
 		return;
 	while (tab[i])
-		free(tab[i++]);
+	{
+		free(tab[i]);
+		tab[i] = NULL;
+		i++;
+	}
 	free(tab);
 }
 
