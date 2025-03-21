@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 15:05:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:44:08 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "includes/exec.h"
 
 // int	main(int argc, char **argv, char **envp)
 // {

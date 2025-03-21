@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 18:01:08 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/17 18:01:57 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:28:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 char	*switch_content(char *token, int start, int end, char *value)
 {

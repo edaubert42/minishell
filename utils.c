@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 14:16:51 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:44:36 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "includes/exec.h"
 
 void	if_not(void *ptr, t_cmd *cmd, char *msg)
 {

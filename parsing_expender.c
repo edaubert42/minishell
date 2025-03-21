@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/17 18:02:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:28:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 char	*get_var_value(char *var_name, char **env)
 {
@@ -76,7 +76,6 @@ char	*replace_by_var(char *token, int i, char **env, t_prompt prompt)
 
 void	handle_var(t_token **token, char **env, t_prompt prompt)
 {
-	int		n;
 	int		i;
 	t_token	*cur;
 

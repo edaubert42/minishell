@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 15:11:53 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 16:09:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ typedef struct s_prompt
 	pid_t	pid;
 }				t_prompt;
 
-char	**free_tab(char **tab);
+char	**free_tab_parsing(char **tab);
 char	*find_var(char *var, char **env);
 void	handle_var(t_token **token, char **env, t_prompt prompt);
 void	print_list(t_token *tokens);

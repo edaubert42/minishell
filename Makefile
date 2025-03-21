@@ -6,7 +6,7 @@
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/03/21 15:10:35 by edaubert         ###   ########.fr        #
+#    Updated: 2025/03/21 16:54:39 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,31 +14,58 @@ NAME	= minishell
 
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
+LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
+SRCS	= $(wildcard *.c)
+OBJS	= $(SRCS:.c=.o)
 
-SRC		= $(wildcard *.c)
-OBJ		= $(SRC:.c=.o)
-
-INCLUDES = -Iincludes -Ilibft -I./includes
+INCLUDES = -I./includes
 
 LIBFT_DIR = libft
 LIBFT	= $(LIBFT_DIR)/libft.a
 
+GREEN = \033[0;32m
+ORANGE = \033[0;33m
+BLUE = \033[0;34m
+BOLD = \033[1m
+CLEAR_LINE = \033[K
+BROOM = 🧹
+CHECK = ✅
+SMILEY = 😀
+RESET = \033[0m
+
+TOTAL_FILES = $(words $(SRCS))
+COMPILED_FILES = 0
+
 all: $(LIBFT) $(NAME)
 
-$(LIBFT):
-	@$(MAKE) -C $(LIBFT_DIR)
+$(NAME): $(OBJS) $(LIBFT)
+	@printf "$(BLUE)[$(GREEN)100%%$(BLUE)] %2d/%-2d - \
+	$(GREEN)$(BOLD)Compilation complete $(SMILEY)\
+	$(CLEAR_LINE)$(RESET)\n" $(TOTAL_FILES) $(TOTAL_FILES)
+	
+	@$(CC) $(CFLAGS) $(INCLUDES) -o $(NAME) $(OBJS) $(LDFLAGS)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) -o $(NAME) $(INCLUDES)
+%.o: %.c
+	@$(eval CURRENT=$(shell echo $$(($(CURRENT) + 1))))
+	@printf "$(BLUE)[$(GREEN)%3d%%$(BLUE)] %2d/%-2d - %-30s$(CLEAR_LINE)$(RESET)\r" \
+		$$(($(CURRENT) * 100 / $(TOTAL_FILES))) $(CURRENT) $(TOTAL_FILES) "$<"	
+	
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@sleep 0.075
+
+$(LIBFT):
+	@make -s -C $(LIBFT_DIR)
+	@echo "$(GREEN)libft added !$(RESET)"
 
 clean:
-	rm -f $(OBJ)
-	@$(MAKE) -C $(LIBFT_DIR) clean
+	@rm -f $(OBJS)
+	@echo "$(ORANGE)cleaning of .o files done $(RESET)$(BROOM)"
 
 fclean: clean
-	rm -f $(NAME)
-	@$(MAKE) -C $(LIBFT_DIR) fclean
+	@rm -f $(NAME)
+	@make fclean -s -C libft
+	@echo "$(ORANGE)full cleaning done $(RESET)$(BROOM)"
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re header

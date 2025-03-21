@@ -6,13 +6,13 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 15:07:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 16:08:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/parsing.h"
 
-char	**free_tab(char **tab)
+char	**free_tab_parsing(char **tab)
 {
 	int	i;
 	int	len;

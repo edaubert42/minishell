@@ -6,26 +6,26 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 15:05:38 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 16:05:28 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "includes/exec.h"
 
-// void	free_tab(char **tab)
-// {
-// 	int	i = 0;
+void	free_tab(char **tab)
+{
+	int	i = 0;
 
-// 	if (!tab)
-// 		return;
-// 	while (tab[i])
-// 	{
-// 		free(tab[i]);
-// 		tab[i] = NULL;
-// 		i++;
-// 	}
-// 	free(tab);
-// }
+	if (!tab)
+		return;
+	while (tab[i])
+	{
+		free(tab[i]);
+		tab[i] = NULL;
+		i++;
+	}
+	free(tab);
+}
 
 void	free_cmd(t_cmd *cmd)
 {

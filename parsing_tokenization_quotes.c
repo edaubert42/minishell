@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 15:07:50 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:46:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ int	main(int ac, char **av, char **env)
 	// while (tab[++n])
 	// 	printf("token [%d] : %s\n", n, tab[n]);
 	// free_tab(tab, n);
-	// return (0);
+	return (0);
 }
 
 // char	**tokenize(char *input)

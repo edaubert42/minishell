@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_tokenization_redir.c                       :+:      :+:    :+:   */
+/*   parsing_tokenization_operators.c                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 11:03:50 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/17 15:29:36 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:26:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 int	is_inside_quotes(char *value, int pos)
 {
@@ -57,7 +57,6 @@ t_token	*split_tokens(t_token *token)
 {
 	t_token	*new_tokens;
 	int		i;
-	char	*value;
 	int		start;
 
 	new_tokens = NULL;
@@ -98,7 +97,6 @@ void	insert_new_tokens(t_token *token, t_token *new_tokens)
 
 void	parse_special_char(t_token **tokens)
 {
-	int		i;
 	int		nb_tokens;
 	t_token	*current;
 	t_token	*tmp_new_tokens;

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 15:07:43 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 16:08:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,9 @@ void	free_cmds(t_cmd *cmd)
 	while (cmd)
 	{
 		tmp = cmd;
-		free_tab(tmp->args);
-		free_tab(tmp->input_file);
-		free_tab(tmp->output_file);
-		// free(tmp->input_file);
-		// free(tmp->output_file);
+		free_tab_parsing(tmp->args);
+		free_tab_parsing(tmp->input_file);
+		free_tab_parsing(tmp->output_file);
 		free(tmp->heredoc_delim);
 		cmd = cmd->next;
 		free(tmp);
