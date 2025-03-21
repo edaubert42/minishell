@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 13:08:22 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:08:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	add_file_names(char **files, char *file)
 {
@@ -39,7 +39,7 @@ int	count_files(t_token *token, int type)
 			break ;
 		if (cur->type == FILE_IN_NAME)
 			infiles++;
-		if (cur->type == FILE_OUT_NAME || FILE_APPEND_NAME)
+		if (cur->type == FILE_OUT_NAME || cur->type == FILE_APPEND_NAME)
 			outfiles++;
 		cur = cur->next;
 	}

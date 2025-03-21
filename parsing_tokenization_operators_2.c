@@ -6,17 +6,16 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/20 12:27:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:07:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	add_special_char(t_token **token, char *value, int *i)
 {
 	char	spec_char;
 	char	*new_value;
-	t_type	type;
 
 	spec_char = value[*i];
 	if (value[*i + 1] == spec_char

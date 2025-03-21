@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+         #
+#    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/03/21 11:17:34 by jbensimo         ###   ########.fr        #
+#    Updated: 2025/03/21 15:10:35 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,10 +15,10 @@ NAME	= minishell
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 
-SRC		= minishell.c path.c utils.c free.c
+SRC		= $(wildcard *.c)
 OBJ		= $(SRC:.c=.o)
 
-INCLUDES = -Iincludes -Ilibft
+INCLUDES = -Iincludes -Ilibft -I./includes
 
 LIBFT_DIR = libft
 LIBFT	= $(LIBFT_DIR)/libft.a

@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 13:01:46 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:07:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 int	g_status = 0;
 
@@ -119,8 +119,6 @@ void	parse_spaces_quotes(char *input, t_token **token)
 
 int	main(int ac, char **av, char **env)
 {
-	int	n = -1;
-	char **tab;
 	t_prompt prompt;
 	t_token *token;
 	t_cmd	*cmd;
@@ -128,7 +126,7 @@ int	main(int ac, char **av, char **env)
 	char *input = "< infile0 >outfile15 echo \"hello there\" how are 'you'doing? >>file1 | <infile << infile22 <infile2 <<infile42 $$ $USER USER |<infile5 <infile10 wc -l -a >outfile > outfile2 > outfile3 >>outfile17";
 	//char *input = "< logs.txt cat | grep \"error\" | $USER | wc > error_nb.txt -l";
 
-	if (ac != 1)
+	if (ac != 1 || av[1])
 		return (1);
 	prompt.cmds = NULL;
 	prompt.env = env;
