@@ -1,24 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec.c                                             :+:      :+:    :+:   */
+/*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/19 19:43:42 by jbensimo         ###   ########.fr       */
+/*   Created: 2024/11/21 15:18:11 by jbensimo          #+#    #+#             */
+/*   Updated: 2024/11/22 11:07:32 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
-#include <stdio.h>
+#include "libft.h"
 
-int	main(void)
+void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	char	*cmd = "/bin/ls";
-	char	*args[] = {cmd, "-l", NULL};
+	t_list	*last;
 
-	if (execve(cmd, args, NULL) == -1)
-		perror("execve");
-	return (0);
+	if (*lst == NULL)
+		*lst = new;
+	else
+	{
+		last = ft_lstlast(*lst);
+		last->next = new;
+	}
 }
