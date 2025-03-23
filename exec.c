@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell.c                                        :+:      :+:    :+:   */
+/*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 14:16:45 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/23 11:13:52 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,11 @@ int	main(int argc, char **argv, char **envp)
 	if_not(cmd->cmd_user, cmd, "Error: malloc cmd_user failed\n");
 	cmd->args = ft_split(cmd->cmd_user, ' ');
 	if_not(cmd->args, cmd, "Error: split cmd_user failed\n");
-
-	// ✅ Vérifie si la commande est vide
 	if (!cmd->args[0] || cmd->args[0][0] == '\0')
 		exit_error(cmd, "Error: empty command\n");
-
 	cmd->envp = envp;
 	search_path(cmd);
 	if_not(cmd->final_path, cmd, "Error: command not found\n");
-
 	execve(cmd->final_path, cmd->args, cmd->envp);
 	perror("execve");
 	free_cmd(cmd);
