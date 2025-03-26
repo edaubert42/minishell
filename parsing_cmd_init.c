@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 12:32:35 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:46:20 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 int	count_pipes(t_token *token)
 {

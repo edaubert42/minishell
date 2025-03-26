@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 13:08:22 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:46:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	add_file_names(char **files, char *file)
 {

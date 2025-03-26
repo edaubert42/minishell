@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/25 18:31:27 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 11:41:00 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ int	replace_pwd(char **env, char *cwd)
 	}
 	return (0);
 }
-	
+
 int	replace_old_pwd(char **env, char *old_pwd)
 {
 	int	i;
-	
+
 	i = -1;
 	while (env[++i])
 	{
@@ -69,7 +69,7 @@ void	update_pwd(char **env)
 int	builtin_cd(t_cmd *cmd, char **env)
 {
 	char	*path;
-	
+
 	if (!cmd->args[1])
 	{
 		path = getenv("HOME");

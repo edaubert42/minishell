@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/20 12:27:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:46:29 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	add_special_char(t_token **token, char *value, int *i)
 {

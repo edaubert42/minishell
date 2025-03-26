@@ -6,17 +6,19 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 11:28:00 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 17:29:43 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 char	**free_tab(char **tab)
 {
 	int	i;
 	int	len;
 
+	if (!tab)
+		return (NULL);
 	len = 0;
 	i = 0;
 	while (tab[len])

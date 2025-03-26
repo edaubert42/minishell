@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:34:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 13:08:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:46:10 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	ft_strreplace(char **str, char *new_value)
 {

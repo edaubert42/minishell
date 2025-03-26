@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 17:15:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/20 17:23:28 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:46:27 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 int	is_not_operator(char *value)
 {

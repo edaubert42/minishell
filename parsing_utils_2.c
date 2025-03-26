@@ -6,28 +6,30 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 12:42:56 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 17:33:10 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 void	free_cmds(t_cmd *cmd)
 {
 	t_cmd	*tmp;
 
-	while (cmd)
+	tmp = cmd;
+	while (tmp)
 	{
-		tmp = cmd;
-		free_tab(tmp->args);
-		free_tab(tmp->input_file);
-		free_tab(tmp->output_file);
-		// free(tmp->input_file);
-		// free(tmp->output_file);
-		free(tmp->heredoc_delim);
-		cmd = cmd->next;
-		free(tmp);
+		if (tmp->args)
+			free_tab(tmp->args);
+		if (tmp->input_file)
+			free_tab(tmp->input_file);
+		if (tmp->output_file)
+			free_tab(tmp->output_file);
+		if (tmp->heredoc_delim)
+			free(tmp->heredoc_delim);
+		tmp = tmp->next;
 	}
+	free(cmd);
 }
 
 void	print_list(t_token *tokens)

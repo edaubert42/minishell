@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 18:33:14 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/25 18:48:32 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/26 14:43:29 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	builtin_pwd(t_cmd *cmd)
 {
 	char	cwd[4096];
-	
+
 	if (cmd->args[1])
 	{	
 		ft_putstr_fd("pwd: too many arguments\n", STDERR_FILENO);
@@ -38,24 +38,24 @@ int	builtin_pwd(t_cmd *cmd)
 	}
 }
 
-// int	main(int ac, char **av)
-// {
-// 	t_cmd	*cmd = NULL;
-// 	int		i;
-// 	int		j;
+int	main(int ac, char **av)
+{
+	t_cmd	*cmd = NULL;
+	int		i;
+	int		j;
 
-// 	cmd = malloc(1 * sizeof(t_cmd));
-// 	cmd->args = NULL;
-// 	cmd->args = malloc((ac) * sizeof(char *));
-// 	cmd->args[ac - 1] = NULL;
-// 	i = 0;
-// 	j = 1;
-// 	if (ac < 2)
-// 		return (1);
-// 	while (i < ac - 1)
-// 		cmd->args[i++] = av[j++];
-// 	cmd->args[i] = NULL;
-// 	builtin_pwd(cmd);
-// 	free(cmd->args);
-// 	free(cmd);
-// }
+	cmd = malloc(1 * sizeof(t_cmd));
+	cmd->args = NULL;
+	cmd->args = malloc((ac) * sizeof(char *));
+	cmd->args[ac - 1] = NULL;
+	i = 0;
+	j = 1;
+	if (ac < 2)
+		return (1);
+	while (i < ac - 1)
+		cmd->args[i++] = av[j++];
+	cmd->args[i] = NULL;
+	builtin_pwd(cmd);
+	free(cmd->args);
+	free(cmd);
+}
