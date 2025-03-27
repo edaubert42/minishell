@@ -6,38 +6,17 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/23 16:39:43 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/27 12:17:17 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/*int	main(int argc, char **argv, char **envp)
-{
-	t_cmd	*cmd;
-
-	(void)argc;
-	(void)argv;
-	cmd = ft_calloc(1, sizeof(t_cmd));
-	if_not(cmd, NULL, "Error: malloc cmd failed\n");
-	cmd->cmd_user = ft_strdup("ls -l"); // TEST ls -l   pwd   echo Hello   whoami   ls -a   env   date   /   nonexistentcommand   badcmd   ./unknown   /bin/fake   ''   ""
-	if_not(cmd->cmd_user, cmd, "Error: malloc cmd_user failed\n");
-	cmd->args = ft_split(cmd->cmd_user, ' ');
-	if_not(cmd->args, cmd, "Error: split cmd_user failed\n");
-	if (!cmd->args[0] || cmd->args[0][0] == '\0')
-		exit_error(cmd, "Error: empty command\n");
-	cmd->envp = envp;
-	search_path(cmd);
-	if_not(cmd->final_path, cmd, "Error: command not found\n");
-	execve(cmd->final_path, cmd->args, cmd->envp);
-	perror("execve");
-	free_cmd(cmd);
-	free(cmd);
-	return (1);
-}*/
-
-#include "exec.h"
-
+// Fonction de test principale
+// - Initialise deux commandes : "cat" (lecture du Makefile) et "wc -l" (comptage de lignes)
+// - Redirige la sortie de la 2e commande vers un fichier "file2.txt"
+// - Les deux commandes sont chaînées via un pipe avec la fonction pipe_cmds
+// - Nettoie ensuite la mémoire
 int main(int argc, char **argv, char **envp)
 {
 	(void)argc;

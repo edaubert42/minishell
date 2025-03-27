@@ -1,17 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free.c                                             :+:      :+:    :+:   */
+/*   exec_free.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 14:16:53 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/27 11:21:11 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+// Libère un tableau de chaînes (char **)
+// - Libère chaque élément puis le tableau lui-même
+// - Met chaque pointeur à NULL après libération
 void	free_tab(char **tab)
 {
 	int	i = 0;
@@ -27,6 +30,10 @@ void	free_tab(char **tab)
 	free(tab);
 }
 
+// Libère proprement une structure t_cmd
+// - Libère chaque champ alloué dynamiquement (cmd_user, args, final_path...)
+// - Ne libère pas path_info.raw car il pointe dans envp (non alloué)
+// - Vérifie que final_path et path_info.full ne pointent pas sur la même adresse avant double free
 void	free_cmd(t_cmd *cmd)
 {
 	if (cmd->cmd_user)
