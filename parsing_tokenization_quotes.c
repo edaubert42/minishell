@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 14:46:48 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 11:16:19 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 		i += len_token;
 	}
 }
-
+/*
 int	main(int ac, char **av, char **env)
 {
 	int	n = -1;
@@ -181,3 +181,4 @@ int	main(int ac, char **av, char **env)
 
 // 	}
 // }
+*/

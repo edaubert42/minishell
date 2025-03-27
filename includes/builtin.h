@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:30:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/25 15:10:28 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 17:16:18 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,5 +15,9 @@
 
 # include "parsing.h"
 # include <limits.h>
+
+char	**dup_env(char **env);
+int		var_is_here(char *var, char **env);
+int		var_is_valid(char *var);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 14:46:29 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 11:23:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ void	add_special_char(t_token **token, char *value, int *i)
 {
 	char	spec_char;
 	char	*new_value;
-	t_type	type;
 
 	spec_char = value[*i];
 	if (value[*i + 1] == spec_char
@@ -26,7 +25,7 @@ void	add_special_char(t_token **token, char *value, int *i)
 		*i += 2;
 	}
 	else
-	{	
+	{
 		new_value = ft_chardup(spec_char, 1);
 		(*i)++;
 	}

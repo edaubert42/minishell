@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/12 18:29:03 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 11:22:41 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/minishell.h"
+#include "includes/parsing.h"
 
 // if (!input) => qd readline recoit un ctrl + D, il renvoie NULL
 // if (*input) => pour sauvegarder l'historique, il faut utiliser add_history

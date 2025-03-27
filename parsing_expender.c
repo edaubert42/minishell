@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 14:46:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 11:22:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,6 @@ char	*replace_by_var(char *token, int i, char **env, t_prompt prompt)
 
 void	handle_var(t_token **token, char **env, t_prompt prompt)
 {
-	int		n;
 	int		i;
 	t_token	*cur;
 
@@ -87,7 +86,7 @@ void	handle_var(t_token **token, char **env, t_prompt prompt)
 		while (cur->value[i])
 		{
 			if (cur->value[i] == '\'')
-			{	
+			{
 				i++;
 				while (cur->value[i] && cur->value[i] != '\'')
 					i++;

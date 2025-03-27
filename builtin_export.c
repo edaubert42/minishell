@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 19:00:07 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/27 17:15:42 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	print_sorted_tab(char **env)
 	}
 	i = -1;
 	while (to_print[++i])
-	{	
+	{
 		if (!(to_print[i][0] == '_' && to_print[i][1] == '='))
 			printf("%s\n", to_print[i]);
 	}
@@ -91,7 +91,6 @@ void	replace_var(char *var, char **env)
 {
 	int		i;
 	int		pos;
-	char	*tmp;
 
 	i = 0;
 	pos = 0;
@@ -99,7 +98,7 @@ void	replace_var(char *var, char **env)
 	{
 		pos = find_pos_equal(var);
 		if (ft_strncmp(var, env[i], pos) == 0)
-		{	
+		{
 			ft_strreplace(&env[i], var);
 			break ;
 		}
@@ -132,20 +131,17 @@ void	add_var(char *var, char ***env_ptr)
 int	builtin_export(t_cmd *cmd, char ***env)
 {
 	int	i;
-	int	j;
-	int	pos;
 
 	if (!cmd->args[1])
-	{	
+	{
 		print_sorted_tab(*env);
 		return (0);
 	}
 	i = 1;
-	pos = 0;
 	while (cmd->args[i])
 	{
-		// if (!check_valid_var(cmd->args[i]))
-		// 	i++;
+		if (!var_is_valid(cmd->args[i]))
+			i++;
 		if (var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
 		else
@@ -155,46 +151,46 @@ int	builtin_export(t_cmd *cmd, char ***env)
 	return (0);
 }
 
-void	init_args_with_av(t_cmd **cmd, char **av, int ac)
-{
-	int	i;
-	int	j;
+// void	init_args_with_av(t_cmd **cmd, char **av, int ac)
+// {
+// 	int	i;
+// 	int	j;
 
-	*cmd = malloc(1 * sizeof(t_cmd));
-	if (!*cmd)
-		return ;
-	(*cmd)->input_file = NULL;
-	(*cmd)->output_file = NULL;
-	(*cmd)->heredoc_delim = NULL;
-	(*cmd)->next = NULL;
-	(*cmd)->args = malloc((ac) * sizeof(char *));
-	(*cmd)->args[ac - 1] = NULL;
-	i = 0;
-	j = 1;
-	while (i < ac - 1)
-		(*cmd)->args[i++] = av[j++];
-	(*cmd)->args[i] = NULL;
-}
+// 	*cmd = malloc(1 * sizeof(t_cmd));
+// 	if (!*cmd)
+// 		return ;
+// 	(*cmd)->input_file = NULL;
+// 	(*cmd)->output_file = NULL;
+// 	(*cmd)->heredoc_delim = NULL;
+// 	(*cmd)->next = NULL;
+// 	(*cmd)->args = malloc((ac) * sizeof(char *));
+// 	(*cmd)->args[ac - 1] = NULL;
+// 	i = 0;
+// 	j = 1;
+// 	while (i < ac - 1)
+// 		(*cmd)->args[i++] = av[j++];
+// 	(*cmd)->args[i] = NULL;
+// }
 
-int	main(int ac, char **av, char **envp)
-{
-	int	i = 0;
-	char **env;
-	t_cmd *cmd = NULL;
+// int	main(int ac, char **av, char **envp)
+// {
+// 	int	i = 0;
+// 	char **env;
+// 	t_cmd *cmd = NULL;
 
-	if (ac < 1 || !av[0])
-		return (1);
-	init_args_with_av(&cmd, av, ac);
-	while (cmd->args[i])
-		printf("%s\n", cmd->args[i++]);
-	env = dup_env(envp);
-	printf("************************\n");
-	printf("************************\n");
-	builtin_export(cmd, &env);
-	// i = 0;
-	// while (env[i])
-	// 	printf("%s\n", env[i++]);
-	free(cmd->args);
-	free(cmd);
-	free_tab(env);
-}
+// 	if (ac < 1 || !av[0])
+// 		return (1);
+// 	init_args_with_av(&cmd, av, ac);
+// 	while (cmd->args[i])
+// 		printf("%s\n", cmd->args[i++]);
+// 	env = dup_env(envp);
+// 	printf("************************\n");
+// 	printf("************************\n");
+// 	builtin_export(cmd, &env);
+// 	// i = 0;
+// 	// while (env[i])
+// 	// 	printf("%s\n", env[i++]);
+// 	free(cmd->args);
+// 	free(cmd);
+// 	free_tab(env);
+// }
