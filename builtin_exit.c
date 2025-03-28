@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/27 17:59:32 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:14:08 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,33 @@ int	is_number(char *str)
 		if (!ft_isdigit(str[i]))
 		{
 			error_numeric_arg(str);
-			exit(255);
+			return (0);
 		}
+		i++;
 	}
+	return (1);
 }
 
-int	builtin_exit()
+int	builtin_exit(t_cmd *cmd)
 {
+	long	exit_code;
 	
+	ft_putstr_fd("exit\n", STDERR_FILENO);
+	if (!cmd->args[1])
+		exit(g_status);
+	if (!is_number(cmd->args[1]))
+	{
+		g_status = 2;
+		return (1);
+	}
+	exit_code = ft_atoi(cmd->args[1]);
+	if (cmd->args[2])
+	{
+		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
+		ft_putstr_fd("too many arguments\n", STDERR_FILENO);
+		g_status = 1;
+		return (1);
+	}
+	exit((unsigned char)exit_code);
+	return (0);
 }
