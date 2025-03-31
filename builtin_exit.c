@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/28 13:14:08 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:10:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,10 @@ int	is_number(char *str)
 	return (1);
 }
 
-int	builtin_exit(t_cmd *cmd)
+int	builtin_exit(t_cmd *cmd, char **env)
 {
 	long	exit_code;
-	
+
 	ft_putstr_fd("exit\n", STDERR_FILENO);
 	if (!cmd->args[1])
 		exit(g_status);
@@ -58,6 +58,8 @@ int	builtin_exit(t_cmd *cmd)
 		g_status = 1;
 		return (1);
 	}
+	free_cmds(cmd);
+	free_tab(env);
 	exit((unsigned char)exit_code);
 	return (0);
 }

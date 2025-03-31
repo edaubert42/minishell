@@ -6,30 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/27 17:15:42 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:03:31 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/builtin.h"
-
-char	**dup_env(char **env)
-{
-	char	**new_env;
-	int		i;
-	int		count;
-
-	count = 0;
-	while (env[count])
-		count++;
-	new_env = malloc((count + 1) * sizeof(char *));
-	if (!new_env)
-		return (NULL);
-	i = -1;
-	while (++i < count)
-		new_env[i] = ft_strdup(env[i]);
-	new_env[i] = NULL;
-	return (new_env);
-}
 
 void	print_sorted_tab(char **env)
 {
@@ -68,23 +49,6 @@ int	find_pos_equal(char *str)
 	while (str[pos] && str[pos] != '=')
 		pos++;
 	return (pos);
-}
-
-int	var_is_here(char *var, char **env)
-{
-	int	i;
-	int	pos;
-
-	i = 0;
-	pos = 0;
-	while (env[i])
-	{
-		pos = find_pos_equal(var);
-		if (ft_strncmp(var, env[i], pos) == 0)
-			return (1);
-		i++;
-	}
-	return (0);
 }
 
 void	replace_var(char *var, char **env)

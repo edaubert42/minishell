@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 10:31:31 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/27 17:27:27 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 13:06:28 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	error_invalid_var(char *var)
 	ft_putstr_fd("unset: ", STDERR_FILENO);
 	ft_putstr_fd(var, STDERR_FILENO);
 	ft_putstr_fd(": invalid parameter name\n", STDERR_FILENO);
-	g_status = 1;
 }
 
 char	**delete_str(char **tab, char *to_delete)

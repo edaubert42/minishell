@@ -6,11 +6,47 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:10:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/27 17:25:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:03:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/builtin.h"
+
+int	var_is_here(char *var, char **env)
+{
+	int	i;
+	int	pos;
+
+	i = 0;
+	pos = 0;
+	while (env[i])
+	{
+		pos = find_pos_equal(var);
+		if (ft_strncmp(var, env[i], pos) == 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+char	**dup_env(char **env)
+{
+	char	**new_env;
+	int		i;
+	int		count;
+
+	count = 0;
+	while (env[count])
+		count++;
+	new_env = malloc((count + 1) * sizeof(char *));
+	if (!new_env)
+		return (NULL);
+	i = -1;
+	while (++i < count)
+		new_env[i] = ft_strdup(env[i]);
+	new_env[i] = NULL;
+	return (new_env);
+}
 
 int	builtin_env(char **env)
 {

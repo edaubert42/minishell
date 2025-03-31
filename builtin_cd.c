@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 11:41:00 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:02:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,7 @@ int	builtin_cd(t_cmd *cmd, char **env)
 // void	print_cur_dir(void)
 // {
 // 	char	cwd[4096];
-	
+
 // 	if (getcwd(cwd, 4096))
 // 		printf("Cur directory : %s\n", cwd);
 // 	else

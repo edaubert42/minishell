@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 17:33:10 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:07:55 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	free_cmds(t_cmd *cmd)
 	}
 	free(cmd);
 }
-
+/*
 void	print_list(t_token *tokens)
 {
 	int	i;
@@ -99,3 +99,4 @@ void	print_cmd(t_cmd *cmd)
 		cur = cur->next;
 	}
 }
+*/

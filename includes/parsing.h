@@ -6,13 +6,14 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/21 17:38:07 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 13:04:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSING_H
 # define PARSING_H
 
+# define _POSIX_C_SOURCE 200809L
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdio.h>
@@ -21,8 +22,10 @@
 # include <readline/history.h>
 # include <sys/wait.h>
 # include "../libft/libft.h"
+# include <signal.h>
 
-extern int	g_status;
+
+extern int	g_signal;
 
 typedef enum type
 {
@@ -59,8 +62,11 @@ typedef struct s_cmd
 
 typedef struct s_prompt
 {
-	t_list	*cmds;
+	t_cmd	*cmd;
+	char	*input;
 	char	**env;
+	int		running;
+	int		exit_code;
 	pid_t	pid;
 }				t_prompt;
 
