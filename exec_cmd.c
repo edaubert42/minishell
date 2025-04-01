@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/27 12:17:24 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:23:50 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,44 +65,54 @@ void	child_exec(t_cmd *cmd, int in_fd, int out_fd, int pipe_fd[2])
 // - Crée un pipe, ouvre les fichiers si nécessaire, fork deux processus
 // - Chaque processus exécute sa commande via child_exec
 // - Attend la fin des deux processus et ferme les pipes
-void	pipe_cmds(t_cmd *cmd1, t_cmd *cmd2)
+void	pipe_cmds(t_exec *exec)
 {
-	int		pipe_fd[2];
-	pid_t	pid1, pid2;
+	int		i;
+	pid_t	pid;
+	int		in_fd;
+	int		out_fd;
 
-	if_not_int(pipe(pipe_fd) != -1, NULL, "Error: pipe failed");
-	if_not_int(cmd1->infile.name != NULL, cmd1, "No input file for cmd1");
-	if (cmd1->infile.name)
-		open_infile(&cmd1->infile);
-	if (cmd2->outfile.name)
-		open_outfile(&cmd2->outfile);
-	pid1 = fork();
-	if_not_int(pid1 != -1, NULL, "Error: fork 1 failed");
-	if (pid1 == 0)
-		child_exec(cmd1, STDIN_FILENO, pipe_fd[1], pipe_fd);
-	pid2 = fork();
-	if_not_int(pid2 != -1, NULL, "Error: fork 2 failed");
-	if (pid2 == 0)
-		child_exec(cmd2, pipe_fd[0], STDOUT_FILENO, pipe_fd);
-	clean_wait(cmd1);
-	clean_wait(cmd2);
-	close(pipe_fd[0]);
-	close(pipe_fd[1]);
+	i = 0;
+	while (i < exec->cmd_count)
+	{
+		in_fd = (i == 0) ? STDIN_FILENO : exec->pipes[i - 1][0];
+		out_fd = (i == exec->cmd_count - 1) ? STDOUT_FILENO : exec->pipes[i][1];
+
+		if (exec->cmds[i]->infile.name)
+			open_infile(&exec->cmds[i]->infile);
+		if (exec->cmds[i]->outfile.name)
+			open_outfile(&exec->cmds[i]->outfile);
+
+		pid = fork();
+		if_not_int(pid != -1, NULL, "Error: fork failed");
+		if (pid == 0)
+			child_exec(exec->cmds[i], in_fd, out_fd, exec->pipes[i]);
+
+		i++;
+	}
+	close_pipes(exec->pipes, exec->cmd_count - 1);
+	clean_wait(exec->cmds, exec->cmd_count);
 }
+
 
 // Attend la fin d'exécution d'un processus et ferme les fichiers s'ils sont ouverts
 // - Ferme les fichiers infile et outfile s'ils ont été ouverts
 // - Utilise waitpid pour attendre la fin des processus
 // - Retourne le code de sortie du dernier processus
-int	clean_wait(t_cmd *cmd)
+int	clean_wait(t_cmd **cmds, int count)
 {
+	int	i = 0;
 	int	status;
+	int	last_status = 0;
 
-	if (cmd->infile.fd > 0)
-		close(cmd->infile.fd);
-	if (cmd->outfile.fd > 0)
-		close(cmd->outfile.fd);
-	while (waitpid(-1, &status, 0) > 0)
-		;
-	return (WEXITSTATUS(status));
+	while (i < count)
+	{
+		close_file(&cmds[i]->infile);
+		close_file(&cmds[i]->outfile);
+		i++;
+	}
+	while (wait(&status) > 0)
+		last_status = status;
+	return (WEXITSTATUS(last_status));
 }
+

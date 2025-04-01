@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/27 11:41:07 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:24:55 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ typedef struct s_file
 // - cmd_free : flag pour éviter double free
 typedef struct s_cmd
 {
-	char	*cmd_user;    // ligne de commande initiale
+	char	*cmd_user;     // ligne de commande initiale
 	char	**args;        // arguments découpés
 	char	*final_path;   // chemin absolu de la commande
 	char	**envp;        // environnement
@@ -59,14 +59,22 @@ typedef struct s_cmd
 	t_file	outfile;       // fichier de sortie
 	t_path	path_info;     // infos liées au PATH
 	int		cmd_free;      // flag de libération
+	//t_cmd   **cmds;        // Tableau de commandes
 } t_cmd;
+
+typedef struct s_exec
+{
+	t_cmd	**cmds;     // Tableau de commandes
+	int		**pipes;    // Tableau de pipes
+	int		cmd_count;  // Nombre total de commandes
+	pid_t	*pids;      // Tableau des PIDs des enfants
+} t_exec;
 
 // exec_cmd.c
 t_cmd	*init_cmd(char *input, char **envp);
 void	child_exec(t_cmd *cmd, int in_fd, int out_fd, int pipe_fd[2]);
-void	pipe_cmds(t_cmd *cmd1, t_cmd *cmd2);
-int		clean_wait(t_cmd *cmd);
-
+void	pipe_cmds(t_exec *exec);
+int		clean_wait(t_cmd **cmds, int count);
 
 // free.c
 void	free_tab(char **tab);
@@ -84,5 +92,11 @@ void	exit_error(t_cmd *cmd, char *msg);
 void	open_infile(t_file *f);
 void	open_outfile(t_file *f);
 void	close_file(t_file *f);
+
+//pipe.c
+void	close_pipes(int **pipes, int count);
+void	free_pipes(int **pipes, int count);
+void	free_exec(t_exec *exec);
+
 
 #endif
