@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/31 13:14:41 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/01 15:49:29 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,7 @@
 // dans sa_flags on met 0 pour avoir le comportement par defaut
 // pour SIGQUIT on change le gestionnaire (SIG_IGN => ignore signal)
 
-void	setup_signals(void)
-{
-	struct sigaction	sa;
-
-	sa.sa_handler = handle_signal;
-	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = 0;
-	sigaction(SIGINT, &sa, NULL);
-	sa.sa_handler = SIG_IGN;
-	sigaction(SIGQUIT, &sa, NULL);
-}
+#include "includes/parsing.h"
 
 void	handle_signal(int sig)
 {
@@ -42,4 +32,17 @@ void	handle_signal(int sig)
 			rl_redisplay();
 		}
 	}
+}
+
+void	setup_signals(void)
+{
+	struct sigaction	sa;
+
+	g_signal = 0;
+	sa.sa_handler = handle_signal;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
+	sa.sa_handler = SIG_IGN;
+	sigaction(SIGQUIT, &sa, NULL);
 }

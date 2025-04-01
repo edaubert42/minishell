@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/26 14:46:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/01 14:31:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	count_files(t_token *token, int type)
 			break ;
 		if (cur->type == FILE_IN_NAME)
 			infiles++;
-		if (cur->type == FILE_OUT_NAME || FILE_APPEND_NAME)
+		if (cur->type == FILE_OUT_NAME || cur->type == FILE_APPEND_NAME)
 			outfiles++;
 		cur = cur->next;
 	}

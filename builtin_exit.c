@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/28 14:10:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 18:59:39 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,10 @@ int	builtin_exit(t_cmd *cmd, char **env)
 
 	ft_putstr_fd("exit\n", STDERR_FILENO);
 	if (!cmd->args[1])
-		exit(g_status);
+		exit(1);
 	if (!is_number(cmd->args[1]))
 	{
-		g_status = 2;
+		// g_status = 2;
 		return (1);
 	}
 	exit_code = ft_atoi(cmd->args[1]);
@@ -55,7 +55,7 @@ int	builtin_exit(t_cmd *cmd, char **env)
 	{
 		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
 		ft_putstr_fd("too many arguments\n", STDERR_FILENO);
-		g_status = 1;
+		// g_status = 1;
 		return (1);
 	}
 	free_cmds(cmd);

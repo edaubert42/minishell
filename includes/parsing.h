@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/31 13:04:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/01 18:44:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 # include <sys/wait.h>
 # include "../libft/libft.h"
 # include <signal.h>
-
+# include "builtin.h"
 
 extern int	g_signal;
 
@@ -72,7 +72,7 @@ typedef struct s_prompt
 
 char	**free_tab(char **tab);
 char	*find_var(char *var, char **env);
-void	handle_var(t_token **token, char **env, t_prompt prompt);
+void	handle_var(t_token **token, t_prompt *prompt);
 void	print_list(t_token *tokens);
 void	add_token(t_token **head, char *value);
 void	free_tokens(t_token *tokens);
@@ -92,5 +92,12 @@ void	add_argument(t_cmd *cmd, char *arg);
 void	init_files(t_cmd **cmd, t_token *token);
 void	ft_strreplace(char **str, char *new_value);
 void	add_files_in_out(t_token *cur, t_cmd *cur_cmd);
+void	setup_signals(void);
+int		builtin_echo(t_cmd *cmd);
+void	free_all(t_prompt *prompt, char *error_msg);
+void	parse_input(t_prompt *prompt);
+void	exec_cmds(t_prompt *prompt);
+void	parse_spaces_quotes(char *input, t_token **token);
+void	remove_quotes(t_cmd *cmd);
 
 #endif

@@ -6,32 +6,12 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/28 14:07:55 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/01 18:13:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/parsing.h"
 
-void	free_cmds(t_cmd *cmd)
-{
-	t_cmd	*tmp;
-
-	tmp = cmd;
-	while (tmp)
-	{
-		if (tmp->args)
-			free_tab(tmp->args);
-		if (tmp->input_file)
-			free_tab(tmp->input_file);
-		if (tmp->output_file)
-			free_tab(tmp->output_file);
-		if (tmp->heredoc_delim)
-			free(tmp->heredoc_delim);
-		tmp = tmp->next;
-	}
-	free(cmd);
-}
-/*
 void	print_list(t_token *tokens)
 {
 	int	i;
@@ -99,4 +79,3 @@ void	print_cmd(t_cmd *cmd)
 		cur = cur->next;
 	}
 }
-*/

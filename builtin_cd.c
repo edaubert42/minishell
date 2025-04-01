@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/28 14:02:05 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 18:58:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	error_no_file_folder(char *path)
 	ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
 	ft_putstr_fd(path, STDERR_FILENO);
 	ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
-	g_status = 1;
 }
 
 int	replace_pwd(char **env, char *cwd)
@@ -76,7 +75,6 @@ int	builtin_cd(t_cmd *cmd, char **env)
 		if (!path)
 		{
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-			g_status = 1;
 			return (1);
 		}
 	}
@@ -88,7 +86,6 @@ int	builtin_cd(t_cmd *cmd, char **env)
 		return (1);
 	}
 	update_pwd(env);
-	g_status = 0;
 	return (0);
 }
 

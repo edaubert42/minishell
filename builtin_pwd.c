@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 18:33:14 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/27 11:25:08 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 18:59:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,21 +19,21 @@ int	builtin_pwd(t_cmd *cmd)
 	if (cmd->args[1])
 	{
 		ft_putstr_fd("pwd: too many arguments\n", STDERR_FILENO);
-		g_status = 1;
+		// g_status = 1;
 		return (1);
 	}
 	if (getcwd(cwd, 4096))
 	{
 		ft_putstr_fd(cwd, STDOUT_FILENO);
 		ft_putstr_fd("\n", STDOUT_FILENO);
-		g_status = 0;
+		// g_status = 0;
 		return (0);
 	}
 	else
 	{
 		ft_putstr_fd("minishell: pwd: \
 			error retrieving current directory\n", STDERR_FILENO);
-		g_status = 1;
+		// g_status = 1;
 		return (1);
 	}
 }

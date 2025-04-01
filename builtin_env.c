@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:10:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/28 14:03:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/03/31 18:58:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,5 @@ int	builtin_env(char **env)
 	i = 0;
 	while (env[i])
 		printf("%s\n", env[i++]);
-	return (g_status = 0, 1);
+	return (1);
 }
