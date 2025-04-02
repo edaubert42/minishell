@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/01 18:44:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:09:19 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,5 +99,6 @@ void	parse_input(t_prompt *prompt);
 void	exec_cmds(t_prompt *prompt);
 void	parse_spaces_quotes(char *input, t_token **token);
 void	remove_quotes(t_cmd *cmd);
+int		check_unclosed_quotes(t_prompt *prompt);
 
 #endif

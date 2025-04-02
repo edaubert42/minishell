@@ -6,11 +6,37 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/01 16:04:42 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:35:32 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/parsing.h"
+
+int	check_unclosed_quotes(t_prompt *prompt)
+{
+	int	i;
+	int	single_quote;
+	int	double_quote;
+
+	single_quote = 0;
+	double_quote = 0;
+	i = 0;
+	while (prompt->input[i])
+	{
+		if (prompt->input[i] == '"')
+			double_quote++;
+		else if (prompt->input[i] == '\'')
+			single_quote++;
+		i++;
+	}
+	if (single_quote % 2 != 0 || double_quote % 2 != 0)
+	{
+		ft_putstr_fd("minishell: syntax error: unclosed quote\n", STDERR_FILENO);
+		free(prompt->input);
+		return (-1);
+	}
+	return (0);
+}
 
 void	add_token(t_token **head, char *value)
 {

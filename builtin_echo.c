@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/31 18:58:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:15:56 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@ int	builtin_echo(t_cmd *cmd)
 	}
 	while (cmd->args[i])
 	{
-		ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
+		if (cmd->args[i][0])
+			ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
 		if (cmd->args[i + 1])
 			ft_putchar_fd(' ', STDOUT_FILENO);
 		i++;

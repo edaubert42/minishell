@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/01 18:26:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:36:01 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	main(int ac, char **av, char **env)
 			free_all(&prompt, "exit\n");
 			exit (1);
 		}
-		if (!*prompt.input)
+		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1)
 			continue ;
 		if (*prompt.input)
 			add_history(prompt.input);
