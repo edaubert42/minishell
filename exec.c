@@ -6,17 +6,78 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/27 12:17:17 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/06 20:49:21 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
+#include "Builtins/builtin.h"
 
-// Fonction de test principale
-// - Initialise deux commandes : "cat" (lecture du Makefile) et "wc -l" (comptage de lignes)
-// - Redirige la sortie de la 2e commande vers un fichier "file2.txt"
-// - Les deux commandes sont chaînées via un pipe avec la fonction pipe_cmds
-// - Nettoie ensuite la mémoire
+
+// Test sans dépendre du parsing
+t_cmd **mock_cmds(int argc, char **argv, char **envp)
+{
+	int		i = 1;
+	int		j = 0;
+	t_cmd	**cmds = malloc(sizeof(t_cmd *) * argc); // argc = nbr args + NULL
+
+	if (!cmds)
+		return (NULL);
+
+	while (i < argc)
+	{
+		cmds[j] = init_cmd(argv[i], envp);
+		i++;
+		j++;
+	}
+	cmds[j] = NULL;
+	return cmds;
+}
+
+void execute_all(t_cmd **cmds)
+{
+	t_exec exec;
+
+	exec.cmds = cmds;
+	exec.cmd_count = cmd_len(cmds);
+
+	if (exec.cmd_count == 1)
+	{
+		if (is_builtin(cmds[0]))
+			exec_builtin(cmds[0]);
+		else
+			exec_external(cmds[0]);
+	}
+	else
+	{
+		exec.pipes = create_pipes(exec.cmd_count - 1);
+		pipe_cmds(&exec);
+		free_pipes(exec.pipes, exec.cmd_count - 1);
+	}
+}
+
+int	exec(int argc, char **argv, char **envp)
+{
+	(void)argc;
+	(void)argv;
+
+	t_cmd **cmds = mock_cmds(argc, argv, envp); //Pour essai sans parsing()
+	//t_cmd **cmds = parsing(argc, argv, envp);
+
+	execute_all(cmds);
+	free_all_cmds(cmds);
+
+	return (0);
+}
+
+int main(int argc, char **argv, char **envp)
+{
+	return exec(argc, argv, envp); // ↪️ appel de ta fonction
+}
+
+
+
+/*
 int main(int argc, char **argv, char **envp)
 {
 	(void)argc;
@@ -34,3 +95,4 @@ int main(int argc, char **argv, char **envp)
 	free(c2);
 	return (0);
 }
+*/

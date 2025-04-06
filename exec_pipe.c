@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipe.c                                             :+:      :+:    :+:   */
+/*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 13:29:31 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/03/31 17:23:47 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/06 20:47:39 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
 
 void	close_pipes(int **pipes, int count)
 {
@@ -53,4 +53,25 @@ void	free_exec(t_exec *exec)
 	free(exec->cmds);
 
 	free(exec);
+}
+
+int	**create_pipes(int count)
+{
+	int	**pipes;
+	int	i;
+
+	pipes = malloc(sizeof(int *) * count);
+	if (!pipes)
+		return (NULL);
+	i = 0;
+	while (i < count)
+	{
+		pipes[i] = malloc(sizeof(int) * 2);
+		if (!pipes[i])
+			return (NULL);
+		if (pipe(pipes[i]) == -1)
+			return (NULL);
+		i++;
+	}
+	return (pipes);
 }

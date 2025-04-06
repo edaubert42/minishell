@@ -3,22 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   exec_free.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/31 14:00:56 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/06 20:20:15 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
 
 // Libère un tableau de chaînes (char **)
-// - Libère chaque élément puis le tableau lui-même
-// - Met chaque pointeur à NULL après libération
 void	free_tab(char **tab)
 {
-	int	i = 0;
-
+	int	i;
+	
+	i = 0;
 	if (!tab)
 		return;
 	while (tab[i])
@@ -32,7 +31,6 @@ void	free_tab(char **tab)
 
 // Libère proprement une structure t_cmd
 // - Libère chaque champ alloué dynamiquement (cmd_user, args, final_path...)
-// - Ne libère pas path_info.raw car il pointe dans envp (non alloué)
 // - Vérifie que final_path et path_info.full ne pointent pas sur la même adresse avant double free
 void	free_cmd(t_cmd *cmd)
 {
@@ -47,4 +45,18 @@ void	free_cmd(t_cmd *cmd)
 	// pas besoin de free path_info.raw (pointe dans envp)
 	if (cmd->path_info.full && cmd->path_info.full != cmd->final_path)
 		free(cmd->path_info.full);
+}
+
+void	free_all_cmds(t_cmd **cmds)
+{
+	int i;
+	
+	i = 0;
+	while (cmds[i])
+	{
+		free_cmd(cmds[i]);
+		free(cmds[i]);
+		i++;
+	}
+	free(cmds);
 }

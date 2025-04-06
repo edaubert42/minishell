@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/31 17:23:50 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/06 20:16:33 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
 
 // Initialise une structure t_cmd à partir d'une chaîne de commande utilisateur
 // - Alloue la structure, split la commande en arguments, récupère le path, initialise les fichiers
@@ -116,3 +116,12 @@ int	clean_wait(t_cmd **cmds, int count)
 	return (WEXITSTATUS(last_status));
 }
 
+// compte le nombre de commandes
+int	cmd_len(t_cmd **cmds)
+{
+	int i = 0;
+
+	while (cmds[i])
+		i++;
+	return (i);
+}

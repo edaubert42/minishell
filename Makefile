@@ -6,7 +6,7 @@
 #    By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/03/23 10:51:45 by jbensimo         ###   ########.fr        #
+#    Updated: 2025/04/06 20:20:02 by jbensimo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,10 +15,10 @@ NAME	= minishell
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 
-SRC		= $(wildcard *.c)
-OBJ		= $(SRC:.c=.o)
+SRC		:= $(wildcard *.c) $(wildcard Builtins/*.c)
+OBJ		:= $(patsubst %.c,%.o,$(SRC))
 
-INCLUDES = -Iincludes -Ilibft
+INCLUDES = -I. -Iincludes -Ilibft
 
 LIBFT_DIR = libft
 LIBFT	= $(LIBFT_DIR)/libft.a
@@ -40,5 +40,8 @@ fclean: clean
 	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 .PHONY: all clean fclean re

@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/27 11:29:46 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/06 20:20:13 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
 
 // Récupère la variable PATH depuis l'environnement
 // - Parcourt envp[] pour trouver "PATH="
