@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_echo.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:08:08 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 19:33:41 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ int	builtin_echo(t_cmd *cmd)
 	}
 	while (cmd->args[i])
 	{
+		if (ft_strncmp(cmd->args[i], "$", 2) == 0)
+			i++;
 		if (cmd->args[i][0])
 			ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
 		if (cmd->args[i + 1])

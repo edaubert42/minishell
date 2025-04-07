@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 17:31:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 18:50:06 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,7 @@ void	close_file(t_file *f);
 
 // exec.c
 t_cmd	**mock_cmds(int argc, char **argv, char **envp);
-void	execute_all(t_prompt *prompt);
-int		exec(t_prompt *prompt);
+void	execute(t_prompt *prompt);
 
 
 // exec_extenal.c

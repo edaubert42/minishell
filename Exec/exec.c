@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 16:35:10 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 18:51:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,14 @@ t_cmd **mock_cmds(int argc, char **argv, char **envp)
 	return cmds;
 }*/
 
-void	execute_all(t_prompt *prompt)
+void	execute(t_prompt *prompt)
 {
 	if (prompt->cmd_count == 1)
 	{
-		if (is_builtin(&prompt->cmd[0]))
-			exec_builtin(&prompt->cmd[0]);
+		if (is_builtin(prompt->cmd))
+			exec_builtin(prompt);
 		else
-			exec_external(&prompt->cmd[0], prompt);
+			exec_external(prompt->cmd, prompt);
 	}
 	else
 	{
@@ -50,13 +50,13 @@ void	execute_all(t_prompt *prompt)
 	}
 }
 
-int	exec(t_prompt *prompt)
-{
-	execute_all(prompt);
-	free_all_cmds(&prompt->cmd);
+// int	exec(t_prompt *prompt)
+// {
+// 	execute_all(prompt);
+// 	free_all_cmds(&prompt->cmd);
 
-	return (0);
-}
+// 	return (0);
+// }
 
 /*int main(int argc, char **argv, char **envp)
 {

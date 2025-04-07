@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 16:49:10 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 19:18:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,9 @@ char	*get_var_value(char *var_name, char **env)
 
 int	find_var_end(char *token, int start)
 {
-	while (token[start]
-		&& (ft_isalnum(token[start]) || token[start] == '_' ))
+	if (token[start] == '$')
+		start++;
+	while (token[start] && (ft_isalnum(token[start]) || token[start] == '_' ))
 		start++;
 	return (start);
 }
@@ -82,8 +83,8 @@ void	handle_var(t_token **token, t_prompt *prompt)
 	cur = *token;
 	while (cur)
 	{
-		i = 0;
-		while (cur->value[i])
+		i = -1;
+		while (cur->value[++i])
 		{
 			if (cur->value[i] == '\'')
 			{
@@ -91,12 +92,12 @@ void	handle_var(t_token **token, t_prompt *prompt)
 				while (cur->value[i] && cur->value[i] != '\'')
 					i++;
 			}
-			else if (cur->value[i] == '$' && cur->value[i]
+			else if (cur->value[i] == '$' && cur->value[i + 1] == '"')
+				i++;
+			else if (cur->value[i] == '$' && cur->value[i + 1]
 				&& (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
 				cur->value = replace_by_var(cur->value, i, prompt);
-			else
-				i++;
 		}
 		cur = cur->next;
 	}

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 17:53:49 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 18:51:48 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	add_cmd(t_cmd **cmd)
 	// new_cmd->append_mode = 0;
 	// new_cmd->heredoc_delim = NULL;
 	// new_cmd->next = NULL;
-	new_cmd->infile = ft_calloc(1, sizeof(t_file));
+	// new_cmd->infile = ft_calloc(1, sizeof(t_file));
 	if (!*cmd)
 		*cmd = new_cmd;
 	else
