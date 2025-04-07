@@ -1,12 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell.h                                        :+:      :+:    :+:   */
+/*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+<<<<<<< HEAD:minishell.h
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
 /*   Updated: 2025/04/06 20:10:27 by jbensimo         ###   ########.fr       */
+=======
+/*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
+/*   Updated: 2025/03/21 15:48:12 by edaubert         ###   ########.fr       */
+>>>>>>> refs/remotes/origin/dev:includes/exec.h
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +22,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+<<<<<<< HEAD:minishell.h
 # include <string.h>
 # include <sys/types.h>
 # include <sys/wait.h>
@@ -25,6 +31,10 @@
 
 // Libft
 # include "libft/libft.h"
+=======
+# include <stdio.h>
+# include "../libft/libft.h"
+>>>>>>> refs/remotes/origin/dev:includes/exec.h
 
 
 typedef struct s_path

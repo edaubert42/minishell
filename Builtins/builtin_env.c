@@ -3,25 +3,59 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/06 19:02:06 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 11:06:52 by jbensimo         ###   ########.fr       */
+/*   Created: 2025/03/27 17:10:59 by edaubert          #+#    #+#             */
+/*   Updated: 2025/04/07 12:07:48 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtin.h"
+#include "includes/builtin_ed.h"
 
-// liste toutes les variables d’environnement
-void	builtin_env(t_cmd *cmd)
+int	var_is_here(char *var, char **env)
 {
-	int	i = 0;
+	int	i;
+	int	pos;
 
-	while (cmd->envp[i])
+	i = 0;
+	pos = 0;
+	while (env[i])
 	{
-		ft_putstr_fd(cmd->envp[i], 1);
-		write(1, "\n", 1);
+		pos = find_pos_equal(var);
+		if (ft_strncmp(var, env[i], pos) == 0)
+			return (1);
 		i++;
 	}
-	(void)cmd;
+	return (0);
+}
+
+char	**dup_env(char **env)
+{
+	char	**new_env;
+	int		i;
+	int		count;
+
+	count = 0;
+	while (env[count])
+		count++;
+	new_env = malloc((count + 1) * sizeof(char *));
+	if (!new_env)
+		return (NULL);
+	i = -1;
+	while (++i < count)
+		new_env[i] = ft_strdup(env[i]);
+	new_env[i] = NULL;
+	return (new_env);
+}
+
+int	builtin_env(char **env)
+{
+	int	i;
+
+	if (!env || !env[0])
+		return (0);
+	i = 0;
+	while (env[i])
+		printf("%s\n", env[i++]);
+	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:04:45 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:47:35 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 12:38:00 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,9 @@ void	builtin_unset(t_cmd *cmd);
 int		is_builtin(t_cmd *cmd);
 void	exec_builtin(t_cmd *cmd);
 void	dispatch_builtin(t_cmd *cmd);
+char	**dup_env(char **env);
+int		var_is_here(char *var, char **env);
+int		var_is_valid(char *var);
+int		find_pos_equal(char *str);
 
 #endif

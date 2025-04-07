@@ -3,35 +3,63 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/06 19:04:28 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 11:07:25 by jbensimo         ###   ########.fr       */
+/*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
+/*   Updated: 2025/04/07 12:07:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtin.h"
+#include "includes/builtin_ed.h"
 
-// quitte le minishell proprement
-void	builtin_exit(t_cmd *cmd)
+void	error_numeric_arg(char *str)
 {
-	int	code = 0;
+	ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
+	ft_putstr_fd(str, STDERR_FILENO);
+	ft_putstr_fd(": numeric argument required\n", STDERR_FILENO);
+}
 
-	ft_putstr_fd("exit\n", 1);
+int	is_number(char *str)
+{
+	int	i;
 
-	if (cmd->args[1])
+	i = 0;
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	while (str[i])
 	{
-		if (!ft_isnumber(cmd->args[1]))
+		if (!ft_isdigit(str[i]))
 		{
-			ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
-			exit(2);
+			error_numeric_arg(str);
+			return (0);
 		}
-		if (cmd->args[2])
-		{
-			ft_putstr_fd("minishell: exit: too many arguments\n", 2);
-			return;
-		}
-		code = ft_atoi(cmd->args[1]);
+		i++;
 	}
-	exit(code);
+	return (1);
+}
+
+int	builtin_exit(t_cmd *cmd, char **env)
+{
+	long	exit_code;
+
+	ft_putstr_fd("exit\n", STDERR_FILENO);
+	if (!cmd->args[1])
+		exit(1);
+	if (!is_number(cmd->args[1]))
+	{
+		// g_status = 2;
+		return (1);
+	}
+	exit_code = ft_atoi(cmd->args[1]);
+	if (cmd->args[2])
+	{
+		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
+		ft_putstr_fd("too many arguments\n", STDERR_FILENO);
+		// g_status = 1;
+		return (1);
+	}
+	free_cmds(cmd);
+	free_tab(env);
+	exit((unsigned char)exit_code);
+	return (0);
 }
