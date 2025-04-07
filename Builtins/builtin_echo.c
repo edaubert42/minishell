@@ -6,12 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:55:47 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:47:45 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 11:06:25 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtin.h"
 
+// affiche un message simple
 void	builtin_echo(t_cmd *cmd)
 {
 	int	i = 1;

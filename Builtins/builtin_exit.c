@@ -6,13 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:04:28 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:13:56 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 11:07:25 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtin.h"
 
-// Quitter proprement ton minishell
+// quitte le minishell proprement
 void	builtin_exit(t_cmd *cmd)
 {
 	int	code = 0;

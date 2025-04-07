@@ -6,13 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:02:06 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:13:58 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 11:06:52 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtin.h"
 
-// Afficher toutes les variables d’environnement, ligne par ligne
+// liste toutes les variables d’environnement
 void	builtin_env(t_cmd *cmd)
 {
 	int	i = 0;

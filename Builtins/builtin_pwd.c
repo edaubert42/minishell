@@ -6,12 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:59:32 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:13:52 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 11:07:59 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtin.h"
 
+// affiche le chemin actuel
 void	builtin_pwd(t_cmd *cmd)
 {
 	char	buffer[4096];

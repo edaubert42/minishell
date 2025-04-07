@@ -6,12 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:12:03 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:13:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 11:07:43 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtin.h"
 
+// ajoute/modifie une variable
 void	builtin_export(t_cmd *cmd)
 {
 	int	i = 1;
