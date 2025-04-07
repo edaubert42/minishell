@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 15:01:34 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:35:10 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,19 +33,19 @@ t_cmd **mock_cmds(int argc, char **argv, char **envp)
 	return cmds;
 }*/
 
-void execute_all(t_prompt *prompt)
+void	execute_all(t_prompt *prompt)
 {
 	if (prompt->cmd_count == 1)
 	{
-		if (is_builtin(prompt->cmd[0]))
-			exec_builtin(prompt->cmd[0]);
+		if (is_builtin(&prompt->cmd[0]))
+			exec_builtin(&prompt->cmd[0]);
 		else
-			exec_external(prompt->cmd[0]);
+			exec_external(&prompt->cmd[0], prompt);
 	}
 	else
 	{
 		prompt->pipes = create_pipes(prompt->cmd_count - 1);
-		pipe_cmds(&prompt);
+		pipe_cmds(prompt);
 		free_pipes(prompt->pipes, prompt->cmd_count - 1);
 	}
 }
@@ -53,7 +53,7 @@ void execute_all(t_prompt *prompt)
 int	exec(t_prompt *prompt)
 {
 	execute_all(prompt);
-	free_all_cmds(prompt->cmd);
+	free_all_cmds(&prompt->cmd);
 
 	return (0);
 }

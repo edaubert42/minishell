@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:43:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,16 @@
 // Récupère la variable PATH depuis l'environnement
 // - Parcourt envp[] pour trouver "PATH="
 // - Stocke le chemin brut dans cmd->path_info.raw (sans le "PATH=")
-void	get_path_from_env(t_cmd *cmd)
+void	get_path_from_env(t_cmd *cmd, char **env)
 {
 	int	i;
-	
+
 	i = 0;
-	while (cmd->envp[i])
+	while (env[i])
 	{
-		if (ft_strncmp(cmd->envp[i], "PATH=", 5) == 0)
+		if (ft_strncmp(env[i], "PATH=", 5) == 0)
 		{
-			cmd->path_info.raw = cmd->envp[i] + 5;
+			cmd->path_info.raw = env[i] + 5;
 			return;
 		}
 		i++;
@@ -36,7 +36,7 @@ void	get_path_from_env(t_cmd *cmd)
 // - Si déjà accessible tel quel, copie simplement
 // - Sinon : récupère le PATH, le découpe, et teste chaque chemin
 // - Stocke le bon chemin trouvé dans cmd->final_path
-void	search_path(t_cmd *cmd)
+void	search_path(t_cmd *cmd, char **env)
 {
 	int	i = 0;
 
@@ -46,7 +46,7 @@ void	search_path(t_cmd *cmd)
 		if_not(cmd->final_path, cmd, "Error: malloc final_path failed\n");
 		return;
 	}
-	get_path_from_env(cmd);
+	get_path_from_env(cmd, env);
 	if_not(cmd->path_info.raw, cmd, "Error: PATH not found\n");
 
 	cmd->path_info.paths = ft_split(cmd->path_info.raw, ':');

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 14:43:00 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 17:41:07 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,15 @@
 
 void	count_cmds(t_prompt *prompt)
 {
-	prompt->cmd_count = cmd_len(prompt->cmd);
+	prompt->cmd_count = cmd_len(prompt);
 }
 
-void	count_args(t_cmd *cmd)
+void	count_args(t_prompt *prompt)
 {
 	int		i;
 	t_cmd	*cur;
 
-	cur = cmd;
+	cur = prompt->cmd;
 	while (cur)
 	{
 		i = 0;
@@ -41,9 +41,9 @@ void	define_infile_outfile(t_prompt *prompt)
 	while (cur)
 	{
 		if (cur->input_file && cur->input_file[0])
-			cur->infile.name = ft_strdup(last_string(cur->input_file));
+			cur->infile.name = last_string(cur->input_file);
 		if (cur->output_file && cur->output_file[0])
-			cur->outfile.name = ft_strdup(last_string(cur->input_file));
+			cur->outfile.name = last_string(cur->input_file);
 		cur = cur->next;
 	}
 }

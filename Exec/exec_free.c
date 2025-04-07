@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_free.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:55 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:53:43 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	free_tab(char **tab)
 {
 	int	i;
-	
+
 	i = 0;
 	if (!tab)
 		return;
@@ -34,8 +34,8 @@ void	free_tab(char **tab)
 // - Vérifie que final_path et path_info.full ne pointent pas sur la même adresse avant double free
 void	free_cmd(t_cmd *cmd)
 {
-	if (cmd->cmd_user)
-		free(cmd->cmd_user);
+	// if (cmd->cmd_user)
+	// 	free(cmd->cmd_user);
 	if (cmd->args)
 		free_tab(cmd->args);
 	if (cmd->final_path)

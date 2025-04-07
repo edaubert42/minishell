@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 13:29:31 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:53 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:45:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,24 +35,24 @@ void	free_pipes(int **pipes, int count)
 	free(pipes);
 }
 
-void	free_exec(t_exec *exec)
+void	free_exec(t_prompt *prompt)
 {
 	int	i = 0;
 
-	while (i < exec->cmd_count - 1)
-		free(exec->pipes[i++]);
-	free(exec->pipes);
+	while (i < prompt->cmd_count - 1)
+		free(prompt->pipes[i++]);
+	free(prompt->pipes);
 
 	i = 0;
-	while (i < exec->cmd_count)
+	while (i < prompt->cmd_count)
 	{
-		free_cmd(exec->cmds[i]);
-		free(exec->cmds[i]);
+		free_cmd(&prompt->cmd[i]);
+		free(&prompt->cmd[i]);
 		i++;
 	}
-	free(exec->cmds);
+	free(prompt->cmd);
 
-	free(exec);
+	free(prompt);
 }
 
 int	**create_pipes(int count)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:36 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:49:10 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	char	*var_value;
 
 	if (token[i + 1] == '$')
-		var_value = ft_itoa(prompt.pid);
+		var_value = ft_itoa(prompt.pid_minishell);
 	else
-		var_value = ft_itoa(prompt.pid);
+		var_value = ft_itoa(prompt.pid_minishell);
 	new_token = switch_content(token, i, i + 1, var_value);
 	return (new_token);
 }

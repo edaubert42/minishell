@@ -1,0 +1,404 @@
+==250128== Memcheck, a memory error detector
+==250128== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==250128== Using Valgrind-3.18.1-42b08ed5bd-20211015 and LibVEX; rerun with -h for copyright info
+==250128== Command: ./minishell
+==250128== Parent PID: 220488
+==250128== 
+--250128-- 
+--250128-- Valgrind options:
+--250128--    --suppressions=readline.supp
+--250128--    --leak-check=full
+--250128--    --show-leak-kinds=all
+--250128--    --track-origins=yes
+--250128--    --verbose
+--250128--    --log-file=valgrind-out.txt
+--250128-- Contents of /proc/version:
+--250128--   Linux version 5.15.0-136-generic (buildd@lcy02-amd64-034) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #147-Ubuntu SMP Sat Mar 15 15:53:30 UTC 2025
+--250128-- 
+--250128-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-rdtscp-sse3-ssse3-avx-f16c-rdrand
+--250128-- Page sizes: currently 4096, max supported 4096
+--250128-- Valgrind library directory: /usr/libexec/valgrind
+--250128-- Reading syms from /home/edaubert/Common Core/minishell/minishell
+--250128-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--250128--   Considering /usr/lib/debug/.build-id/e4/de036b19e4768e7591b596c4be9f9015f2d28a.debug ..
+--250128--   .. build-id is valid
+--250128-- Reading syms from /usr/libexec/valgrind/memcheck-amd64-linux
+--250128--    object doesn't have a symbol table
+--250128--    object doesn't have a dynamic symbol table
+--250128-- Scheduler: using generic scheduler lock implementation.
+--250128-- Reading suppressions file: readline.supp
+--250128-- Reading suppressions file: /usr/libexec/valgrind/default.supp
+==250128== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-250128-by-edaubert-on-???
+==250128== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-250128-by-edaubert-on-???
+==250128== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-250128-by-edaubert-on-???
+==250128== 
+==250128== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==250128== don't want to do, unless you know exactly what you're doing,
+==250128== or are doing some strange experiment):
+==250128==   /usr/bin/vgdb --pid=250128 ...command...
+==250128== 
+==250128== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==250128==   /path/to/gdb ./minishell
+==250128== and then give GDB the following command
+==250128==   target remote | /usr/bin/vgdb --pid=250128
+==250128== --pid is optional if only one valgrind process is running
+==250128== 
+--250128-- REDIR: 0x402aa40 (ld-linux-x86-64.so.2:strlen) redirected to 0x580bcec2 (???)
+--250128-- REDIR: 0x402a810 (ld-linux-x86-64.so.2:index) redirected to 0x580bcedc (???)
+--250128-- Reading syms from /usr/libexec/valgrind/vgpreload_core-amd64-linux.so
+--250128--    object doesn't have a symbol table
+--250128-- Reading syms from /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so
+--250128--    object doesn't have a symbol table
+==250128== WARNING: new redirection conflicts with existing -- ignoring it
+--250128--     old: 0x0402aa40 (strlen              ) R-> (0000.0) 0x580bcec2 ???
+--250128--     new: 0x0402aa40 (strlen              ) R-> (2007.0) 0x0484ee30 strlen
+--250128-- REDIR: 0x4027220 (ld-linux-x86-64.so.2:strcmp) redirected to 0x484fcd0 (strcmp)
+--250128-- REDIR: 0x402afa0 (ld-linux-x86-64.so.2:mempcpy) redirected to 0x4853840 (mempcpy)
+--250128-- Reading syms from /usr/lib/x86_64-linux-gnu/libreadline.so.8.1
+--250128--    object doesn't have a symbol table
+--250128-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--250128--   Considering /usr/lib/debug/.build-id/cd/410b710f0f094c6832edd95931006d883af48e.debug ..
+--250128--   .. build-id is valid
+==250128== WARNING: new redirection conflicts with existing -- ignoring it
+--250128--     old: 0x0496ec60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--250128--     new: 0x0496ec60 (memalign            ) R-> (1017.0) 0x0484e050 aligned_alloc
+==250128== WARNING: new redirection conflicts with existing -- ignoring it
+--250128--     old: 0x0496ec60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--250128--     new: 0x0496ec60 (memalign            ) R-> (1017.0) 0x0484e020 aligned_alloc
+==250128== WARNING: new redirection conflicts with existing -- ignoring it
+--250128--     old: 0x0496ec60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--250128--     new: 0x0496ec60 (memalign            ) R-> (1017.0) 0x0484e050 aligned_alloc
+==250128== WARNING: new redirection conflicts with existing -- ignoring it
+--250128--     old: 0x0496ec60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--250128--     new: 0x0496ec60 (memalign            ) R-> (1017.0) 0x0484e020 aligned_alloc
+--250128-- Reading syms from /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+--250128--    object doesn't have a symbol table
+--250128-- REDIR: 0x4971720 (libc.so.6:strnlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49719e0 (libc.so.6:strpbrk) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49712e0 (libc.so.6:strcmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498fcd0 (libc.so.6:wcsnlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49726d0 (libc.so.6:memset) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498e540 (libc.so.6:wcslen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972c10 (libc.so.6:memcpy@@GLIBC_2.14) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498e370 (libc.so.6:wcschr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971260 (libc.so.6:index) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971960 (libc.so.6:rindex) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49725a0 (libc.so.6:memmove) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498e3f0 (libc.so.6:wcscmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49729e0 (libc.so.6:stpncpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498e9b0 (libc.so.6:wmemchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971830 (libc.so.6:strncmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972a70 (libc.so.6:strcasecmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971420 (libc.so.6:strcspn) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x498e470 (libc.so.6:wcscpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49711d0 (libc.so.6:strcat) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972b60 (libc.so.6:strncasecmp_l) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972480 (libc.so.6:bcmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x497a570 (libc.so.6:memrchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4974010 (libc.so.6:strchrnul) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971390 (libc.so.6:strcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972b10 (libc.so.6:strcasecmp_l) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49716a0 (libc.so.6:strlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49718d0 (libc.so.6:strncpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972950 (libc.so.6:stpcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49723f0 (libc.so.6:memchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4971b00 (libc.so.6:strspn) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49727d0 (libc.so.6:mempcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972ac0 (libc.so.6:strncasecmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4973f80 (libc.so.6:rawmemchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49717a0 (libc.so.6:strncat) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x49fd280 (libc.so.6:__memcpy_chk) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4972310 (libc.so.6:strstr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--250128-- REDIR: 0x4983650 (libc.so.6:__strrchr_sse2) redirected to 0x484e870 (__strrchr_sse2)
+--250128-- REDIR: 0x496e0a0 (libc.so.6:malloc) redirected to 0x4848820 (malloc)
+--250128-- REDIR: 0x4983950 (libc.so.6:__strlen_sse2) redirected to 0x484ed70 (__strlen_sse2)
+--250128-- REDIR: 0x498d870 (libc.so.6:memcpy@GLIBC_2.2.5) redirected to 0x484fe00 (memcpy@GLIBC_2.2.5)
+--250128-- REDIR: 0x4983440 (libc.so.6:__strchrnul_sse2) redirected to 0x4853330 (strchrnul)
+--250128-- REDIR: 0x490e150 (libc.so.6:setenv) redirected to 0x48542d0 (setenv)
+--250128-- REDIR: 0x4983210 (libc.so.6:__strchr_sse2) redirected to 0x484e990 (__strchr_sse2)
+--250128-- REDIR: 0x4a5ca40 (libc.so.6:__strncmp_sse42) redirected to 0x484f500 (__strncmp_sse42)
+--250128-- REDIR: 0x496e740 (libc.so.6:realloc) redirected to 0x484dc50 (realloc)
+--250128-- REDIR: 0x498d850 (libc.so.6:__mempcpy_sse2_unaligned) redirected to 0x4853440 (mempcpy)
+--250128-- REDIR: 0x497bd70 (libc.so.6:__strcmp_sse2_unaligned) redirected to 0x484fbd0 (strcmp)
+--250128-- REDIR: 0x496f520 (libc.so.6:calloc) redirected to 0x484d9d0 (calloc)
+--250128-- REDIR: 0x4983af0 (libc.so.6:__strnlen_sse2) redirected to 0x484ecb0 (strnlen)
+--250128-- REDIR: 0x496e3e0 (libc.so.6:free) redirected to 0x484b210 (free)
+--250128-- REDIR: 0x4988890 (libc.so.6:__strcpy_sse2_unaligned) redirected to 0x484ee60 (strcpy)
+--250128-- REDIR: 0x4971fc0 (libc.so.6:__GI_strstr) redirected to 0x4853ae0 (__strstr_sse2)
+--250128-- REDIR: 0x498d860 (libc.so.6:__memcpy_chk_sse2_unaligned) redirected to 0x4853940 (__memcpy_chk)
+--250128-- REDIR: 0x498df60 (libc.so.6:__memset_sse2_unaligned) redirected to 0x4852770 (memset)
+--250128-- REDIR: 0x4988ec0 (libc.so.6:__strncpy_sse2_unaligned) redirected to 0x484f2e0 (__strncpy_sse2_unaligned)
+--250128-- REDIR: 0x497d880 (libc.so.6:__memchr_sse2) redirected to 0x484fd50 (memchr)
+--250128-- REDIR: 0x4989ed0 (libc.so.6:__stpcpy_sse2_unaligned) redirected to 0x4852370 (__stpcpy_sse2_unaligned)
+--250128-- REDIR: 0x4a63130 (libc.so.6:__strcasecmp_avx) redirected to 0x484f560 (strcasecmp)
+--250128-- REDIR: 0x4a647b0 (libc.so.6:__strncasecmp_avx) redirected to 0x484f640 (strncasecmp)
+--250128-- REDIR: 0x4a6bb30 (libc.so.6:__memcmp_sse4_1) redirected to 0x4851f80 (__memcmp_sse4_1)
+==250128== Conditional jump or move depends on uninitialised value(s)
+==250128==    at 0x402F5C: cmd_len (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4038F4: count_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403AC7: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Uninitialised value was created by a stack allocation
+==250128==    at 0x4014D0: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 8
+==250128==    at 0x4019E7: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c20 is 8 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 4
+==250128==    at 0x401A03: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c18 is 0 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 4
+==250128==    at 0x401A11: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c18 is 0 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 4
+==250128==    at 0x401A1F: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c28 is 16 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 4
+==250128==    at 0x401A2D: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c28 is 16 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Use of uninitialised value of size 8
+==250128==    at 0x4065D3: ft_strncmp (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4017EC: dispatch_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401A42: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== Invalid read of size 1
+==250128==    at 0x4065D3: ft_strncmp (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4017EC: dispatch_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401A42: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x6f686365 is not stack'd, malloc'd or (recently) free'd
+==250128== 
+==250128== 
+==250128== Process terminating with default action of signal 11 (SIGSEGV)
+==250128==  Access not within mapped region at address 0x6F686365
+==250128==    at 0x4065D3: ft_strncmp (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4017EC: dispatch_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401A42: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  If you believe this happened as a result of a stack
+==250128==  overflow in your program's main thread (unlikely but
+==250128==  possible), you can try to increase the size of the
+==250128==  main thread stack using the --main-stacksize= flag.
+==250128==  The main thread stack size used in this run was 8388608.
+==250128== 
+==250128== HEAP SUMMARY:
+==250128==     in use at exit: 219,613 bytes in 333 blocks
+==250128==   total heap usage: 519 allocs, 186 frees, 234,062 bytes allocated
+==250128== 
+==250128== Searching for pointers to 333 not-freed blocks
+==250128== Checked 258,344 bytes
+==250128== 
+==250128== 10 bytes in 2 blocks are still reachable in loss record 6 of 86
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40615A: ft_strdup (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403D2C: add_argument (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4040A4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 24 bytes in 1 blocks are still reachable in loss record 23 of 86
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 120 bytes in 1 blocks are still reachable in loss record 34 of 86
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ED5: add_cmd (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403F7C: init_cmd (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FD7: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 624 bytes in 1 blocks are still reachable in loss record 43 of 86
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x401F65: dup_env (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401481: init_prompt (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4014FD: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 4,374 bytes in 77 blocks are still reachable in loss record 72 of 86
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40615A: ft_strdup (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401FAB: dup_env (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401481: init_prompt (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4014FD: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== LEAK SUMMARY:
+==250128==    definitely lost: 0 bytes in 0 blocks
+==250128==    indirectly lost: 0 bytes in 0 blocks
+==250128==      possibly lost: 0 bytes in 0 blocks
+==250128==    still reachable: 5,152 bytes in 82 blocks
+==250128==         suppressed: 214,461 bytes in 251 blocks
+==250128== 
+==250128== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)
+==250128== 
+==250128== 1 errors in context 1 of 8:
+==250128== Invalid read of size 1
+==250128==    at 0x4065D3: ft_strncmp (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4017EC: dispatch_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401A42: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x6f686365 is not stack'd, malloc'd or (recently) free'd
+==250128== 
+==250128== 
+==250128== 1 errors in context 2 of 8:
+==250128== Use of uninitialised value of size 8
+==250128==    at 0x4065D3: ft_strncmp (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4017EC: dispatch_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401A42: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 3 of 8:
+==250128== Invalid read of size 4
+==250128==    at 0x401A2D: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c28 is 16 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 4 of 8:
+==250128== Invalid read of size 4
+==250128==    at 0x401A1F: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c28 is 16 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 5 of 8:
+==250128== Invalid read of size 4
+==250128==    at 0x401A11: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c18 is 0 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 6 of 8:
+==250128== Invalid read of size 4
+==250128==    at 0x401A03: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c18 is 0 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 7 of 8:
+==250128== Invalid read of size 8
+==250128==    at 0x4019E7: exec_builtin (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B0A: execute_all (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x402B84: exec (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x40158E: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Address 0x4b67c20 is 8 bytes after a block of size 24 alloc'd
+==250128==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==250128==    by 0x40644D: ft_calloc (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403E21: init_args (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403FE4: define_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403ABE: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+==250128== 
+==250128== 1 errors in context 8 of 8:
+==250128== Conditional jump or move depends on uninitialised value(s)
+==250128==    at 0x402F5C: cmd_len (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x4038F4: count_cmds (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x403AC7: parse_input (in /home/edaubert/Common Core/minishell/minishell)
+==250128==    by 0x401585: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128==  Uninitialised value was created by a stack allocation
+==250128==    at 0x4014D0: main (in /home/edaubert/Common Core/minishell/minishell)
+==250128== 
+--250128-- 
+--250128-- used_suppression:     77 readline readline.supp:2 suppressed: 210,399 bytes in 247 blocks
+--250128-- used_suppression:      4 readline readline.supp:8 suppressed: 4,062 bytes in 4 blocks
+==250128== 
+==250128== ERROR SUMMARY: 8 errors from 8 contexts (suppressed: 0 from 0)

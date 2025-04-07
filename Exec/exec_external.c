@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:57 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 16:35:32 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-void exec_external(t_cmd *cmd)
+void exec_external(t_cmd *cmd, t_prompt *prompt)
 {
 	pid_t pid;
 
@@ -32,7 +32,7 @@ void exec_external(t_cmd *cmd)
 		if (cmd->outfile.fd != -1)
 			dup2(cmd->outfile.fd, STDOUT_FILENO);
 
-		execve(cmd->final_path, cmd->args, cmd->envp);
+		execve(cmd->final_path, cmd->args, prompt->env);
 		perror("execve");
 		exit_error(cmd, "Error: execve failed");
 	}
