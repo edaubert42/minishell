@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 14:04:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,29 +41,29 @@ typedef struct s_path
 	char			*raw;		// valeur brute de PATH
 	char			**paths;	// tableau des répertoires de PATH
 	char			*full;		// chemin complet vers la commande
-} t_path;
+}	t_path;
 
 typedef struct s_file
 {
 	char			*name; // nom du fichier
-	int				fd;   // file descriptor
-} t_file;
+	int				fd; // file descriptor
+}	t_file;
 
 typedef struct s_cmd
 {
-	char			**args;        // arguments découpés
-	char			*final_path;   // chemin absolu de la commande
-	t_file			infile;        // fichier d'entrée
-	t_file			outfile;       // fichier de sortie
-	t_path			path_info;     // infos liées au PATH
-	int				cmd_free;      // flag de libération
+	char			**args;			// arguments découpés
+	char			*final_path;	// chemin absolu de la commande
+	t_file			infile;			// fichier d'entrée
+	t_file			outfile;		// fichier de sortie
+	t_path			path_info;		// infos liées au PATH
+	int				cmd_free;		// flag de libération
 	int				arg_count;
 	char			**input_file;
 	char			**output_file;
 	int				append_mode;
 	char			*heredoc_delim;
 	struct s_cmd	*next;
-} t_cmd;
+}	t_cmd;
 
 
 typedef struct s_prompt
@@ -77,6 +77,6 @@ typedef struct s_prompt
 	char			**env;
 	int				running;
 	int				exit_code;
-} t_prompt;
+}	t_prompt;
 
 #endif

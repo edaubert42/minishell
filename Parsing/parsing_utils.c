@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:22 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 14:25:56 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,4 +73,17 @@ char	*ft_chardup(char c, int nb)
 		dup[i++] = c;
 	dup[i] = '\0';
 	return (dup);
+}
+
+char	*last_string(char **tab)
+{
+	int	i;
+
+	i = 0;
+	while (tab[i])
+		i++;
+	if (i > 0)
+		return (tab[i - 1]);
+	else
+		return (NULL);
 }

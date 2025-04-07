@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 15:02:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	main(int ac, char **av, char **env)
 			add_history(prompt.input);
 		parse_input(&prompt);
 		// print_cmd(prompt.cmd);
-		exec_cmds(&prompt);
+		exec(&prompt);
 		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
 		if (ft_strncmp(prompt.input, "exit", 4) == 0)
 			prompt.running = 0;

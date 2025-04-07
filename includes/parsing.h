@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 14:42:00 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,5 +67,7 @@ void	exec_cmds(t_prompt *prompt);
 void	parse_spaces_quotes(char *input, t_token **token);
 void	remove_quotes(t_cmd *cmd);
 int		check_unclosed_quotes(t_prompt *prompt);
+char	*last_string(char **tab);
+void	count_args(t_cmd *cmd);
 
 #endif
