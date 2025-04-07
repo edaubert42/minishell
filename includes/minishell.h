@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 14:04:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 15:13:08 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_cmd
 
 typedef struct s_prompt
 {
-	t_cmd			**cmd;     // Tableau de commandes *
+	t_cmd			*cmd;     // Tableau de commandes **
 	int				**pipes;    // Tableau de pipes
 	int				cmd_count;  // Nombre total de commandes
 	pid_t			*pids;      // Tableau des PIDs des enfants
