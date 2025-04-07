@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:10:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 12:07:48 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:08:06 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/builtin_ed.h"
+#include "includes/minishell.h"
 
 int	var_is_here(char *var, char **env)
 {

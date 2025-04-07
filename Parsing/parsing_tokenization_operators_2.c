@@ -3,18 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_operators_2.c                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/03/21 15:07:53 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/03/27 11:23:24 by edaubert         ###   ########.fr       */
->>>>>>> Edouard
+/*   Updated: 2025/04/07 13:07:33 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
+#include "includes/minishell.h"
 
 void	add_special_char(t_token **token, char *value, int *i)
 {

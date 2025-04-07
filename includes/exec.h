@@ -3,76 +3,57 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-<<<<<<< HEAD:minishell.h
-/*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:10:27 by jbensimo         ###   ########.fr       */
-=======
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 15:48:12 by edaubert         ###   ########.fr       */
->>>>>>> refs/remotes/origin/dev:includes/exec.h
+/*   Updated: 2025/04/06 20:47:32 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINISHELL_H
-# define MINISHELL_H
+#ifndef EXEC_H
+# define EXEC_H
 
-// Libs
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
-<<<<<<< HEAD:minishell.h
-# include <string.h>
-# include <sys/types.h>
-# include <sys/wait.h>
-# include <fcntl.h>
-# include <limits.h>
+# include "minishell.h"
 
-// Libft
-# include "libft/libft.h"
-=======
-# include <stdio.h>
-# include "../libft/libft.h"
->>>>>>> refs/remotes/origin/dev:includes/exec.h
+// exec_cmd.c
+t_cmd	*init_cmd(char *input, char **envp);
+void	child_exec(t_cmd *cmd, int in_fd, int out_fd, int pipe_fd[2]);
+void	pipe_cmds(t_exec *exec);
+int		clean_wait(t_cmd **cmds, int count);
+int		cmd_len(t_cmd **cmds);
+
+// exec_free.c
+void	free_tab(char **tab);
+void	free_cmd(t_cmd *cmd);
+void	free_all_cmds(t_cmd **cmds);
+
+// exec_path.c
+void	get_path_from_env(t_cmd *cmd);
+void	search_path(t_cmd *cmd);
+void	concat_full_path(t_cmd *cmd, char *dir, char *arg);
+
+//exec_pipe.c
+void	close_pipes(int **pipes, int count);
+void	free_pipes(int **pipes, int count);
+void	free_exec(t_exec *exec);
+int		**create_pipes(int count);
+
+// exec_utils.c
+void	if_not(void *ptr, t_cmd *cmd, char *msg);
+void	if_not_int(int status, t_cmd *cmd, char *msg);
+void	exit_error(t_cmd *cmd, char *msg);
+void	open_infile(t_file *f);
+void	open_outfile(t_file *f);
+void	close_file(t_file *f);
+
+// exec.c
+t_cmd	**mock_cmds(int argc, char **argv, char **envp);
+void	execute_all(t_cmd **cmds);
+int		exec(int argc, char **argv, char **envp);
 
 
-typedef struct s_path
-{
-	char	*raw;		// valeur brute de PATH
-	char	**paths;	// tableau des répertoires de PATH
-	char	*full;		// chemin complet vers la commande
-} t_path;
+// exec_extenal.c
+void	exec_external(t_cmd *cmd);
 
-
-typedef struct s_file
-{
-	char	*name; // nom du fichier
-	int		fd;   // file descriptor
-} t_file;
-
-
-typedef struct s_cmd
-{
-	char	*cmd_user;     // ligne de commande initiale
-	char	**args;        // arguments découpés
-	char	*final_path;   // chemin absolu de la commande
-	char	**envp;        // environnement
-	t_file	infile;        // fichier d'entrée
-	t_file	outfile;       // fichier de sortie
-	t_path	path_info;     // infos liées au PATH
-	int		cmd_free;      // flag de libération
-	//t_cmd   **cmds;        // Tableau de commandes
-} t_cmd;
-
-typedef struct s_exec
-{
-	t_cmd	**cmds;     // Tableau de commandes
-	int		**pipes;    // Tableau de pipes
-	int		cmd_count;  // Nombre total de commandes
-	pid_t	*pids;      // Tableau des PIDs des enfants
-} t_exec;
-
-//# include "parsing.h"
 
 #endif

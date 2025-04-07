@@ -6,12 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:46:33 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:59 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtin.h"
-#include "exec.h"
+#include "includes/minishell.h"
 
 int	is_builtin(t_cmd *cmd)
 {

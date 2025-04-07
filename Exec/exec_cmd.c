@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:16:33 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:58 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "includes/minishell.h"
 
 // Initialise une structure t_cmd à partir d'une chaîne de commande utilisateur
 // - Alloue la structure, split la commande en arguments, récupère le path, initialise les fichiers

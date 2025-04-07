@@ -1,6 +1,7 @@
 {
 	"files.associations": {
 		"limits.h": "c",
-		"builtin.h": "c"
+		"builtin.h": "c",
+		"minishell.h": "c"
 	}
 }

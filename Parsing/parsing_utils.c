@@ -3,24 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/03/21 16:08:04 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/02 19:35:32 by edaubert         ###   ########.fr       */
->>>>>>> Edouard
+/*   Updated: 2025/04/07 13:07:22 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
+#include "includes/minishell.h"
 
-<<<<<<< HEAD
-char	**free_tab_parsing(char **tab)
-=======
 int	check_unclosed_quotes(t_prompt *prompt)
->>>>>>> Edouard
 {
 	int	i;
 	int	single_quote;

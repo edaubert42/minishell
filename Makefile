@@ -3,18 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
+#    By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-<<<<<<< HEAD
-#    Updated: 2025/04/06 20:20:02 by jbensimo         ###   ########.fr        #
-=======
-<<<<<<< HEAD
-#    Updated: 2025/03/21 16:54:39 by edaubert         ###   ########.fr        #
-=======
-#    Updated: 2025/04/01 15:54:06 by edaubert         ###   ########.fr        #
->>>>>>> Edouard
->>>>>>> refs/remotes/origin/dev
+#    Updated: 2025/04/07 13:15:52 by jbensimo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,17 +15,10 @@ NAME	= minishell
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
-SRCS	= $(wildcard *.c)
+SRCS	= $(wildcard *.c) $(wildcard Builtins/*.c) $(wildcard Exec/*.c) $(wildcard Parsing/*.c)
 OBJS	= $(SRCS:.c=.o)
 
-<<<<<<< HEAD
-SRC		:= $(wildcard *.c) $(wildcard Builtins/*.c)
-OBJ		:= $(patsubst %.c,%.o,$(SRC))
-
 INCLUDES = -I. -Iincludes -Ilibft
-=======
-INCLUDES = -I./includes
->>>>>>> refs/remotes/origin/dev
 
 LIBFT_DIR = libft
 LIBFT	= $(LIBFT_DIR)/libft.a
@@ -83,15 +68,7 @@ fclean: clean
 
 re: fclean all
 
-<<<<<<< HEAD
-%.o: %.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+#%.o: %.c
+#	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 .PHONY: all clean fclean re
-=======
-<<<<<<< HEAD
-.PHONY: all clean fclean re header
-=======
-.PHONY: all clean fclean re
->>>>>>> Edouard
->>>>>>> refs/remotes/origin/dev

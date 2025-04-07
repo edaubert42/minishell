@@ -3,18 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_args.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 17:15:07 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/03/21 15:07:56 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/03/26 14:46:27 by edaubert         ###   ########.fr       */
->>>>>>> Edouard
+/*   Updated: 2025/04/07 13:07:34 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
+#include "includes/minishell.h"
 
 int	is_not_operator(char *value)
 {

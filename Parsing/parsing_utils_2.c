@@ -3,37 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils_2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/03/21 16:08:54 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/01 18:13:05 by edaubert         ###   ########.fr       */
->>>>>>> Edouard
+/*   Updated: 2025/04/07 13:07:28 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
-<<<<<<< HEAD
-
-void	free_cmds(t_cmd *cmd)
-{
-	t_cmd	*tmp;
-
-	while (cmd)
-	{
-		tmp = cmd;
-		free_tab_parsing(tmp->args);
-		free_tab_parsing(tmp->input_file);
-		free_tab_parsing(tmp->output_file);
-		free(tmp->heredoc_delim);
-		cmd = cmd->next;
-		free(tmp);
-	}
-}
-=======
->>>>>>> Edouard
+#include "includes/minishell.h"
 
 void	print_list(t_token *tokens)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 12:07:39 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:02:37 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/builtin_ed.h"
+#include "includes/minishell.h"
 
 void	error_no_file_folder(char *path)
 {

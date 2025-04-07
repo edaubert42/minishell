@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:20:09 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:52 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "includes/minishell.h"
 
 // Vérifie si un pointeur est NULL, sinon quitte avec message d'erreur
 // - Utilisé pour contrôler les malloc, strdup, split...

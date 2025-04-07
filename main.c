@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/02 19:36:01 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 // if (*input) => pour sauvegarder l'historique, il faut utiliser add_history
 // if (strcmp(input, "exit") == 0) => si je tape "exit", je quitte le shell
 
-#include "includes/parsing.h"
+#include "includes/minishell.h"
 
-int	g_signal;
+int	g_signal = 0;
 
 void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 {
@@ -36,7 +36,7 @@ void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 	prompt->input = NULL;
 	prompt->running = 1;
 	prompt->exit_code = 0;
-	prompt->pid = getpid();
+	prompt->pid_minishell = getpid();
 	setup_signals();
 }
 

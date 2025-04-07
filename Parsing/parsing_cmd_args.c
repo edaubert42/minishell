@@ -3,20 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_args.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:34:03 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/03/21 15:08:06 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/01 18:43:34 by edaubert         ###   ########.fr       */
->>>>>>> Edouard
+/*   Updated: 2025/04/07 13:07:42 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
-<<<<<<< HEAD
-=======
+#include "includes/minishell.h"
 
 void	remove_quotes(t_cmd *cmd)
 {
@@ -46,7 +40,6 @@ void	remove_quotes(t_cmd *cmd)
 		cur = cur->next;
 	}
 }
->>>>>>> Edouard
 
 void	ft_strreplace(char **str, char *new_value)
 {

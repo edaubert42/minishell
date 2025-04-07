@@ -3,22 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exec_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-<<<<<<< HEAD:exec_path.c
-/*   Updated: 2025/04/06 20:20:13 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
-=======
-/*   Updated: 2025/03/21 15:44:33 by edaubert         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "includes/exec.h"
->>>>>>> refs/remotes/origin/dev:path.c
+#include "includes/minishell.h"
 
 // Récupère la variable PATH depuis l'environnement
 // - Parcourt envp[] pour trouver "PATH="

@@ -6,12 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:49:21 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:15:50 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
-#include "Builtins/builtin.h"
+#include "includes/minishell.h"
 
 
 // Test sans dépendre du parsing
@@ -61,8 +60,8 @@ int	exec(int argc, char **argv, char **envp)
 	(void)argc;
 	(void)argv;
 
-	t_cmd **cmds = mock_cmds(argc, argv, envp); //Pour essai sans parsing()
-	//t_cmd **cmds = parsing(argc, argv, envp);
+	//t_cmd **cmds = mock_cmds(argc, argv, envp); //Pour essai sans parsing()
+	t_cmd **cmds = parsing(argc, argv, envp);
 
 	execute_all(cmds);
 	free_all_cmds(cmds);
@@ -70,10 +69,10 @@ int	exec(int argc, char **argv, char **envp)
 	return (0);
 }
 
-int main(int argc, char **argv, char **envp)
+/*int main(int argc, char **argv, char **envp)
 {
 	return exec(argc, argv, envp); // ↪️ appel de ta fonction
-}
+}*/
 
 
 

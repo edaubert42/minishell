@@ -6,26 +6,14 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 12:38:42 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSING_H
 # define PARSING_H
 
-# define _POSIX_C_SOURCE 200809L
-# include <unistd.h>
-# include <stdlib.h>
-# include <stdio.h>
-# include <string.h>
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <sys/wait.h>
-# include "../libft/libft.h"
-# include <signal.h>
-# include "builtin.h"
-
-extern int	g_signal;
+# include "minishell.h"
 
 typedef enum type
 {
@@ -48,29 +36,6 @@ typedef struct s_token
 	t_type			type;
 	struct s_token	*next;
 }				t_token;
-
-
-// ajouter t_path + char *final_path
-typedef struct s_cmd
-{
-	char			**args;
-	int				arg_count;
-	char			**input_file;
-	char			**output_file;
-	int				append_mode;
-	char			*heredoc_delim;
-	struct s_cmd	*next;
-}				t_cmd;
-
-typedef struct s_prompt
-{
-	t_cmd	*cmd;
-	char	*input;
-	char	**env;
-	int		running;
-	int		exit_code;
-	pid_t	pid;
-}				t_prompt;
 
 char	**free_tab_parsing(char **tab);
 char	*find_var(char *var, char **env);

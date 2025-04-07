@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:20:15 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:55 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "includes/minishell.h"
 
 // Libère un tableau de chaînes (char **)
 void	free_tab(char **tab)

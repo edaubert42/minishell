@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/06 20:46:38 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:57 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "includes/minishell.h"
 
 void exec_external(t_cmd *cmd)
 {

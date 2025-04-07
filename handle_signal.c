@@ -3,21 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   handle_signal.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/01 15:49:29 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/parsing.h"
+#include "includes/minishell.h"
 
 // creation d'une structure sigaction (presente dans signals.h)
 // on lui donne la fonction qui va gerer les signaux
 // dans sa_flags on met 0 pour avoir le comportement par defaut
 // pour SIGQUIT on change le gestionnaire (SIG_IGN => ignore signal)
-
-#include "includes/parsing.h"
 
 void	handle_signal(int sig)
 {

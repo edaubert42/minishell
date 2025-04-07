@@ -6,11 +6,11 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 13:29:31 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/06 20:47:39 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:07:53 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "includes/minishell.h"
 
 void	close_pipes(int **pipes, int count)
 {
