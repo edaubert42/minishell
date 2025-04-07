@@ -1,31 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   builtin_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 14:16:51 by jbensimo         ###   ########.fr       */
+/*   Created: 2025/04/06 19:02:06 by jbensimo          #+#    #+#             */
+/*   Updated: 2025/04/07 11:06:52 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "builtin.h"
 
-void	if_not(void *ptr, t_cmd *cmd, char *msg)
+// liste toutes les variables d’environnement
+void	builtin_env(t_cmd *cmd)
 {
-	if (!ptr)
-		exit_error(cmd, msg);
-}
+	int	i = 0;
 
-void	exit_error(t_cmd *cmd, char *msg)
-{
-	ft_putstr_fd(msg, 2);
-	if (cmd && cmd->cmd_free == 0)
+	while (cmd->envp[i])
 	{
-		free_cmd(cmd);
-		cmd->cmd_free = 1;
-		free(cmd);
+		ft_putstr_fd(cmd->envp[i], 1);
+		write(1, "\n", 1);
+		i++;
 	}
-	exit(EXIT_FAILURE);
+	(void)cmd;
 }

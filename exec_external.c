@@ -1,0 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec_external.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
+/*   Updated: 2025/04/06 20:46:38 by jbensimo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "exec.h"
+
+void exec_external(t_cmd *cmd)
+{
+	pid_t pid;
+
+	pid = fork();
+	if_not_int(pid != -1, cmd, "Error: fork");
+
+	if (pid == 0)
+	{
+		// Fils → gère redirections
+		if (cmd->infile.name)
+			open_infile(&cmd->infile);
+		if (cmd->outfile.name)
+			open_outfile(&cmd->outfile);
+
+		if (cmd->infile.fd != -1)
+			dup2(cmd->infile.fd, STDIN_FILENO);
+		if (cmd->outfile.fd != -1)
+			dup2(cmd->outfile.fd, STDOUT_FILENO);
+
+		execve(cmd->final_path, cmd->args, cmd->envp);
+		perror("execve");
+		exit_error(cmd, "Error: execve failed");
+	}
+	else
+	{
+		// Parent → attend l’enfant
+		int status;
+		waitpid(pid, &status, 0);
+	}
+}

@@ -5,51 +5,64 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 11:48:12 by jbensimo         ###   ########.fr       */
+/*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
+/*   Updated: 2025/04/06 20:10:27 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+// Libs
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdio.h>
+# include <string.h>
+# include <sys/types.h>
+# include <sys/wait.h>
+# include <fcntl.h>
+# include <limits.h>
+
+// Libft
 # include "libft/libft.h"
+
 
 typedef struct s_path
 {
-	char	*raw;
-	char	**paths;
-	char	*full;
-}	t_path;
+	char	*raw;		// valeur brute de PATH
+	char	**paths;	// tableau des répertoires de PATH
+	char	*full;		// chemin complet vers la commande
+} t_path;
+
+
+typedef struct s_file
+{
+	char	*name; // nom du fichier
+	int		fd;   // file descriptor
+} t_file;
+
 
 typedef struct s_cmd
 {
-	char	*cmd_user;
-	char	**args; // Recup du parsing
-	char	*final_path;
-	char	**envp;
-	char	*input; // recup du parsing
-	char	*output; // Recup du parsing
-	t_path	path_info;
-	int		cmd_free;
-}	t_cmd;
+	char	*cmd_user;     // ligne de commande initiale
+	char	**args;        // arguments découpés
+	char	*final_path;   // chemin absolu de la commande
+	char	**envp;        // environnement
+	t_file	infile;        // fichier d'entrée
+	t_file	outfile;       // fichier de sortie
+	t_path	path_info;     // infos liées au PATH
+	int		cmd_free;      // flag de libération
+	//t_cmd   **cmds;        // Tableau de commandes
+} t_cmd;
 
+typedef struct s_exec
+{
+	t_cmd	**cmds;     // Tableau de commandes
+	int		**pipes;    // Tableau de pipes
+	int		cmd_count;  // Nombre total de commandes
+	pid_t	*pids;      // Tableau des PIDs des enfants
+} t_exec;
 
-
-// free.c
-void	free_tab(char **tab);
-void	free_cmd(t_cmd *cmd);
-
-// path.c
-void	get_path_from_env(t_cmd *cmd);
-void	search_path(t_cmd *cmd);
-void	concat_full_path(t_cmd *cmd, char *dir, char *arg);
-
-// utils.c
-void	if_not(void *ptr, t_cmd *cmd, char *msg);
-void	exit_error(t_cmd *cmd, char *msg);
+//# include "parsing.h"
 
 #endif

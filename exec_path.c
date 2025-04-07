@@ -1,17 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   path.c                                             :+:      :+:    :+:   */
+/*   exec_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/03/21 14:16:49 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/06 20:20:13 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "exec.h"
 
+// Récupère la variable PATH depuis l'environnement
+// - Parcourt envp[] pour trouver "PATH="
+// - Stocke le chemin brut dans cmd->path_info.raw (sans le "PATH=")
 void	get_path_from_env(t_cmd *cmd)
 {
 	int	i;
@@ -29,6 +32,10 @@ void	get_path_from_env(t_cmd *cmd)
 	cmd->path_info.raw = NULL;
 }
 
+// Cherche le chemin absolu vers une commande (ex: "ls" → "/bin/ls")
+// - Si déjà accessible tel quel, copie simplement
+// - Sinon : récupère le PATH, le découpe, et teste chaque chemin
+// - Stocke le bon chemin trouvé dans cmd->final_path
 void	search_path(t_cmd *cmd)
 {
 	int	i = 0;
@@ -61,6 +68,9 @@ void	search_path(t_cmd *cmd)
 	cmd->path_info.paths = NULL;
 }
 
+// Construit un chemin complet depuis un dossier et une commande
+// - Exemple : ("/bin", "ls") → "/bin/ls"
+// - Stocke le chemin dans cmd->path_info.full
 void	concat_full_path(t_cmd *cmd, char *dir, char *arg)
 {
 	char	*tmp;
