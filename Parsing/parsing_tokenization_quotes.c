@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_quotes.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:30 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 20:25:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	skip_spaces_in_quotes(char *input, int *i)
 	}
 	else
 		(*i)++;
-	while (input[*i] != ' ' && input[*i] != '"' && input[*i] != '\'' && input[*i])
+	while (input[*i] != ' ' && input[*i] != '"' && input[*i] != '\'' && input[*i] )
         (*i)++;
 	return (0);
 }
@@ -71,13 +71,22 @@ int	check_len_token(char *input, int i)
 		if (input[i] == quote)
 		{	
 			i++;
-			return (++len);
+			len++;
+			while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i])
+			{	
+				i++;
+				len++;
+			}
+			return (len);
 		}
 		if (!input[i])
 			return (-1);
 	}
-	while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i++])
+	while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i])
+	{	
+		i++;
 		len++;
+	}
 	return (len);
 }
 
