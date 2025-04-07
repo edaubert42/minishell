@@ -6,7 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/03/21 15:28:24 by edaubert         ###   ########.fr       */
+=======
+/*   Updated: 2025/04/01 16:57:00 by edaubert         ###   ########.fr       */
+>>>>>>> Edouard
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +54,12 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	if (token[i + 1] == '$')
 		var_value = ft_itoa(prompt.pid);
 	else
-		var_value = ft_itoa(g_status);
+		var_value = ft_itoa(prompt.pid);
 	new_token = switch_content(token, i, i + 1, var_value);
 	return (new_token);
 }
 
-char	*replace_by_var(char *token, int i, char **env, t_prompt prompt)
+char	*replace_by_var(char *token, int i, t_prompt *prompt)
 {
 	int		end;
 	char	*var_name;
@@ -64,29 +68,29 @@ char	*replace_by_var(char *token, int i, char **env, t_prompt prompt)
 
 	if (token[i + 1] == '$' || token[i + 1] == '?')
 	{
-		new_token = special_char_var(token, i, prompt);
+		new_token = special_char_var(token, i, *prompt);
 		return (new_token);
 	}
 	end = find_var_end(token, i + 1);
 	var_name = ft_substr(token, i + 1, end - (i + 1));
-	var_value = get_var_value(var_name, env);
+	var_value = get_var_value(var_name, prompt->env);
 	new_token = switch_content(token, i, end, var_value);
 	return (new_token);
 }
 
-void	handle_var(t_token **token, char **env, t_prompt prompt)
+void	handle_var(t_token **token, t_prompt *prompt)
 {
 	int		i;
 	t_token	*cur;
 
 	cur = *token;
-	while (cur->next)
+	while (cur)
 	{
 		i = 0;
 		while (cur->value[i])
 		{
 			if (cur->value[i] == '\'')
-			{	
+			{
 				i++;
 				while (cur->value[i] && cur->value[i] != '\'')
 					i++;
@@ -94,7 +98,7 @@ void	handle_var(t_token **token, char **env, t_prompt prompt)
 			else if (cur->value[i] == '$' && cur->value[i]
 				&& (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
-				cur->value = replace_by_var(cur->value, i, env, prompt);
+				cur->value = replace_by_var(cur->value, i, prompt);
 			else
 				i++;
 		}

@@ -1,0 +1,48 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   handle_signal.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
+/*   Updated: 2025/04/01 15:49:29 by edaubert         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "includes/parsing.h"
+
+// creation d'une structure sigaction (presente dans signals.h)
+// on lui donne la fonction qui va gerer les signaux
+// dans sa_flags on met 0 pour avoir le comportement par defaut
+// pour SIGQUIT on change le gestionnaire (SIG_IGN => ignore signal)
+
+#include "includes/parsing.h"
+
+void	handle_signal(int sig)
+{
+	g_signal = sig;
+	if (g_signal)
+	{
+		if (g_signal == SIGINT)
+		{
+			ft_putstr_fd("\n", STDOUT_FILENO);
+			rl_on_new_line();
+			rl_replace_line("", 0);
+			rl_redisplay();
+		}
+	}
+}
+
+void	setup_signals(void)
+{
+	struct sigaction	sa;
+
+	g_signal = 0;
+	sa.sa_handler = handle_signal;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
+	sa.sa_handler = SIG_IGN;
+	sigaction(SIGQUIT, &sa, NULL);
+}

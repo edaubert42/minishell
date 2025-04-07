@@ -6,7 +6,11 @@
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
+<<<<<<< HEAD
 #    Updated: 2025/03/21 16:54:39 by edaubert         ###   ########.fr        #
+=======
+#    Updated: 2025/04/01 15:54:06 by edaubert         ###   ########.fr        #
+>>>>>>> Edouard
 #                                                                              #
 # **************************************************************************** #
 
@@ -68,4 +72,8 @@ fclean: clean
 
 re: fclean all
 
+<<<<<<< HEAD
 .PHONY: all clean fclean re header
+=======
+.PHONY: all clean fclean re
+>>>>>>> Edouard

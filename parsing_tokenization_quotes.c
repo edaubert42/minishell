@@ -6,7 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/03/21 15:46:24 by edaubert         ###   ########.fr       */
+=======
+/*   Updated: 2025/04/02 19:33:46 by edaubert         ###   ########.fr       */
+>>>>>>> Edouard
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +23,19 @@ int	skip_spaces_in_quotes(char *input, int *i)
 	char	quote;
 
 	quote = 0;
-	while (input[*i] != ' ' && input[*i])
-	{	
-		if (input[*i] == '"' || input[*i] == '\'')
-		{
-			quote = input[(*i)++];
-			while (input[*i] != quote && input[*i])
-				(*i)++;
-			if (!input[*i])
-				return (-1);
+	if (input[*i] == '"' || input[*i] == '\'')
+	{
+		quote = input[(*i)++];
+		while (input[*i] != quote && input[*i])
 			(*i)++;
-		}
-		else
-			(*i)++;
+		if (!input[*i])
+			return (-1);
+		(*i)++;
 	}
+	else
+		(*i)++;
+	while (input[*i] != ' ' && input[*i] != '"' && input[*i] != '\'' && input[*i])
+        (*i)++;
 	return (0);
 }
 
@@ -69,10 +72,15 @@ int	check_len_token(char *input, int i)
 		len++;
 		while (input[i] != quote && input[i++])
 			len++;
-		if (input[i] == ' ' && input[i])
+		if (input[i] == quote)
+		{	
+			i++;
 			return (++len);
+		}
+		if (!input[i])
+			return (-1);
 	}
-	while (input[i] != ' ' && input[i++])
+	while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i++])
 		len++;
 	return (len);
 }
@@ -102,6 +110,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 
 	*token = NULL;
 	nb_tokens = find_nb_tokens(input);
+	printf("nb of tokens : %d\n", nb_tokens);
 	if (nb_tokens == -1)
 		return ;
 	i = 0;
@@ -110,21 +119,29 @@ void	parse_spaces_quotes(char *input, t_token **token)
 	{
 		while (input[i] == ' ')
 			i++;
+		if (!input[i])
+			break ;
 		len_token = check_len_token(input, i);
+		if (!len_token)
+			break ;
 		token_value = insert_word(input, i, len_token);
 		add_token(token, token_value);
 		i += len_token;
 	}
 }
-
+/*
 int	main(int ac, char **av, char **env)
 {
 	t_prompt prompt;
 	t_token *token;
 	t_cmd	*cmd;
 	pid_t	child_pid;
-	char *input = "< infile0 >outfile15 echo \"hello there\" how are 'you'doing? >>file1 | <infile << infile22 <infile2 <<infile42 $$ $USER USER |<infile5 <infile10 wc -l -a >outfile > outfile2 > outfile3 >>outfile17";
-	//char *input = "< logs.txt cat | grep \"error\" | $USER | wc > error_nb.txt -l";
+	char *input = "< infile0 >outfile15 echo \"hello there\" \
+				how are 'you'doing? >>file1 \
+			| <infile << infile22 <infile2 <<infile42 $$ $USER USER \
+			|<infile5 <infile10 wc -l -a >outfile > outfile2 > outfile3 >>outfile17";
+	//char *input = "< logs.txt cat | grep \"error\" \
+		| $USER | wc > error_nb.txt -l";
 
 	if (ac != 1 || av[1])
 		return (1);
@@ -179,3 +196,4 @@ int	main(int ac, char **av, char **env)
 
 // 	}
 // }
+*/

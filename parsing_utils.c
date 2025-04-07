@@ -6,39 +6,44 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/03/21 16:08:04 by edaubert         ###   ########.fr       */
+=======
+/*   Updated: 2025/04/02 19:35:32 by edaubert         ###   ########.fr       */
+>>>>>>> Edouard
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/parsing.h"
 
+<<<<<<< HEAD
 char	**free_tab_parsing(char **tab)
+=======
+int	check_unclosed_quotes(t_prompt *prompt)
+>>>>>>> Edouard
 {
 	int	i;
-	int	len;
+	int	single_quote;
+	int	double_quote;
 
-	len = 0;
+	single_quote = 0;
+	double_quote = 0;
 	i = 0;
-	while (tab[len])
-		len++;
-	while (i < len)
-		free(tab[i++]);
-	free(tab);
-	tab = NULL;
-	return (tab);
-}
-
-void	free_tokens(t_token *tokens)
-{
-	t_token	*tmp;
-
-	while (tokens)
+	while (prompt->input[i])
 	{
-		tmp = tokens;
-		tokens = tokens->next;
-		free(tmp->value);
-		free(tmp);
+		if (prompt->input[i] == '"')
+			double_quote++;
+		else if (prompt->input[i] == '\'')
+			single_quote++;
+		i++;
 	}
+	if (single_quote % 2 != 0 || double_quote % 2 != 0)
+	{
+		ft_putstr_fd("minishell: syntax error: unclosed quote\n", STDERR_FILENO);
+		free(prompt->input);
+		return (-1);
+	}
+	return (0);
 }
 
 void	add_token(t_token **head, char *value)

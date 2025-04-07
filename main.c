@@ -1,0 +1,75 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
+/*   Updated: 2025/04/02 19:36:01 by edaubert         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+// if (!input) => qd readline recoit un ctrl + D, il renvoie NULL
+// if (*input) => pour sauvegarder l'historique, il faut utiliser add_history
+// if (strcmp(input, "exit") == 0) => si je tape "exit", je quitte le shell
+
+#include "includes/parsing.h"
+
+int	g_signal;
+
+void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
+{
+	if (ac > 1 || av[1] || !env || !*env)
+	{
+		ft_putstr_fd("They should be no arguments !\n", STDERR_FILENO);
+		exit(1);
+	}
+	if (!env || !*env)
+	{
+		ft_putstr_fd("There is no environment !\n", STDERR_FILENO);
+		exit(1);
+	}
+	prompt->cmd = NULL;
+	prompt->env = dup_env(env);
+	prompt->input = NULL;
+	prompt->running = 1;
+	prompt->exit_code = 0;
+	prompt->pid = getpid();
+	setup_signals();
+}
+
+int	main(int ac, char **av, char **env)
+{
+	t_prompt	prompt;
+
+	init_prompt(&prompt, ac, av, env);
+	while (prompt.running)
+	{
+		prompt.input = readline("minishell> ");
+		if (!prompt.input)
+		{	
+			free_all(&prompt, "exit\n");
+			exit (1);
+		}
+		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1)
+			continue ;
+		if (*prompt.input)
+			add_history(prompt.input);
+		parse_input(&prompt);
+		// print_cmd(prompt.cmd);
+		exec_cmds(&prompt);
+		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
+		if (ft_strncmp(prompt.input, "exit", 4) == 0)
+			prompt.running = 0;
+		if (prompt.input)
+		{	
+			free(prompt.input);
+			prompt.input = NULL;
+		}
+	}
+	rl_clear_history();
+	free_all(&prompt, NULL);
+	return (0);
+}

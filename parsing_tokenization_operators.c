@@ -6,7 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 11:03:50 by edaubert          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/03/21 15:26:50 by edaubert         ###   ########.fr       */
+=======
+/*   Updated: 2025/03/27 11:24:48 by edaubert         ###   ########.fr       */
+>>>>>>> Edouard
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +46,7 @@ int	find_new_tokens(t_token *token)
 		if ((token->value[i] == '<' || token->value[i] == '>'
 				|| token->value[i] == '|')
 			&& !is_inside_quotes(token->value, i))
-		{	
+		{
 			count++;
 			if ((token->value[i] == '<' && token->value[i + 1] == '<')
 				|| (token->value[i] == '>' && token->value[i + 1] == '>'))
@@ -67,7 +71,7 @@ t_token	*split_tokens(t_token *token)
 		if ((token->value[i] == '<' || token->value[i] == '>'
 				|| token->value[i] == '|')
 			&& !is_inside_quotes(token->value, i) && token->value[i])
-		{	
+		{
 			add_substr_token(&new_tokens, token->value, start, i);
 			add_special_char(&new_tokens, token->value, &i);
 			start = i;
