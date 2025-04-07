@@ -6,13 +6,13 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:15:50 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 15:01:34 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-
+/*
 // Test sans dépendre du parsing
 t_cmd **mock_cmds(int argc, char **argv, char **envp)
 {
@@ -31,40 +31,29 @@ t_cmd **mock_cmds(int argc, char **argv, char **envp)
 	}
 	cmds[j] = NULL;
 	return cmds;
-}
+}*/
 
-void execute_all(t_cmd **cmds)
+void execute_all(t_prompt *prompt)
 {
-	t_exec exec;
-
-	exec.cmds = cmds;
-	exec.cmd_count = cmd_len(cmds);
-
-	if (exec.cmd_count == 1)
+	if (prompt->cmd_count == 1)
 	{
-		if (is_builtin(cmds[0]))
-			exec_builtin(cmds[0]);
+		if (is_builtin(prompt->cmd[0]))
+			exec_builtin(prompt->cmd[0]);
 		else
-			exec_external(cmds[0]);
+			exec_external(prompt->cmd[0]);
 	}
 	else
 	{
-		exec.pipes = create_pipes(exec.cmd_count - 1);
-		pipe_cmds(&exec);
-		free_pipes(exec.pipes, exec.cmd_count - 1);
+		prompt->pipes = create_pipes(prompt->cmd_count - 1);
+		pipe_cmds(&prompt);
+		free_pipes(prompt->pipes, prompt->cmd_count - 1);
 	}
 }
 
-int	exec(int argc, char **argv, char **envp)
+int	exec(t_prompt *prompt)
 {
-	(void)argc;
-	(void)argv;
-
-	//t_cmd **cmds = mock_cmds(argc, argv, envp); //Pour essai sans parsing()
-	t_cmd **cmds = parsing(argc, argv, envp);
-
-	execute_all(cmds);
-	free_all_cmds(cmds);
+	execute_all(prompt);
+	free_all_cmds(prompt->cmd);
 
 	return (0);
 }

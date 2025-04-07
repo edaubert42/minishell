@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:59 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/07 15:10:24 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,22 +34,22 @@ int	is_builtin(t_cmd *cmd)
 }
 
 
-void dispatch_builtin(t_cmd *cmd)
+void dispatch_builtin(t_prompt *prompt)
 {
-	if (ft_strncmp(cmd->args[0], "echo", 5) == 0)
-		builtin_echo(cmd);
-	else if (ft_strncmp(cmd->args[0], "cd", 3) == 0)
-		builtin_cd(cmd);
-	else if (ft_strncmp(cmd->args[0], "pwd", 4) == 0)
-		builtin_pwd(cmd);
-	else if (ft_strncmp(cmd->args[0], "export", 7) == 0)
-		builtin_export(cmd);
-	else if (ft_strncmp(cmd->args[0], "unset", 6) == 0)
-		builtin_unset(cmd);
-	else if (ft_strncmp(cmd->args[0], "env", 4) == 0)
-		builtin_env(cmd);
-	else if (ft_strncmp(cmd->args[0], "exit", 5) == 0)
-		builtin_exit(cmd);
+	if (ft_strncmp(prompt->cmd->args[0], "echo", 5) == 0)
+		builtin_echo(prompt->cmd);
+	else if (ft_strncmp(prompt->cmd->args[0], "cd", 3) == 0)
+		builtin_cd(prompt->cmd, prompt->env);
+	else if (ft_strncmp(prompt->cmd->args[0], "pwd", 4) == 0)
+		builtin_pwd(prompt->cmd);
+	else if (ft_strncmp(prompt->cmd->args[0], "export", 7) == 0)
+		builtin_export(prompt->cmd, prompt->env);
+	else if (ft_strncmp(prompt->cmd->args[0], "unset", 6) == 0)
+		builtin_unset(prompt->cmd, prompt->env);
+	else if (ft_strncmp(prompt->cmd->args[0], "env", 4) == 0)
+		builtin_env(prompt->env);
+	else if (ft_strncmp(prompt->cmd->args[0], "exit", 5) == 0)
+		builtin_exit(prompt->cmd, prompt->env);
 }
 
 void exec_builtin(t_cmd *cmd)
