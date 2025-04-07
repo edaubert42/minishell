@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/02 19:09:19 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 12:09:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 # include <sys/wait.h>
 # include "../libft/libft.h"
 # include <signal.h>
-# include "builtin.h"
+# include "builtin_ed.h"
 
 extern int	g_signal;
 
@@ -49,6 +49,8 @@ typedef struct s_token
 	struct s_token	*next;
 }				t_token;
 
+
+// ajouter t_path + char *final_path
 typedef struct s_cmd
 {
 	char			**args;

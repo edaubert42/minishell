@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/03/31 18:58:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 12:07:39 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/builtin.h"
+#include "includes/builtin_ed.h"
 
 void	error_no_file_folder(char *path)
 {

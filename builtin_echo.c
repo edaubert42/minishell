@@ -6,11 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/02 19:15:56 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/07 12:07:44 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/builtin.h"
+#include "includes/builtin_ed.h"
 
 int	builtin_echo(t_cmd *cmd)
 {
