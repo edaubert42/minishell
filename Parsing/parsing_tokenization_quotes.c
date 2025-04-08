@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 20:25:53 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 10:22:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	skip_spaces_in_quotes(char *input, int *i)
 	}
 	else
 		(*i)++;
-	while (input[*i] != ' ' && input[*i] != '"' && input[*i] != '\'' && input[*i] )
+	while (input[*i] && input[*i] != ' ')
         (*i)++;
 	return (0);
 }
@@ -57,37 +57,25 @@ int	find_nb_tokens(char	*input)
 
 int	check_len_token(char *input, int i)
 {
-	int		len;
+	int		start;
 	char	quote;
 
+	start = i;
 	quote = 0;
-	len = 0;
-	if (input[i] == '"' || input[i] == '\'')
+	while (input[i] && input[i] != ' ')
 	{
-		quote = input[i++];
-		len++;
-		while (input[i] != quote && input[i++])
-			len++;
-		if (input[i] == quote)
-		{	
-			i++;
-			len++;
-			while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i])
-			{	
+		if ((input[i] == '"' || input[i] == '\'') && !quote)
+		{
+			quote = input[i++];
+			while (input[i] && input[i] != quote)
 				i++;
-				len++;
-			}
-			return (len);
+			if (!input[i])
+				return (-1);
+			quote = 0;
 		}
-		if (!input[i])
-			return (-1);
-	}
-	while (input[i] != ' ' && input[i] != '"' && input[i] != '\'' && input[i])
-	{	
 		i++;
-		len++;
 	}
-	return (len);
+	return (i - start);
 }
 
 char	*insert_word(char *input, int start, int len)

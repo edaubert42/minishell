@@ -6,11 +6,32 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 19:33:41 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 12:18:18 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	putstr_avoid_quotes(char *str)
+{
+	int	quote;
+	int	i;
+
+	quote = 0;
+	i = 0;
+	while (str[i])
+	{
+		if ((str[i] == '"' || str[i] == '\'') && !quote)
+			quote = str[i++];
+		else if (str[i] == quote)
+		{	
+			quote = 0;
+			i++;
+		}
+		else 
+			ft_putchar_fd(str[i++], STDOUT_FILENO);
+	}
+}
 
 int	builtin_echo(t_cmd *cmd)
 {
@@ -26,10 +47,8 @@ int	builtin_echo(t_cmd *cmd)
 	}
 	while (cmd->args[i])
 	{
-		if (ft_strncmp(cmd->args[i], "$", 2) == 0)
-			i++;
-		if (cmd->args[i][0])
-			ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
+		if (cmd->args[i])
+			putstr_avoid_quotes(cmd->args[i]);
 		if (cmd->args[i + 1])
 			ft_putchar_fd(' ', STDOUT_FILENO);
 		i++;

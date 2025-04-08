@@ -3,43 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_args.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:34:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:42 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/08 11:35:12 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-void	remove_quotes(t_cmd *cmd)
-{
-	t_cmd	*cur;
-	int		i;
-	char	*tmp;
+// void	remove_quotes(t_cmd *cmd)
+// {
+// 	t_cmd	*cur;
+// 	int		i;
+// 	char	*tmp;
 
-	cur = cmd;
-	while (cur)
-	{
-		i = -1;
-		while (cur->args[++i])
-		{
-			if (cur->args[i] && cur->args[i][0] == '"')
-			{
-				tmp = cur->args[i];
-				cur->args[i] = ft_strtrim(cur->args[i], "\"");
-				free(tmp);
-			}
-			else if (cur->args[i] && cur->args[i][0] == '\'')
-			{
-				tmp = cur->args[i];
-				cur->args[i] = ft_strtrim(cur->args[i], "\'");
-				free(tmp);
-			}
-		}
-		cur = cur->next;
-	}
-}
+// 	cur = cmd;
+// 	while (cur)
+// 	{
+// 		i = -1;
+// 		while (cur->args[++i])
+// 		{
+// 			if (cur->args[i] && cur->args[i][0] == '"')
+// 			{
+// 				tmp = cur->args[i];
+// 				cur->args[i] = ft_strtrim(cur->args[i], "\"");
+// 				free(tmp);
+// 			}
+// 			else if (cur->args[i] && cur->args[i][0] == '\'')
+// 			{
+// 				tmp = cur->args[i];
+// 				cur->args[i] = ft_strtrim(cur->args[i], "\'");
+// 				free(tmp);
+// 			}
+// 		}
+// 		cur = cur->next;
+// 	}
+// }
 
 void	ft_strreplace(char **str, char *new_value)
 {
