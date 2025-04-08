@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 16:54:33 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 17:18:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,20 @@ void	free_all(t_prompt *prompt, char *error_msg)
 	if (!prompt)
 		return ;
 	if (prompt->input)
+	{	
 		free(prompt->input);
+		prompt->input = NULL;
+	}
 	if (prompt->env)
+	{	
 		free_tab(prompt->env);
-	if (prompt->cmd->args)
+		prompt->env = NULL;
+	}
+	if (prompt->cmd)
+	{
 		free_cmds(prompt->cmd);
+		prompt->cmd = NULL;
+	}
 	if (error_msg)
 		ft_putstr_fd(error_msg, STDERR_FILENO);
 }

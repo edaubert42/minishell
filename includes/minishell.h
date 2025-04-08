@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 16:04:19 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 19:55:19 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ typedef struct s_cmd
 	int				arg_count;
 	char			**input_file;
 	char			**output_file;
+	int				first_file_type;
 	int				append_mode;
 	char			*heredoc_delim;
 	struct s_cmd	*next;

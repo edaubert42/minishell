@@ -6,11 +6,23 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 15:32:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 20:53:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	check_first_file_type(int type, t_cmd *cmd)
+{
+
+    if (!cmd->first_file_type)
+    {
+        if (type == FILE_IN_NAME)
+            cmd->first_file_type = 1;
+        else if (type == FILE_OUT_NAME || type == FILE_APPEND_NAME)
+            cmd->first_file_type = 2;
+    }
+}
 
 int	count_pipes(t_token *token)
 {
@@ -76,7 +88,10 @@ void	define_cmds(t_cmd **cmd, t_token *token)
 			cur_cmd = cur_cmd->next;
 		else if (cur->type == FILE_IN_NAME || cur->type == FILE_OUT_NAME
 			|| cur->type == FILE_APPEND_NAME || cur->type == HEREDOC_DELIM)
+		{	
 			add_files_in_out(cur, cur_cmd);
+			check_first_file_type(cur->type, cur_cmd);
+		}
 		else if (cur->value && cur->type == ARG)
 			add_argument(cur_cmd, cur->value);
 		cur = cur->next;

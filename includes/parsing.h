@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 16:48:09 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 20:09:34 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,5 +72,8 @@ void	remove_quotes(t_cmd *cmd);
 int		check_unclosed_quotes(t_prompt *prompt);
 char	*last_string(char **tab);
 void	count_args(t_prompt *prompt);
+void	count_cmds(t_prompt *prompt);
+void	define_infile_outfile(t_prompt *prompt);
+void	open_files(t_prompt *prompt);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 18:52:10 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 20:52:22 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,10 @@ int	main(int ac, char **av, char **env)
 		if (*prompt.input)
 			add_history(prompt.input);
 		parse_input(&prompt);
-		print_cmd(prompt.cmd);
-		execute(&prompt);
+		// print_cmd(prompt.cmd);
+		// execute(&prompt);
 		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
-		if (ft_strncmp(prompt.input, "exit", 4) == 0)
+		if (ft_strncmp(prompt.input, "exit", 5) == 0)
 			prompt.running = 0;
 		if (prompt.input)
 		{	

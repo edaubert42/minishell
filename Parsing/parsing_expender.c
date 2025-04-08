@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 12:04:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 16:52:55 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	if (token[i + 1] == '$')
 		var_value = ft_itoa(prompt.pid_minishell);
 	else
-		var_value = ft_itoa(prompt.pid_minishell);
+		var_value = ft_itoa(prompt.exit_code);
 	new_token = switch_content(token, i, i + 2, var_value);
 	return (new_token);
 }

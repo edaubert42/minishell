@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:08:04 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/08 17:15:06 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,19 @@ int	is_number(char *str)
 	return (1);
 }
 
-int	builtin_exit(t_cmd *cmd, char **env)
+int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 {
 	long	exit_code;
 
 	ft_putstr_fd("exit\n", STDERR_FILENO);
 	if (!cmd->args[1])
-		exit(1);
+	{	
+		free_all(prompt, NULL);
+		exit(prompt->exit_code);
+	}
 	if (!is_number(cmd->args[1]))
 	{
-		// g_status = 2;
+		prompt->exit_code = 2;
 		return (1);
 	}
 	exit_code = ft_atoi(cmd->args[1]);
@@ -55,11 +58,10 @@ int	builtin_exit(t_cmd *cmd, char **env)
 	{
 		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
 		ft_putstr_fd("too many arguments\n", STDERR_FILENO);
-		// g_status = 1;
+		prompt->exit_code = 1;
 		return (1);
 	}
-	free_cmds(cmd);
-	free_tab(env);
+	free_all(prompt, NULL);
 	exit((unsigned char)exit_code);
 	return (0);
 }

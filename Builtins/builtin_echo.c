@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 12:18:18 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 17:05:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	builtin_echo(t_cmd *cmd)
 
 	n_option = 0;
 	i = 1;
-	if (ft_strncmp(cmd->args[i], "-n", 2) == 0 && cmd->args[i][2] == '\0')
+	if (cmd->args[i] && ft_strncmp(cmd->args[i], "-n", 3) == 0)
 	{
 		n_option = 1;
 		i++;

@@ -6,40 +6,32 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:34:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 11:35:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 19:50:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-// void	remove_quotes(t_cmd *cmd)
-// {
-// 	t_cmd	*cur;
-// 	int		i;
-// 	char	*tmp;
+void	count_cmds(t_prompt *prompt)
+{
+	prompt->cmd_count = cmd_len(prompt);
+}
 
-// 	cur = cmd;
-// 	while (cur)
-// 	{
-// 		i = -1;
-// 		while (cur->args[++i])
-// 		{
-// 			if (cur->args[i] && cur->args[i][0] == '"')
-// 			{
-// 				tmp = cur->args[i];
-// 				cur->args[i] = ft_strtrim(cur->args[i], "\"");
-// 				free(tmp);
-// 			}
-// 			else if (cur->args[i] && cur->args[i][0] == '\'')
-// 			{
-// 				tmp = cur->args[i];
-// 				cur->args[i] = ft_strtrim(cur->args[i], "\'");
-// 				free(tmp);
-// 			}
-// 		}
-// 		cur = cur->next;
-// 	}
-// }
+void	count_args(t_prompt *prompt)
+{
+	int		i;
+	t_cmd	*cur;
+
+	cur = prompt->cmd;
+	while (cur)
+	{
+		i = 0;
+		while (cur->args && cur->args[i])
+			i++;
+		cur->arg_count = i;
+		cur = cur->next;
+	}
+}
 
 void	ft_strreplace(char **str, char *new_value)
 {
@@ -88,3 +80,32 @@ void	init_args(t_cmd **cmd, t_token *token)
 		cur = cur->next;
 	}
 }
+
+// void	remove_quotes(t_cmd *cmd)
+// {
+// 	t_cmd	*cur;
+// 	int		i;
+// 	char	*tmp;
+
+// 	cur = cmd;
+// 	while (cur)
+// 	{
+// 		i = -1;
+// 		while (cur->args[++i])
+// 		{
+// 			if (cur->args[i] && cur->args[i][0] == '"')
+// 			{
+// 				tmp = cur->args[i];
+// 				cur->args[i] = ft_strtrim(cur->args[i], "\"");
+// 				free(tmp);
+// 			}
+// 			else if (cur->args[i] && cur->args[i][0] == '\'')
+// 			{
+// 				tmp = cur->args[i];
+// 				cur->args[i] = ft_strtrim(cur->args[i], "\'");
+// 				free(tmp);
+// 			}
+// 		}
+// 		cur = cur->next;
+// 	}
+// }

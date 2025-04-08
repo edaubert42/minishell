@@ -6,13 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 10:22:52 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 16:45:43 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
-
-int	g_status = 0;
 
 int	skip_spaces_in_quotes(char *input, int *i)
 {
@@ -103,7 +101,6 @@ void	parse_spaces_quotes(char *input, t_token **token)
 
 	*token = NULL;
 	nb_tokens = find_nb_tokens(input);
-	printf("nb of tokens : %d\n", nb_tokens);
 	if (nb_tokens == -1)
 		return ;
 	i = 0;

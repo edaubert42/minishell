@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 17:44:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 16:30:03 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,19 @@ int	is_builtin(t_cmd *cmd)
 {
 	if (!cmd || !cmd->args || !cmd->args[0])
 		return (0);
-	if (ft_strncmp(cmd->args[0], "echo", 4) == 0)
+	if (ft_strncmp(cmd->args[0], "echo", 5) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "cd", 2) == 0)
+	if (ft_strncmp(cmd->args[0], "cd", 3) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "pwd", 3) == 0)
+	if (ft_strncmp(cmd->args[0], "pwd", 4) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "export", 6) == 0)
+	if (ft_strncmp(cmd->args[0], "export", 7) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "unset", 5) == 0)
+	if (ft_strncmp(cmd->args[0], "unset", 6) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "env", 3) == 0)
+	if (ft_strncmp(cmd->args[0], "env", 4) == 0)
 		return (1);
-	if (ft_strncmp(cmd->args[0], "exit", 4) == 0)
+	if (ft_strncmp(cmd->args[0], "exit", 5) == 0)
 		return (1);
 	return (0);
 }
@@ -36,20 +36,20 @@ int	is_builtin(t_cmd *cmd)
 
 void	dispatch_builtin(t_prompt *prompt)
 {
-	if (ft_strncmp(prompt->cmd->args[0], "echo", 4) == 0)
+	if (ft_strncmp(prompt->cmd->args[0], "echo", 5) == 0)
 		builtin_echo(prompt->cmd);
-	else if (ft_strncmp(prompt->cmd->args[0], "cd", 2) == 0)
+	else if (ft_strncmp(prompt->cmd->args[0], "cd", 3) == 0)
 		builtin_cd(prompt->cmd, prompt->env);
-	else if (ft_strncmp(prompt->cmd->args[0], "pwd", 3) == 0)
+	else if (ft_strncmp(prompt->cmd->args[0], "pwd", 4) == 0)
 		builtin_pwd(prompt->cmd);
-	else if (ft_strncmp(prompt->cmd->args[0], "export", 6) == 0)
+	else if (ft_strncmp(prompt->cmd->args[0], "export", 7) == 0)
 		builtin_export(prompt->cmd, &prompt->env);
-	else if (ft_strncmp(prompt->cmd->args[0], "unset", 5) == 0)
+	else if (ft_strncmp(prompt->cmd->args[0], "unset", 6) == 0)
 		builtin_unset(prompt->cmd, &prompt->env);
-	else if (ft_strncmp(prompt->cmd->args[0], "env", 3) == 0)
+	else if (ft_strncmp(prompt->cmd->args[0], "env", 4) == 0)
 		builtin_env(prompt->env);
-	else if (ft_strncmp(prompt->cmd->args[0], "exit", 4) == 0)
-		builtin_exit(prompt->cmd, prompt->env);
+	else if (ft_strncmp(prompt->cmd->args[0], "exit", 5) == 0)
+		builtin_exit(prompt->cmd, prompt);
 }
 
 void	exec_builtin(t_prompt *prompt)

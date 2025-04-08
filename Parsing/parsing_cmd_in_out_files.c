@@ -6,11 +6,26 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 14:12:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/08 16:49:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	define_infile_outfile(t_prompt *prompt)
+{
+	t_cmd	*cur;
+
+	cur = prompt->cmd;
+	while (cur)
+	{
+		if (cur->input_file && cur->input_file[0])
+			cur->infile.name = last_string(cur->input_file);
+		if (cur->output_file && cur->output_file[0])
+			cur->outfile.name = last_string(cur->output_file);
+		cur = cur->next;
+	}
+}
 
 void	add_file_names(char **files, char *file)
 {
