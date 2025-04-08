@@ -3,43 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_export.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:46 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/08 15:57:11 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
-
-void	print_sorted_tab(char **env)
-{
-	char	*tmp;
-	int		i;
-	char	**to_print;
-
-	to_print = dup_env(env);
-	i = 0;
-	while (to_print[i] && to_print[i + 1])
-	{
-		if (ft_strncmp(to_print[i], to_print[i + 1], 4096) > 0)
-		{
-			tmp = to_print[i];
-			to_print[i] = to_print[i + 1];
-			to_print[i + 1] = tmp;
-			i = 0;
-		}
-		else
-			i++;
-	}
-	i = -1;
-	while (to_print[++i])
-	{
-		if (!(to_print[i][0] == '_' && to_print[i][1] == '='))
-			printf("%s\n", to_print[i]);
-	}
-	free_tab(to_print);
-}
 
 int	find_pos_equal(char *str)
 {
@@ -49,6 +20,34 @@ int	find_pos_equal(char *str)
 	while (str[pos] && str[pos] != '=')
 		pos++;
 	return (pos);
+}
+
+void	print_sorted_tab(char **env)
+{
+	char	*tmp;
+	int		i;
+	char	**to_print;
+	int		pos;
+
+	to_print = dup_env(env);
+	i = -1;
+	while (to_print[++i] && to_print[i + 1])
+	{
+		if (ft_strncmp(to_print[i], to_print[i + 1], 4096) > 0)
+		{
+			tmp = to_print[i];
+			to_print[i] = to_print[i + 1];
+			to_print[i + 1] = tmp;
+			i = 0;
+		}
+	}
+	i = -1;
+	while (to_print[++i])
+	{	
+		pos = find_pos_equal(to_print[i]);
+		printf("export %.*s=\"%s\"\n", pos, to_print[i], to_print[i] + pos + 1);
+	}
+	free_tab(to_print);
 }
 
 void	replace_var(char *var, char **env)
