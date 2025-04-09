@@ -3,14 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   handle_signal.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:53:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/09 12:44:05 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+#include <readline/readline.h>
+#include <readline/history.h>
 
 // creation d'une structure sigaction (presente dans signals.h)
 // on lui donne la fonction qui va gerer les signaux

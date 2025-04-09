@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+         #
+#    By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/04/07 13:15:52 by jbensimo         ###   ########.fr        #
+#    Updated: 2025/04/09 12:44:34 by YonathanetS      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME	= minishell
 
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
+LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline -lcurses
 SRCS	= $(wildcard *.c) $(wildcard Builtins/*.c) $(wildcard Exec/*.c) $(wildcard Parsing/*.c)
 OBJS	= $(SRCS:.c=.o)
 
@@ -68,7 +68,7 @@ fclean: clean
 
 re: fclean all
 
-#%.o: %.c
-#	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+CFLAGS += -I/opt/homebrew/opt/readline/include
+LDFLAGS += -L/opt/homebrew/opt/readline/lib
 
 .PHONY: all clean fclean re
