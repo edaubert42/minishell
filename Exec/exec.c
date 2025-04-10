@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 18:51:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/10 10:10:57 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	execute(t_prompt *prompt)
 		else
 			exec_external(prompt->cmd, prompt);
 	}
-	else
+	else if (prompt->cmd_count > 1)
 	{
 		prompt->pipes = create_pipes(prompt->cmd_count - 1);
 		pipe_cmds(prompt);

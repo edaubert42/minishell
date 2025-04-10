@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_operators_2.c                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:33 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/10 11:34:49 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,15 +47,15 @@ void	token_type_operator(t_token *tokens)
 {
 	while (tokens)
 	{
-		if (!ft_strncmp(tokens->value, "<<", 2))
+		if (!ft_strncmp(tokens->value, "<<", 3))
 			tokens->type = REDIR_HEREDOC;
-		else if (!ft_strncmp(tokens->value, ">>", 2))
+		else if (!ft_strncmp(tokens->value, ">>", 3))
 			tokens->type = REDIR_APPEND;
-		else if (!ft_strncmp(tokens->value, "<", 1))
+		else if (!ft_strncmp(tokens->value, "<", 2))
 			tokens->type = REDIR_IN;
-		else if (!ft_strncmp(tokens->value, ">", 1))
+		else if (!ft_strncmp(tokens->value, ">", 2))
 			tokens->type = REDIR_OUT;
-		else if (!ft_strncmp(tokens->value, "|", 1))
+		else if (!ft_strncmp(tokens->value, "|", 2))
 			tokens->type = PIPE;
 		tokens = tokens->next;
 	}

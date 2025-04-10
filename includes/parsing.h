@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 20:09:34 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/10 11:51:23 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,5 +75,8 @@ void	count_args(t_prompt *prompt);
 void	count_cmds(t_prompt *prompt);
 void	define_infile_outfile(t_prompt *prompt);
 void	open_files(t_prompt *prompt);
+int		check_backslash_semic(t_prompt *prompt);
+int		parse_error(t_token *tokens);
+int		is_not_operator(char *value);
 
 #endif
