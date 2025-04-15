@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_all.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 20:02:34 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 21:29:41 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,40 @@
 
 char	*dup_without_quotes(char *to_dup)
 {
-	int i;
+	int		i;
+	int		j;
+	int		new_len;
+	char	*new_str;
 
+	if (!to_dup)
+		return (NULL);
+	/* Calculer la longueur de la nouvelle chaîne en ignorant les quotes */
+	new_len = 0;
 	i = 0;
-	i++;
-	return (to_dup);
+	while (to_dup[i])
+	{
+		if (to_dup[i] != '"' && to_dup[i] != '\'')
+			new_len++;
+		i++;
+	}
+	/* Allouer la nouvelle chaîne avec espace pour le '\0' */
+	new_str = malloc(new_len + 1);
+	if (!new_str)
+		return (NULL);
+	/* Copier les caractères non-quote dans la nouvelle chaîne */
+	i = 0;
+	j = 0;
+	while (to_dup[i])
+	{
+		if (to_dup[i] != '"' && to_dup[i] != '\'')
+		{
+			new_str[j] = to_dup[i];
+			j++;
+		}
+		i++;
+	}
+	new_str[j] = '\0';
+	return (new_str);
 }
 
 void	remove_quotes(t_prompt *prompt)
@@ -37,7 +66,7 @@ void	remove_quotes(t_prompt *prompt)
 		{
 			if (ft_strchr(cur_cmd->args[i], '\'') || ft_strchr(cur_cmd->args[i], '"'))
 			{
-				new_arg = dup_without_quotes(prompt->cmd->args[i]);
+				new_arg = dup_without_quotes(cur_cmd->args[i]);
 				if (new_arg)
 				{
 					free(cur_cmd->args[i]);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 20:02:27 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 21:30:34 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,6 @@ void	open_files(t_prompt *prompt);
 int		check_backslash_semic(t_prompt *prompt);
 int		parse_error(t_token *tokens);
 int		is_not_operator(char *value);
-int		is_inside_quotes(const char *str, int pos);
+int		is_inside_quotes(char *value, int pos);
 
 #endif
