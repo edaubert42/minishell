@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_unset.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 10:31:31 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/07 13:08:00 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/15 14:46:42 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,15 +50,19 @@ char	**delete_str(char **tab, char *to_delete)
 int	var_is_valid(char *var)
 {
 	int	i;
+	int	pos;
 
-	i = 0;
+	if (!var)
+		return (0);
 	if (!ft_isalpha(var[0]) && var[0] != '_')
 		return (0);
+	pos = find_pos_equal(var);
 	i = 0;
-	while (var[++i])
+	while (i < pos)
 	{
-		if (!ft_isalnum(var[i]))
+		if (!ft_isalnum(var[i]) && var[i] != '_')
 			return (0);
+		i++;
 	}
 	return (1);
 }

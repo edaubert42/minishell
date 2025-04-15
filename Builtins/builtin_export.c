@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 15:57:11 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 14:43:31 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	find_pos_equal(char *str)
 {
 	int	pos;
 
+	if (!str)
+		return (0);
 	pos = 0;
 	while (str[pos] && str[pos] != '=')
 		pos++;
@@ -56,10 +58,9 @@ void	replace_var(char *var, char **env)
 	int		pos;
 
 	i = 0;
-	pos = 0;
+	pos = find_pos_equal(var);
 	while (env[i])
 	{
-		pos = find_pos_equal(var);
 		if (ft_strncmp(var, env[i], pos) == 0)
 		{
 			ft_strreplace(&env[i], var);
@@ -79,7 +80,7 @@ void	add_var(char *var, char ***env_ptr)
 	i = 0;
 	while (env[i])
 		i++;
-	new_env = malloc((i + 2) * sizeof(char **));
+	new_env = malloc((i + 2) * sizeof(char *));
 	if (!new_env)
 		return ;
 	i = -1;
@@ -104,7 +105,11 @@ int	builtin_export(t_cmd *cmd, char ***env)
 	while (cmd->args[i])
 	{
 		if (!var_is_valid(cmd->args[i]))
+		{
 			i++;
+			printf("**********************\n\n");
+			continue ;
+		}
 		if (var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
 		else
