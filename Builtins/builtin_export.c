@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 14:43:31 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 17:48:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,6 @@ int	builtin_export(t_cmd *cmd, char ***env)
 		if (!var_is_valid(cmd->args[i]))
 		{
 			i++;
-			printf("**********************\n\n");
 			continue ;
 		}
 		if (var_is_here(cmd->args[i], *env) == 1)
