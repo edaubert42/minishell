@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_export.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 18:08:00 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 20:02:12 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

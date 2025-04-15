@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/10 12:27:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 18:38:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int		check_backslash_semic(t_prompt *prompt)
 	i = -1;
 	while (prompt->input[++i])
 	{
-		if (prompt->input[i] == '\\' || prompt->input[i] == ';')
+		if (!is_inside_quotes(prompt->input, i)
+			&& (prompt->input[i] == '\\' || prompt->input[i] == ';'))
 		{
 			special_char = prompt->input[i];
 			ft_putstr_fd("minishell: syntax error: `", STDERR_FILENO);
