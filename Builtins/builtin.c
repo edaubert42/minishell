@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 17:53:19 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 18:06:26 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,8 @@ int is_builtin(t_cmd *cmd)
         return (1);
     if (ft_strcmp(cmd->args[0], "unset") == 0)
         return (1);
-    if (ft_strcmp(cmd->args[0], "env") == 0) {
-        printf("DEBUG: is_builtin returns 1 for env\n");
+    if (ft_strcmp(cmd->args[0], "env") == 0)
         return (1);
-    }
     if (ft_strcmp(cmd->args[0], "exit") == 0)
         return (1);
     return (0);

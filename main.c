@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 17:57:48 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 18:56:02 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ int	main(int ac, char **av, char **env)
 			add_history(prompt.input);
 		parse_input(&prompt);
 		// print_cmd(prompt.cmd);
-		execute(&prompt);
 		execute(&prompt);
 		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
 		if (ft_strncmp(prompt.input, "exit", 5) == 0)

@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 17:56:48 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 18:08:00 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,6 @@ void	replace_var(char *var, char **env)
 void	print_env_debug(char **env)
 {
     int i = 0;
-    printf("DEBUG: ENV dump:\n");
     while (env[i])
     {
         printf("  env[%d] = [%s]\n", i, env[i]);
@@ -107,8 +106,6 @@ int	builtin_export(t_cmd *cmd, char ***env)
 {
 	int	i;
 
-	printf("DEBUG: builtin_export called, cmd->args[0] = [%s]\n", cmd->args[0]);
-    fflush(stdout);
 	if (!cmd->args[1])
 	{
 		print_sorted_tab(*env);
@@ -121,7 +118,6 @@ int	builtin_export(t_cmd *cmd, char ***env)
 		if (!var_is_valid(cmd->args[i]))
 		{
 			i++;
-			printf("**********************\n\n");
 			continue ;
 		}
 		if (var_is_here(cmd->args[i], *env) == 1)

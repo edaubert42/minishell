@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 16:35:32 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 18:19:54 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void exec_external(t_cmd *cmd, t_prompt *prompt)
 
 		execve(cmd->final_path, cmd->args, prompt->env);
 		perror("execve");
-		exit_error(cmd, "Error: execve failed");
+		exit_error(cmd, "Error: execve failed\n");
 	}
 	else
 	{

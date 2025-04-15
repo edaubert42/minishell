@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 17:14:31 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 19:02:06 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,23 @@ void	debug_print_env(char **env)
     }
     fflush(stdout);
 }
+void	dispatch_builtin_cmd(t_cmd *cmd, char **env)
+{
+	if (ft_strcmp(cmd->args[0], "echo") == 0)
+		builtin_echo(cmd);
+	else if (ft_strcmp(cmd->args[0], "cd") == 0)
+		builtin_cd(cmd, env);
+	else if (ft_strcmp(cmd->args[0], "pwd") == 0)
+		builtin_pwd(cmd);
+	else if (ft_strcmp(cmd->args[0], "export") == 0)
+		builtin_export(cmd, &env);
+	else if (ft_strcmp(cmd->args[0], "unset") == 0)
+		builtin_unset(cmd, &env);
+	else if (ft_strcmp(cmd->args[0], "env") == 0)
+		builtin_env(env);
+	else if (ft_strcmp(cmd->args[0], "exit") == 0)
+		builtin_exit(cmd, NULL);  // adaptez selon vos besoins
+}
 
 
 // Fonction exécutée par le processus enfant
@@ -58,19 +75,17 @@ void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
 		in_fd = cmd->infile.fd;
 	if (cmd->outfile.fd != -1)
 		out_fd = cmd->outfile.fd;
-	if_not_int(dup2(in_fd, STDIN_FILENO) != -1, cmd, "Error: dup2 in");
-	if_not_int(dup2(out_fd, STDOUT_FILENO) != -1, cmd, "Error: dup2 out");
+	if_not_int(dup2(in_fd, STDIN_FILENO) != -1, cmd, "Error: dup2 in\n");
+	if_not_int(dup2(out_fd, STDOUT_FILENO) != -1, cmd, "Error: dup2 out\n");
 
 	if (in_fd != STDIN_FILENO)
 		if_not_int(close(in_fd), cmd, "Error: close in_fd");
 	if (out_fd != STDOUT_FILENO)
-		if_not_int(close(out_fd), cmd, "Error: close out_fd");
+		if_not_int(close(out_fd), cmd, "Error: close out_fd\n");
 
 	close(pipe_fd[0]);
 	close(pipe_fd[1]);
 
-	printf("DEBUG: cmd->final_path = [%s]\n", cmd->final_path);
-	printf("DEBUG: cmd->args:\n");
 	{
 		int k = 0;
 		while (cmd->args[k])
@@ -79,6 +94,12 @@ void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
 			k++;
 		}
 		fflush(stdout);
+	}
+
+	if (is_builtin(cmd))
+	{
+		dispatch_builtin_cmd(cmd, env);
+		exit(0);
 	}
 
 	debug_print_env(env);
@@ -111,7 +132,7 @@ void	pipe_cmds(t_prompt *prompt)
 			open_outfile(&prompt->cmd[i].outfile);
 
 		pid = fork();
-		if_not_int(pid != -1, NULL, "Error: fork failed");
+		if_not_int(pid != -1, NULL, "Error: fork failed\n");
 		if (pid == 0)
 			child_exec(&prompt->cmd[i], prompt->env, in_fd, out_fd, prompt->pipes[i]);
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 18:50:06 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 19:02:44 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ typedef struct s_cmd	t_cmd;
 typedef struct s_file	t_file;
 
 // exec_cmd.c
+void	dispatch_builtin_cmd(t_cmd *cmd, char **env);
 void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2]);
 void	pipe_cmds(t_prompt *prompt);
 int		clean_wait(t_cmd **cmds, int count);
