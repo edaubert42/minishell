@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 20:53:53 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 00:09:37 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,9 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd = ft_calloc(1, sizeof(t_cmd));
 	if (!new_cmd)
 		return ;
+	// Changement ici pour initialiser a -1 de base
+	/*new_cmd->infile.fd = -1;
+	new_cmd->outfile.fd = -1;*/
 	if (!*cmd)
 		*cmd = new_cmd;
 	else

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 17:31:23 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 17:14:31 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,19 @@
 // 	return cmd;
 // }
 
+void	debug_print_env(char **env)
+{
+    int i = 0;
+    printf("DEBUG: ENV dump before execve:\n");
+    while (env[i])
+    {
+        printf("  env[%d] = [%s]\n", i, env[i]);
+        i++;
+    }
+    fflush(stdout);
+}
+
+
 // Fonction exécutée par le processus enfant
 // - Gère les redirections si elles sont définies
 // - Duplique les descripteurs de fichiers vers stdin/stdout
@@ -56,9 +69,23 @@ void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
 	close(pipe_fd[0]);
 	close(pipe_fd[1]);
 
+	printf("DEBUG: cmd->final_path = [%s]\n", cmd->final_path);
+	printf("DEBUG: cmd->args:\n");
+	{
+		int k = 0;
+		while (cmd->args[k])
+		{
+			printf("  args[%d] = [%s]\n", k, cmd->args[k]);
+			k++;
+		}
+		fflush(stdout);
+	}
+
+	debug_print_env(env);
+
 	execve(cmd->final_path, cmd->args, env);
 	perror("execve");
-	exit_error(cmd, "Error: execve failed");
+	exit_error(cmd, "Error: execve failed\n");
 }
 
 // Gère l'exécution de deux commandes chaînées via un pipe

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_export.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 15:57:11 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 00:36:00 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,32 +69,54 @@ void	replace_var(char *var, char **env)
 	}
 }
 
+void	print_env_debug(char **env)
+{
+    int i = 0;
+    printf("DEBUG: ENV dump:\n");
+    while (env[i])
+    {
+        printf("  env[%d] = [%s]\n", i, env[i]);
+        i++;
+    }
+}
+
 void	add_var(char *var, char ***env_ptr)
 {
-	char	**new_env;
-	char	**env;
-	int		i;
+    char    **new_env;
+    char    **env;
+    int     i;
 
-	env = *env_ptr;
-	i = 0;
-	while (env[i])
-		i++;
-	new_env = malloc((i + 2) * sizeof(char **));
-	if (!new_env)
-		return ;
-	i = -1;
-	while (env[++i])
-		new_env[i] = ft_strdup(env[i]);
-	new_env[i] = ft_strdup(var);
-	new_env[i + 1] = NULL;
-	free_tab(env);
-	*env_ptr = new_env;
+    env = *env_ptr;
+    printf("DEBUG: add_var() called with var = [%s]\n", var);
+    print_env_debug(env);
+
+    i = 0;
+    while (env[i])
+        i++;
+    new_env = malloc((i + 2) * sizeof(char *));
+    if (!new_env)
+        return ;
+    i = 0;
+    while (env[i])
+    {
+        new_env[i] = ft_strdup(env[i]);
+        i++;
+    }
+    new_env[i] = ft_strdup(var);
+    new_env[i + 1] = NULL;
+    free_tab(env);
+    *env_ptr = new_env;
+
+    printf("DEBUG: After add_var(), new env is:\n");
+    print_env_debug(*env_ptr);
 }
 
 int	builtin_export(t_cmd *cmd, char ***env)
 {
 	int	i;
 
+	printf("DEBUG: builtin_export called, cmd->args[0] = [%s]\n", cmd->args[0]);
+    fflush(stdout);
 	if (!cmd->args[1])
 	{
 		print_sorted_tab(*env);
@@ -103,8 +125,13 @@ int	builtin_export(t_cmd *cmd, char ***env)
 	i = 1;
 	while (cmd->args[i])
 	{
+		// Si la variable n'est pas valide, on la saute
 		if (!var_is_valid(cmd->args[i]))
+		{
+			// Optionnel : afficher une erreur pour variable invalide
 			i++;
+			continue;
+		}
 		if (var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
 		else
@@ -113,6 +140,8 @@ int	builtin_export(t_cmd *cmd, char ***env)
 	}
 	return (0);
 }
+
+
 
 // void	init_args_with_av(t_cmd **cmd, char **av, int ac)
 // {

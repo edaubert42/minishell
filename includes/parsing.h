@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 20:09:34 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/14 23:44:58 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	add_files_in_out(t_token *cur, t_cmd *cur_cmd);
 void	setup_signals(void);
 int		builtin_echo(t_cmd *cmd);
 void	free_all(t_prompt *prompt, char *error_msg);
-void	parse_input(t_prompt *prompt);
+void	parse_input(t_prompt *prompt); // Changement ici
 void	exec_cmds(t_prompt *prompt);
 void	parse_spaces_quotes(char *input, t_token **token);
 void	remove_quotes(t_cmd *cmd);
