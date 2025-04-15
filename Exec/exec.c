@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 17:31:13 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 17:57:59 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	execute(t_prompt *prompt)
 		else
 			exec_external(prompt->cmd, prompt);
 	}
-	else
+	else if (prompt->cmd_count > 1)
 	{
 		prompt->pipes = create_pipes(prompt->cmd_count - 1);
 		pipe_cmds(prompt);

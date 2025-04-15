@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 00:36:00 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 17:56:48 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	find_pos_equal(char *str)
 {
 	int	pos;
 
+	if (!str)
+		return (0);
 	pos = 0;
 	while (str[pos] && str[pos] != '=')
 		pos++;
@@ -56,10 +58,9 @@ void	replace_var(char *var, char **env)
 	int		pos;
 
 	i = 0;
-	pos = 0;
+	pos = find_pos_equal(var);
 	while (env[i])
 	{
-		pos = find_pos_equal(var);
 		if (ft_strncmp(var, env[i], pos) == 0)
 		{
 			ft_strreplace(&env[i], var);
@@ -86,29 +87,20 @@ void	add_var(char *var, char ***env_ptr)
     char    **env;
     int     i;
 
-    env = *env_ptr;
-    printf("DEBUG: add_var() called with var = [%s]\n", var);
-    print_env_debug(env);
-
-    i = 0;
-    while (env[i])
-        i++;
-    new_env = malloc((i + 2) * sizeof(char *));
-    if (!new_env)
-        return ;
-    i = 0;
-    while (env[i])
-    {
-        new_env[i] = ft_strdup(env[i]);
-        i++;
-    }
-    new_env[i] = ft_strdup(var);
-    new_env[i + 1] = NULL;
-    free_tab(env);
-    *env_ptr = new_env;
-
-    printf("DEBUG: After add_var(), new env is:\n");
-    print_env_debug(*env_ptr);
+	env = *env_ptr;
+	i = 0;
+	while (env[i])
+		i++;
+	new_env = malloc((i + 2) * sizeof(char *));
+	if (!new_env)
+		return ;
+	i = -1;
+	while (env[++i])
+		new_env[i] = ft_strdup(env[i]);
+	new_env[i] = ft_strdup(var);
+	new_env[i + 1] = NULL;
+	free_tab(env);
+	*env_ptr = new_env;
 }
 
 int	builtin_export(t_cmd *cmd, char ***env)
@@ -128,9 +120,9 @@ int	builtin_export(t_cmd *cmd, char ***env)
 		// Si la variable n'est pas valide, on la saute
 		if (!var_is_valid(cmd->args[i]))
 		{
-			// Optionnel : afficher une erreur pour variable invalide
 			i++;
-			continue;
+			printf("**********************\n\n");
+			continue ;
 		}
 		if (var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);

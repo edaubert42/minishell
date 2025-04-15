@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/27 17:10:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 13:51:27 by YonathanetS      ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/04/15 17:56:06 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "includes/minishell.h"
 
@@ -17,12 +18,13 @@ int	var_is_here(char *var, char **env)
 	int	i;
 	int	pos;
 
+	if (!var || !env)
+		return (0);
 	i = 0;
-	pos = 0;
+	pos = find_pos_equal(var);
 	while (env[i])
 	{
-		pos = find_pos_equal(var);
-		if (ft_strncmp(var, env[i], pos) == 0)
+		if (ft_strncmp(var, env[i], pos) == 0 && env[i][pos] == '=')
 			return (1);
 		i++;
 	}

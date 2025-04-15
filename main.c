@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 17:35:13 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 17:57:48 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,14 @@ int	main(int ac, char **av, char **env)
 			free_all(&prompt, "exit\n");
 			exit (1);
 		}
-		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1)
+		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1
+			|| check_backslash_semic(&prompt) == -1)
 			continue ;
 		if (*prompt.input)
 			add_history(prompt.input);
 		parse_input(&prompt);
 		// print_cmd(prompt.cmd);
+		execute(&prompt);
 		execute(&prompt);
 		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
 		if (ft_strncmp(prompt.input, "exit", 5) == 0)

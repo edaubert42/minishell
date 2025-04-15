@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/27 10:31:31 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 13:27:26 by YonathanetS      ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/04/15 17:56:33 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "includes/minishell.h"
 
@@ -79,16 +80,22 @@ char	**delete_str(char **tab, char *to_delete)
 
 int var_is_valid(char *var)
 {
-    int i = 0;
+	int	i;
+	int	pos;
 
-    if (!ft_isalpha(var[0]) && var[0] != '_')
-        return (0);
-    while (var[++i])
-    {
-        if (!ft_isalnum(var[i]) && var[i] != '_')  // Autorise l'underscore partout
-            return (0);
-    }
-    return (1);
+	if (!var)
+		return (0);
+	if (!ft_isalpha(var[0]) && var[0] != '_')
+		return (0);
+	pos = find_pos_equal(var);
+	i = 0;
+	while (i < pos)
+	{
+		if (!ft_isalnum(var[i]) && var[i] != '_')
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 int	builtin_unset(t_cmd *cmd, char ***env)
