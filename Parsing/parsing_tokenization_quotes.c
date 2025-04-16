@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_quotes.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 16:45:43 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/15 22:23:59 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,14 +60,14 @@ int	check_len_token(char *input, int i)
 
 	start = i;
 	quote = 0;
-	while (input[i] && input[i] != ' ')
+	while (input[i] && input[i] != ' ' && input[i] != '\n')
 	{
 		if ((input[i] == '"' || input[i] == '\'') && !quote)
 		{
 			quote = input[i++];
-			while (input[i] && input[i] != quote)
+			while (input[i] && input[i] != quote && input[i] != '\n')
 				i++;
-			if (!input[i])
+			if (!input[i] || input[i] == '\n')
 				return (-1);
 			quote = 0;
 		}
@@ -107,7 +107,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 	n = -1;
 	while (++n < nb_tokens)
 	{
-		while (input[i] == ' ')
+		while (input[i] == ' ' || input[i] == '\n')
 			i++;
 		if (!input[i])
 			break ;
@@ -119,6 +119,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 		i += len_token;
 	}
 }
+
 /*
 int	main(int ac, char **av, char **env)
 {

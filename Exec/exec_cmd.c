@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 19:02:06 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/15 22:24:08 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
 	if_not_int(dup2(out_fd, STDOUT_FILENO) != -1, cmd, "Error: dup2 out\n");
 
 	if (in_fd != STDIN_FILENO)
-		if_not_int(close(in_fd), cmd, "Error: close in_fd");
+		if_not_int(close(in_fd), cmd, "Error: close in_fd\n");
 	if (out_fd != STDOUT_FILENO)
 		if_not_int(close(out_fd), cmd, "Error: close out_fd\n");
 
