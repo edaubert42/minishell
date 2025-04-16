@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 17:15:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/10 11:47:57 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 14:59:22 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,11 @@ void	token_type_args_files(t_token *tokens)
 			next->type = FILE_IN_NAME;
 		else if (cur->type == REDIR_OUT && next && is_not_operator(next->value))
 			next->type = FILE_OUT_NAME;
-		else if (cur->type == REDIR_HEREDOC 
-				&& next && is_not_operator(next->value))
+		else if (cur->type == REDIR_HEREDOC
+			&& next && is_not_operator(next->value))
 			next->type = HEREDOC_DELIM;
-		else if (cur->type == REDIR_APPEND && next && is_not_operator(next->value))
+		else if (cur->type == REDIR_APPEND
+			&& next && is_not_operator(next->value))
 			next->type = FILE_APPEND_NAME;
 		else if (cur->type == NONE && is_not_operator(cur->value))
 			cur->type = ARG;

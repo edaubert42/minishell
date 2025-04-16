@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/15 17:56:06 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/16 15:03:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,11 @@ char	**dup_env(char **env)
 
 int	builtin_env(char **env)
 {
-	int	i = 0;
+	int	i;
+
 	if (!env || !env[0])
 		return (0);
+	i = 0;
 	while (env[i])
 	{
 		printf("%s\n", env[i]);

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 13:48:58 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 14:57:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ void	remove_quotes(t_prompt *prompt)
 	int		i;
 	char	*new_arg;
 	t_cmd	*cur_cmd;
-	
+
 	if (!prompt || !prompt->cmd)
 		return ;
 	cur_cmd = prompt->cmd;
@@ -114,7 +114,8 @@ void	remove_quotes(t_prompt *prompt)
 		i = -1;
 		while (cur_cmd->args && cur_cmd->args[++i])
 		{
-			if (ft_strchr(cur_cmd->args[i], '\'') || ft_strchr(cur_cmd->args[i], '"'))
+			if (ft_strchr(cur_cmd->args[i], '\'')
+				|| ft_strchr(cur_cmd->args[i], '"'))
 			{
 				new_arg = dup_without_quotes(cur_cmd->args[i]);
 				if (new_arg)

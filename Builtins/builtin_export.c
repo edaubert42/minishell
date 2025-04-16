@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 20:02:12 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 15:04:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,9 @@ void	print_env_debug(char **env)
 
 void	add_var(char *var, char ***env_ptr)
 {
-    char    **new_env;
-    char    **env;
-    int     i;
+	char	**new_env;
+	char	**env;
+	int		i;
 
 	env = *env_ptr;
 	i = 0;

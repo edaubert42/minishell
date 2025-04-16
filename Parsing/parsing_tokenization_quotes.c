@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_quotes.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 22:23:59 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/16 14:59:51 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	skip_spaces_in_quotes(char *input, int *i)
 	else
 		(*i)++;
 	while (input[*i] && input[*i] != ' ')
-        (*i)++;
+		(*i)++;
 	return (0);
 }
 

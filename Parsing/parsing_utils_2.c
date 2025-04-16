@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 18:38:52 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 15:01:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,25 @@ int		double_redir(t_token *token)
 
 	cur = token;
 	if ((!cur->next && !is_not_operator(cur->value))
-			|| ((cur->type == REDIR_IN && cur->next->type != FILE_IN_NAME
-			&& cur->next->type)
+		|| ((cur->type == REDIR_IN && cur->next->type != FILE_IN_NAME
+				&& cur->next->type)
 			|| (cur->type == REDIR_OUT && cur->next->type != FILE_OUT_NAME
-			&& cur->next->type)
+				&& cur->next->type)
 			|| (cur->type == REDIR_APPEND && cur->next->type != FILE_APPEND_NAME
-			&& cur->next->type)
+				&& cur->next->type)
 			|| (cur->type == REDIR_HEREDOC && cur->next->type != HEREDOC_DELIM
-			&& cur->next->type)
+				&& cur->next->type)
 			|| (cur->type == PIPE && cur->next->type == PIPE
-			&& cur->next->type)))
+				&& cur->next->type)))
 		return (1);
 	return (0);
 }
 
-int		check_backslash_semic(t_prompt *prompt)
+int	check_backslash_semic(t_prompt *prompt)
 {
 	char	special_char;
 	int		i;
-	
+
 	i = -1;
 	while (prompt->input[++i])
 	{
@@ -55,9 +55,9 @@ int		check_backslash_semic(t_prompt *prompt)
 	return (0);
 }
 
-int		parse_error(t_token *tokens)
+int	parse_error(t_token *tokens)
 {
-	t_token *cur;
+	t_token	*cur;
 
 	cur = tokens;
 	if (cur && !cur->next && !is_not_operator(cur->value))

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 00:09:37 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/16 14:58:32 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,13 @@
 
 void	check_first_file_type(int type, t_cmd *cmd)
 {
-
-    if (!cmd->first_file_type)
-    {
-        if (type == FILE_IN_NAME)
-            cmd->first_file_type = 1;
-        else if (type == FILE_OUT_NAME || type == FILE_APPEND_NAME)
-            cmd->first_file_type = 2;
-    }
+	if (!cmd->first_file_type)
+	{
+		if (type == FILE_IN_NAME)
+			cmd->first_file_type = 1;
+		else if (type == FILE_OUT_NAME || type == FILE_APPEND_NAME)
+			cmd->first_file_type = 2;
+	}
 }
 
 int	count_pipes(t_token *token)

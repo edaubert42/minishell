@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/09 12:31:24 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/16 15:02:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	file_error(char *file, t_prompt *prompt)
 {
-	if (access(file, F_OK) == - 1)
+	if (access(file, F_OK) == -1)
 		ft_putstr_fd("minishell: no such file or directory: ", STDERR_FILENO);
 	else
 		ft_putstr_fd("minishell: permission denied: ", STDERR_FILENO);
@@ -76,7 +76,7 @@ int	try_output_files(t_cmd *cmd, t_prompt *prompt)
 		}
 		if (cur->output_file[i + 1])
 			close(cur->outfile.fd);
-		}
+	}
 	return (0);
 }
 
