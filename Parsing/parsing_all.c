@@ -3,52 +3,102 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_all.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 22:24:05 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/16 13:48:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
+int	find_nb_quotes(char *str)
+{
+	int	count;
+	int	i;
+	int	quote;
+
+	quote = 0;
+	count = 0;
+	i = -1;
+	while (str[++i])
+	{
+		if (!quote && (str[i] == '"' || str[i] == '\''))
+		{	
+			quote = str[i];
+			count++;
+		}
+		else if (quote && str[i] == quote)
+			quote = !str[i];
+	}
+	return (count * 2);
+}
+
 char	*dup_without_quotes(char *to_dup)
 {
 	int		i;
 	int		j;
-	int		new_len;
 	char	*new_str;
+	int		quote;
 
 	if (!to_dup)
 		return (NULL);
-	/* Calculer la longueur de la nouvelle chaîne en ignorant les quotes */
-	new_len = 0;
-	i = 0;
-	while (to_dup[i])
-	{
-		if (to_dup[i] != '"' && to_dup[i] != '\'')
-			new_len++;
-		i++;
-	}
-	/* Allouer la nouvelle chaîne avec espace pour le '\0' */
-	new_str = malloc(new_len + 1);
+	new_str = malloc(find_nb_quotes(to_dup) + 1);
 	if (!new_str)
 		return (NULL);
-	/* Copier les caractères non-quote dans la nouvelle chaîne */
-	i = 0;
+	i = -1;
 	j = 0;
-	while (to_dup[i])
+	quote = 0;
+	while (to_dup[++i])
 	{
-		if (to_dup[i] != '"' && to_dup[i] != '\'')
-		{
-			new_str[j] = to_dup[i];
-			j++;
-		}
-		i++;
+		if (!quote && (to_dup[i] == '"' || to_dup[i] == '\''))
+			quote = to_dup[i++];
+		if (quote && to_dup[i] == quote)
+			quote = !to_dup[i++];
+		new_str[j++] = to_dup[i];
 	}
 	new_str[j] = '\0';
 	return (new_str);
 }
+
+// char	*dup_without_quotes(char *to_dup)
+// {
+// 	int		i;
+// 	int		j;
+// 	int		new_len;
+// 	char	*new_str;
+
+// 	if (!to_dup)
+// 		return (NULL);
+// 	/* Calculer la longueur de la nouvelle chaîne en ignorant les quotes */
+// 	new_len = 0;
+// 	i = 0;
+// 	while (to_dup[i])
+// 	{
+// 		if (to_dup[i] != '"' && to_dup[i] != '\'')
+// 			new_len++;
+// 		i++;
+// 	}
+// 	/* Allouer la nouvelle chaîne avec espace pour le '\0' */
+// 	new_str = malloc(new_len + 1);
+// 	if (!new_str)
+// 		return (NULL);
+// 	/* Copier les caractères non-quote dans la nouvelle chaîne */
+// 	i = 0;
+// 	j = 0;
+// 	while (to_dup[i])
+// 	{
+// 		if (to_dup[i] != '"' && to_dup[i] != '\'')
+// 		{
+// 			new_str[j] = to_dup[i];
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// 	new_str[j] = '\0';
+// 	printf("valeur str : %s\n", new_str);
+// 	return (new_str);
+// }
 
 void	remove_quotes(t_prompt *prompt)
 {
