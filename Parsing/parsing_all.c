@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 14:57:50 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 17:59:09 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,19 +43,20 @@ char	*dup_without_quotes(char *to_dup)
 
 	if (!to_dup)
 		return (NULL);
-	new_str = malloc(find_nb_quotes(to_dup) + 1);
+	new_str = malloc(ft_strlen(to_dup) + 1);
 	if (!new_str)
 		return (NULL);
-	i = -1;
+	i = 0;
 	j = 0;
 	quote = 0;
-	while (to_dup[++i])
+	while (to_dup[i])
 	{
 		if (!quote && (to_dup[i] == '"' || to_dup[i] == '\''))
 			quote = to_dup[i++];
-		if (quote && to_dup[i] == quote)
+		else if (quote && to_dup[i] == quote)
 			quote = !to_dup[i++];
-		new_str[j++] = to_dup[i];
+		else
+			new_str[j++] = to_dup[i++];
 	}
 	new_str[j] = '\0';
 	return (new_str);
@@ -129,7 +130,7 @@ void	remove_quotes(t_prompt *prompt)
 	}
 }
 
-void	parse_input(t_prompt *prompt)
+int	parse_input(t_prompt *prompt)
 {
 	t_token	*token;
 
@@ -146,7 +147,7 @@ void	parse_input(t_prompt *prompt)
 	token_type_args_files(token);
 	// print_list(token);
 	if (parse_error(token) == -1)
-		return (free_tokens(token));
+		return (free_tokens(token), 1);
 	define_cmds(&prompt->cmd, token);
 	remove_quotes(prompt);
 	count_cmds(prompt);
@@ -155,4 +156,5 @@ void	parse_input(t_prompt *prompt)
 	define_infile_outfile(prompt);
 	open_files(prompt);
 	free_tokens(token);
+	return (0);
 }

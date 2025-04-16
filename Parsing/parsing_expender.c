@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 16:52:55 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 16:36:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,13 +106,12 @@ void	handle_var(t_token **token, t_prompt *prompt)
 		in_dquote = 0;
 		while (cur->value[i])
 		{
-
 			skip_quotes(cur->value, &i, &in_dquote);
-			if (cur->value[i] == '$' && cur->value[i]
+			if (cur->value[i] == '$' && cur->value[i + 1]
 				&& (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
 				cur->value = replace_by_var(cur->value, &i, prompt);
-			else
+			else if (cur->value[i])
 				i++;
 		}
 		cur = cur->next;

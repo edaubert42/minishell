@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 14:59:51 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 16:23:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	skip_spaces_in_quotes(char *input, int *i)
 	}
 	else
 		(*i)++;
-	while (input[*i] && input[*i] != ' ')
+	while (input[*i] && input[*i] != ' ' && input[*i] != '\t')
 		(*i)++;
 	return (0);
 }
@@ -42,7 +42,7 @@ int	find_nb_tokens(char	*input)
 	i = 0;
 	while (input[i])
 	{
-		while (input[i] == ' ')
+		while (input[i] == ' ' || input[i] == '\t')
 			i++;
 		if (!input[i])
 			break ;
@@ -60,7 +60,8 @@ int	check_len_token(char *input, int i)
 
 	start = i;
 	quote = 0;
-	while (input[i] && input[i] != ' ' && input[i] != '\n')
+	while (input[i]
+		&& input[i] != ' ' && input[i] != '\t' && input[i] != '\n')
 	{
 		if ((input[i] == '"' || input[i] == '\'') && !quote)
 		{
@@ -107,7 +108,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 	n = -1;
 	while (++n < nb_tokens)
 	{
-		while (input[i] == ' ' || input[i] == '\n')
+		while (input[i] == ' ' || input[i] == '\t' || input[i] == '\n')
 			i++;
 		if (!input[i])
 			break ;

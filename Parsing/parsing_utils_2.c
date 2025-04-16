@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 15:01:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/16 19:14:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,15 @@ int		double_redir(t_token *token)
 	return (0);
 }
 
-int	check_backslash_semic(t_prompt *prompt)
+int	not_required_char(char c)
+{
+	if (c == '\\' || c == ';' || c == '&' || c == '(' || c == ')'
+		|| c == '{' || c == '}' || c == '!' || c == ':')
+		return (1);
+	return (0);
+}
+
+int	check_required_char(t_prompt *prompt)
 {
 	char	special_char;
 	int		i;
@@ -41,14 +49,13 @@ int	check_backslash_semic(t_prompt *prompt)
 	while (prompt->input[++i])
 	{
 		if (!is_inside_quotes(prompt->input, i)
-			&& (prompt->input[i] == '\\' || prompt->input[i] == ';'))
+			&& not_required_char(prompt->input[i]))
 		{
 			special_char = prompt->input[i];
 			ft_putstr_fd("minishell: syntax error: `", STDERR_FILENO);
 			ft_putchar_fd(special_char, STDERR_FILENO);
 			ft_putstr_fd("'\n", STDERR_FILENO);
 			add_history(prompt->input);
-			free(prompt->input);
 			return (-1);
 		}
 	}
@@ -60,7 +67,7 @@ int	parse_error(t_token *tokens)
 	t_token	*cur;
 
 	cur = tokens;
-	if (cur && !cur->next && !is_not_operator(cur->value))
+	if ((cur && !cur->next && !is_not_operator(cur->value)) || cur->type == PIPE)
 	{
 		ft_putstr_fd("minishell: syntax error near `", STDERR_FILENO);
 		ft_putstr_fd(cur->value, STDERR_FILENO);
