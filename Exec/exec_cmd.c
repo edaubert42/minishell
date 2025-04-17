@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 22:24:08 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/17 19:35:18 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,31 +45,31 @@ void	debug_print_env(char **env)
     }
     fflush(stdout);
 }
-void	dispatch_builtin_cmd(t_cmd *cmd, char **env)
+
+void	dispatch_builtin_cmd(t_cmd *cmd, t_prompt *prompt)
 {
 	if (ft_strcmp(cmd->args[0], "echo") == 0)
-		builtin_echo(cmd);
+		builtin_echo(cmd, prompt);
 	else if (ft_strcmp(cmd->args[0], "cd") == 0)
-		builtin_cd(cmd, env);
+		builtin_cd(cmd, prompt->env);
 	else if (ft_strcmp(cmd->args[0], "pwd") == 0)
 		builtin_pwd(cmd);
 	else if (ft_strcmp(cmd->args[0], "export") == 0)
-		builtin_export(cmd, &env);
+		builtin_export(cmd, &prompt->env);
 	else if (ft_strcmp(cmd->args[0], "unset") == 0)
-		builtin_unset(cmd, &env);
+		builtin_unset(cmd, &prompt->env);
 	else if (ft_strcmp(cmd->args[0], "env") == 0)
-		builtin_env(env);
+		builtin_env(prompt->env);
 	else if (ft_strcmp(cmd->args[0], "exit") == 0)
-		builtin_exit(cmd, NULL);  // adaptez selon vos besoins
+		builtin_exit(cmd, prompt);
 }
-
 
 // Fonction exécutée par le processus enfant
 // - Gère les redirections si elles sont définies
 // - Duplique les descripteurs de fichiers vers stdin/stdout
 // - Ferme les descripteurs inutiles et exécute la commande avec execve
 // - Quitte avec message d'erreur si execve échoue
-void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
+void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
 {
 	if (cmd->infile.fd != -1)
 		in_fd = cmd->infile.fd;
@@ -98,13 +98,13 @@ void	child_exec(t_cmd *cmd, char **env, int in_fd, int out_fd, int pipe_fd[2])
 
 	if (is_builtin(cmd))
 	{
-		dispatch_builtin_cmd(cmd, env);
+		dispatch_builtin_cmd(cmd, prompt);
 		exit(0);
 	}
 
-	debug_print_env(env);
+	debug_print_env(prompt->env);
 
-	execve(cmd->final_path, cmd->args, env);
+	execve(cmd->final_path, cmd->args, prompt->env);
 	perror("execve");
 	exit_error(cmd, "Error: execve failed\n");
 }
@@ -134,7 +134,7 @@ void	pipe_cmds(t_prompt *prompt)
 		pid = fork();
 		if_not_int(pid != -1, NULL, "Error: fork failed\n");
 		if (pid == 0)
-			child_exec(&prompt->cmd[i], prompt->env, in_fd, out_fd, prompt->pipes[i]);
+			child_exec(&prompt->cmd[i], prompt, in_fd, out_fd, prompt->pipes[i]);
 
 		i++;
 	}
