@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 15:29:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 15:43:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	check_unclosed_quotes(t_prompt *prompt)
 	{
 		ft_putstr_fd("minishell: syntax error: unclosed quote\n", STDERR_FILENO);
 		add_history(prompt->input);
+		prompt->exit_code = 2;
 		return (-1);
 	}
 	return (0);

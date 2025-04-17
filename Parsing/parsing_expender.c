@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 16:36:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 20:53:43 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*get_var_value(char *var_name, char **env)
 	int	len;
 
 	if (!env || !var_name)
-		return (ft_strdup(""));
+		return (free(var_name), ft_strdup(""));
 	len = ft_strlen(var_name);
 	i = 0;
 	while (env[i])
@@ -31,6 +31,7 @@ char	*get_var_value(char *var_name, char **env)
 		}
 		i++;
 	}
+	free(var_name);
 	return (ft_strdup(""));
 }
 
@@ -38,6 +39,10 @@ int	find_var_end(char *token, int start)
 {
 	if (token[start] == '$')
 		start++;
+	if (token[start] && (token[start] == '\'' || token[start] == '"'))
+		return (start);
+	if (token[start] && ft_isdigit(token[start]))
+		return (start + 1);
 	while (token[start] && (ft_isalnum(token[start]) || token[start] == '_' ))
 		start++;
 	return (start);
@@ -93,6 +98,19 @@ static void	skip_quotes(char *str, int *i, int *in_dquote)
 	}
 }	
 
+int	is_not_file(int type)
+{
+	if (type == FILE_IN_NAME)
+		return (0);
+	if (type == FILE_OUT_NAME)
+		return (0);
+	if (type == FILE_APPEND_NAME)
+		return (0);
+	if (type == HEREDOC_DELIM)
+		return (0);
+	return (1);
+}
+
 void	handle_var(t_token **token, t_prompt *prompt)
 {
 	int		i;
@@ -104,8 +122,12 @@ void	handle_var(t_token **token, t_prompt *prompt)
 	{
 		i = 0;
 		in_dquote = 0;
-		while (cur->value[i])
+		while (cur->type != HEREDOC_DELIM && cur->value[i])
 		{
+			if (cur->value[i] == '$' && (cur->value[i + 1] == '\'' 
+				|| cur->value[i + 1] == '\"' || ft_isdigit(cur->value[i + 1]))
+				&& !in_dquote)
+				cur->value = replace_by_var(cur->value, &i, prompt);
 			skip_quotes(cur->value, &i, &in_dquote);
 			if (cur->value[i] == '$' && cur->value[i + 1]
 				&& (ft_isalnum(cur->value[i + 1])

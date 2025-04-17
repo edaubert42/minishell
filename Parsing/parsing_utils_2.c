@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 19:14:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:14:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,34 +56,41 @@ int	check_required_char(t_prompt *prompt)
 			ft_putchar_fd(special_char, STDERR_FILENO);
 			ft_putstr_fd("'\n", STDERR_FILENO);
 			add_history(prompt->input);
+			prompt->exit_code = 2;
 			return (-1);
 		}
 	}
 	return (0);
 }
 
-int	parse_error(t_token *tokens)
+void	print_syntax_error(char *value, t_prompt *prompt)
+{
+	ft_putstr_fd("minishell: syntax error near `", STDERR_FILENO);
+	ft_putstr_fd(value, STDERR_FILENO);
+	ft_putstr_fd("'\n", STDERR_FILENO);
+	prompt->exit_code = 2;
+}
+
+int	parse_error(t_token *tokens, t_prompt *prompt)
 {
 	t_token	*cur;
 
 	cur = tokens;
-	if ((cur && !cur->next && !is_not_operator(cur->value)) || cur->type == PIPE)
-	{
-		ft_putstr_fd("minishell: syntax error near `", STDERR_FILENO);
-		ft_putstr_fd(cur->value, STDERR_FILENO);
-		ft_putstr_fd("'\n", STDERR_FILENO);
-		return (-1);
+	if (cur && ((cur->value && !cur->next && !is_not_operator(cur->value)) || cur->type == PIPE))
+	{	
+		ft_putstr_fd("minishell: syntax error near `newline'\n", STDERR_FILENO);
+		return (prompt->exit_code = 2, -1);
 	}
+	if (cur && cur->type == PIPE)
+		return (print_syntax_error(cur->value, prompt), -1);
 	while (cur)
 	{
-		if (double_redir(cur))
+		if (cur->value && double_redir(cur))
 		{
-			ft_putstr_fd("minishell: syntax error near `", STDERR_FILENO);
 			if (cur->next)
-				ft_putstr_fd(cur->next->value, STDERR_FILENO);
+				print_syntax_error(cur->next->value, prompt);
 			else
-				ft_putstr_fd(cur->value, STDERR_FILENO);
-			ft_putstr_fd("'\n", STDERR_FILENO);
+				print_syntax_error(cur->value, prompt);
 			return (-1);
 		}
 		cur = cur->next;

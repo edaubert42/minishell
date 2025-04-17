@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 17:59:09 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:19:41 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,26 @@ void	remove_quotes(t_prompt *prompt)
 	}
 }
 
+int	check_file_name(t_token *tokens, t_prompt *prompt)
+{
+	t_token	*cur;
+
+	cur = tokens;
+	while (cur)
+	{
+		if (!is_not_file(cur->type) && cur->value[0] == '$')
+		{
+			ft_putstr_fd("minishell: ", STDERR_FILENO);
+			ft_putstr_fd(cur->value, STDERR_FILENO);
+			ft_putstr_fd(": ambiguous redirect\n", STDERR_FILENO);
+			prompt->exit_code = 1;
+			return (-1);
+		}
+		cur = cur->next;
+	}
+	return (0);
+}
+
 int	parse_input(t_prompt *prompt)
 {
 	t_token	*token;
@@ -142,12 +162,12 @@ int	parse_input(t_prompt *prompt)
 	}
 	parse_spaces_quotes(prompt->input, &token);
 	parse_special_char(&token);
-	handle_var(&token, prompt);
 	token_type_operator(token);
 	token_type_args_files(token);
+	handle_var(&token, prompt);
 	// print_list(token);
-	if (parse_error(token) == -1)
-		return (free_tokens(token), 1);
+	if (parse_error(token, prompt) == -1 || check_file_name(token, prompt) == -1)
+		return (free(prompt->input), free_tokens(token), 1);
 	define_cmds(&prompt->cmd, token);
 	remove_quotes(prompt);
 	count_cmds(prompt);
