@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 20:23:06 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/17 22:47:17 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,10 @@ int		cmd_len(t_prompt *prompt);
 void	free_tab(char **tab);
 void	free_cmd(t_cmd *cmd);
 void	free_all_cmds(t_cmd **cmds);
+
+// exec_heredoc.c
+int		create_heredoc(char *delimiter, char *filename);
+char	*generate_heredoc_name(void);
 
 // exec_path.c
 void	get_path_from_env(t_cmd *cmd, char **env);

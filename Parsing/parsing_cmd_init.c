@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 21:10:40 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 00:12:46 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,11 @@ void	add_cmd(t_cmd **cmd)
 	if (!new_cmd)
 		return ;
 
-	new_cmd->cmd_free = 0; // ✅ Important pour éviter les double-free
+	new_cmd->cmd_free = 0; // Important pour éviter les double-free
+
+	// Initialisation correcte des fd
+	new_cmd->infile.fd = -1;
+	new_cmd->outfile.fd = -1;
 
 	if (!*cmd)
 		*cmd = new_cmd;
@@ -58,6 +62,7 @@ void	add_cmd(t_cmd **cmd)
 		cur->next = new_cmd;
 	}
 }
+
 
 void	init_cmd(t_cmd **cmd, t_token *token)
 {

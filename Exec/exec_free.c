@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:02:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 20:23:01 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/17 22:57:25 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,26 @@ void	free_tab(char **tab)
 // - Vérifie que final_path et path_info.full ne pointent pas sur la même adresse avant double free
 void	free_cmd(t_cmd *cmd)
 {
+	int	i;
+
 	if (!cmd)
 		return;
+
+	// Supprimer les fichiers .heredoc_*
+	i = 0;
+	while (cmd->input_file && cmd->input_file[i])
+	{
+		if (ft_strnstr(cmd->input_file[i], ".heredoc_", 9))
+			unlink(cmd->input_file[i]);
+		i++;
+	}
+
+	// Libérer le tableau input_file
+	if (cmd->input_file)
+	{
+		free_tab(cmd->input_file);
+		cmd->input_file = NULL;
+	}
 
 	if (cmd->args)
 	{
@@ -63,6 +81,8 @@ void	free_cmd(t_cmd *cmd)
 		cmd->path_info.full = NULL;
 	}
 }
+
+
 
 
 void	free_all_cmds(t_cmd **cmds)

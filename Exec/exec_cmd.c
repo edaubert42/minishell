@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 21:13:58 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 00:14:41 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,18 +34,6 @@
 // 	return cmd;
 // }
 
-void	debug_print_env(char **env)
-{
-    int i = 0;
-    printf("DEBUG: ENV dump before execve:\n");
-    while (env[i])
-    {
-        printf("  env[%d] = [%s]\n", i, env[i]);
-        i++;
-    }
-    fflush(stdout);
-}
-
 void	dispatch_builtin_cmd(t_cmd *cmd, t_prompt *prompt)
 {
 	if (ft_strcmp(cmd->args[0], "echo") == 0)
@@ -71,20 +59,25 @@ void	dispatch_builtin_cmd(t_cmd *cmd, t_prompt *prompt)
 // - Quitte avec message d'erreur si execve échoue
 void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
 {
-	fprintf(stderr, "DEBUG child_exec called for cmd = %s\n", cmd->args ? cmd->args[0] : "NULL");
 
 	if (cmd->infile.fd != -1)
 		in_fd = cmd->infile.fd;
 	if (cmd->outfile.fd != -1)
 		out_fd = cmd->outfile.fd;
 
-	if_not_int(dup2(in_fd, STDIN_FILENO) != -1, cmd, "Error: dup2 in\n");
-	if_not_int(dup2(out_fd, STDOUT_FILENO) != -1, cmd, "Error: dup2 out\n");
+	if (dup2(in_fd, STDIN_FILENO) == -1)
+		perror("dup2 in");
 
-	if (in_fd != STDIN_FILENO)
+	if (dup2(out_fd, STDOUT_FILENO) == -1)
+		perror("dup2 out");
+
+
+	if (in_fd != STDIN_FILENO && in_fd >= 0)
 		if_not_int(close(in_fd), cmd, "Error: close in_fd\n");
-	if (out_fd != STDOUT_FILENO)
+
+	if (out_fd != STDOUT_FILENO && out_fd >= 0)
 		if_not_int(close(out_fd), cmd, "Error: close out_fd\n");
+
 
 	close(pipe_fd[0]);
 	close(pipe_fd[1]);
@@ -93,10 +86,7 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 	{
 		int k = 0;
 		while (cmd->args[k])
-		{
-			printf("DEBUG  args[%d] = [%s]\n", k, cmd->args[k]);
 			k++;
-		}
 		fflush(stdout);
 	}
 
@@ -108,8 +98,6 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 
 	if (!cmd->final_path)
 		exit_error(cmd, "Command not found\n");
-
-	printf("DEBUG: execve with %s\n", cmd->final_path);
 
 	execve(cmd->final_path, cmd->args, prompt->env);
 	perror("execve");

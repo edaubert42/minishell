@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_export.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 15:04:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 00:12:33 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,16 +68,6 @@ void	replace_var(char *var, char **env)
 		}
 		i++;
 	}
-}
-
-void	print_env_debug(char **env)
-{
-    int i = 0;
-    while (env[i])
-    {
-        printf("  env[%d] = [%s]\n", i, env[i]);
-        i++;
-    }
 }
 
 void	add_var(char *var, char ***env_ptr)

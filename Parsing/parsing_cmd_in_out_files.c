@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_in_out_files.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 16:49:50 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 22:53:18 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,36 @@ void	define_infile_outfile(t_prompt *prompt)
 	}
 }
 
-void	add_file_names(char **files, char *file)
+char	**add_file_names(char **files, char *file)
 {
-	int	i;
-
-	if (!files)
-		return ;
+	int		i;
+	char	**new;
+	
+	// Compter la taille actuelle
 	i = 0;
-	while (files[i])
+	while (files && files[i])
 		i++;
-	files[i] = ft_strdup(file);
+
+	// Allouer +1 pour le nouveau +1 pour le NULL
+	new = malloc(sizeof(char *) * (i + 2));
+	if (!new)
+		return (NULL);
+
+	// Copier l'ancien contenu
+	i = 0;
+	while (files && files[i])
+	{
+		new[i] = files[i];
+		i++;
+	}
+	// Ajouter le nouveau fichier
+	new[i++] = ft_strdup(file);
+	new[i] = NULL;
+
+	free(files);
+	return (new);
 }
+
 
 int	count_files(t_token *token, int type)
 {
@@ -67,20 +86,36 @@ int	count_files(t_token *token, int type)
 void	add_files_in_out(t_token *cur, t_cmd *cur_cmd)
 {
 	if (cur->type == FILE_IN_NAME)
-		add_file_names(cur_cmd->input_file, cur->value);
+		cur_cmd->input_file = add_file_names(cur_cmd->input_file, cur->value);
 	else if (cur->type == FILE_OUT_NAME)
 	{
-		add_file_names(cur_cmd->output_file, cur->value);
+		cur_cmd->output_file = add_file_names(cur_cmd->output_file, cur->value);
 		cur_cmd->append_mode = 0;
 	}
 	else if (cur->type == FILE_APPEND_NAME)
 	{
-		add_file_names(cur_cmd->output_file, cur->value);
+		cur_cmd->output_file = add_file_names(cur_cmd->output_file, cur->value);
 		cur_cmd->append_mode = 1;
 	}
 	else if (cur->type == HEREDOC_DELIM)
+	{
+		char *tmp_name = generate_heredoc_name();
+		if (!tmp_name)
+			return ;
+
+		if (create_heredoc(cur->value, tmp_name) == 0)
+		{
+			cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
+			cur_cmd->first_file_type = 1;
+		}
+
 		ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
+		free(tmp_name);
+	}
 }
+
+
+
 
 void	init_files(t_cmd **cmd, t_token *token)
 {

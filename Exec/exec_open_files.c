@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 21:06:57 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 00:14:40 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,29 +25,30 @@ void	file_error(char *file, t_prompt *prompt)
 
 int	try_open_input_files(t_cmd *cmd, t_prompt *prompt)
 {
-	t_cmd	*cur;
-	int		i;
+	t_cmd	*cur = cmd;
+	int		i = 0;
+	int		fd;
 
-	cur = cmd;
-	i = -1;
-
-	printf("DEBUG: try_open_input_files for cmd = %s\n", cur->args ? cur->args[0] : "NULL");
-
-	while (cur->input_file && cur->input_file[++i])
+	while (cur->input_file && cur->input_file[i])
 	{
-		printf("  input_file[%d] = [%s]\n", i, cur->input_file[i]);
-
-		cur->infile.fd = open(cur->input_file[i], O_RDONLY);
-		if (cur->infile.fd == -1)
+		fd = open(cur->input_file[i], O_RDONLY);
+		if (fd == -1)
 		{
 			file_error(cur->input_file[i], prompt);
 			return (1);
 		}
+
+		// Fermer le précédent si ce n’est pas le dernier
 		if (cur->input_file[i + 1])
-			close(cur->infile.fd);
+			close(fd);
+		else
+			cur->infile.fd = fd;
+
+		i++;
 	}
 	return (0);
 }
+
 
 
 int	open_right_mode(char *file, int append_mode)
@@ -64,27 +65,34 @@ int	open_right_mode(char *file, int append_mode)
 		return (open(file, trunc_flags, 0644));
 }
 
-int	try_output_files(t_cmd *cmd, t_prompt *prompt)
+int try_output_files(t_cmd *cmd, t_prompt *prompt)
 {
-	t_cmd	*cur;
-	int		i;
+	t_cmd	*cur = cmd;
+	int		i = 0;
+	int		fd;
 
-	cur = cmd;
-	i = -1;
-	while (cur->output_file && cur->output_file[++i])
+	while (cur->output_file && cur->output_file[i])
 	{
-		cur->outfile.fd = open_right_mode(cur->output_file[i], \
-							cur->append_mode);
-		if (cur->outfile.fd == -1)
+		fd = open_right_mode(cur->output_file[i], cur->append_mode);
+		if (fd == -1)
 		{
 			file_error(cur->output_file[i], prompt);
 			return (1);
 		}
 		if (cur->output_file[i + 1])
-			close(cur->outfile.fd);
+		{
+			if (fd >= 0 && fd != STDOUT_FILENO)
+				close(fd);
+		}
+		else
+			cur->outfile.fd = fd;
+
+		i++;
 	}
 	return (0);
 }
+
+
 
 void	open_files(t_prompt *prompt)
 {

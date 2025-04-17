@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 18:19:54 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 00:10:54 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,11 @@ void exec_external(t_cmd *cmd, t_prompt *prompt)
 		if (cmd->outfile.fd != -1)
 			dup2(cmd->outfile.fd, STDOUT_FILENO);
 
+		char buffer[] = "test\n";
+		if (write(STDOUT_FILENO, buffer, 5) == -1)
+			perror("❌ STDOUT test");
+
+		
 		execve(cmd->final_path, cmd->args, prompt->env);
 		perror("execve");
 		exit_error(cmd, "Error: execve failed\n");
