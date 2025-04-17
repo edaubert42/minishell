@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 20:47:22 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:27:34 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	add_special_char(t_token **token, char *value, int *i);
 void	add_substr_token(t_token **tokens, char *str, int start, int end);
 char	*switch_content(char *token, int start, int end, char *value);
 void	token_type_operator(t_token *tokens);
-void	define_cmds(t_cmd **cmd, t_token *token);
+void	define_cmds(t_prompt *prompt, t_token *token);
 void	print_cmd(t_cmd *cmd);
 void	token_type_args_files(t_token *tokens);
 void	free_cmds(t_cmd *cmd);

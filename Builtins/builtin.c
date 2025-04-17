@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 10:56:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 20:53:06 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void	exec_builtin(t_prompt *prompt)
 		open_infile(&cmd->infile);
 	if (cmd->outfile.name)
 		open_outfile(&cmd->outfile);
-
+	
 	if (cmd->infile.fd != -1)
 		dup2(cmd->infile.fd, STDIN_FILENO);
 	if (cmd->outfile.fd != -1)
