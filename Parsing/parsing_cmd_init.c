@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 14:58:32 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:10:40 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd = ft_calloc(1, sizeof(t_cmd));
 	if (!new_cmd)
 		return ;
-	// Changement ici pour initialiser a -1 de base
-	/*new_cmd->infile.fd = -1;
-	new_cmd->outfile.fd = -1;*/
+
+	new_cmd->cmd_free = 0; // ✅ Important pour éviter les double-free
+
 	if (!*cmd)
 		*cmd = new_cmd;
 	else
@@ -72,18 +72,21 @@ void	init_cmd(t_cmd **cmd, t_token *token)
 	}
 }
 
-void	define_cmds(t_cmd **cmd, t_token *token)
+void	define_cmds(t_prompt *prompt, t_token *token)
 {
 	t_cmd	*cur_cmd;
 	t_token	*cur;
 
-	if (!cmd || !token)
+	if (!prompt || !token)
 		return ;
-	init_cmd(cmd, token);
-	init_args(cmd, token);
-	init_files(cmd, token);
+
+	init_cmd(&prompt->cmd, token);
+	init_args(&prompt->cmd, token);
+	init_files(&prompt->cmd, token);
+
 	cur = token;
-	cur_cmd = *cmd;
+	cur_cmd = prompt->cmd;
+
 	while (cur)
 	{
 		if (cur->type == PIPE)
@@ -98,4 +101,15 @@ void	define_cmds(t_cmd **cmd, t_token *token)
 			add_argument(cur_cmd, cur->value);
 		cur = cur->next;
 	}
+
+	// Ajout du chemin pour chaque commande (Sarah)
+	cur_cmd = prompt->cmd;
+	while (cur_cmd)
+	{
+		if (cur_cmd->args && cur_cmd->args[0])
+			search_path(cur_cmd, prompt->env);
+		cur_cmd = cur_cmd->next;
+	}
 }
+
+

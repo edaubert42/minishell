@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 19:35:18 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/17 21:13:58 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,13 @@ void	dispatch_builtin_cmd(t_cmd *cmd, t_prompt *prompt)
 // - Quitte avec message d'erreur si execve échoue
 void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
 {
+	fprintf(stderr, "DEBUG child_exec called for cmd = %s\n", cmd->args ? cmd->args[0] : "NULL");
+
 	if (cmd->infile.fd != -1)
 		in_fd = cmd->infile.fd;
 	if (cmd->outfile.fd != -1)
 		out_fd = cmd->outfile.fd;
+
 	if_not_int(dup2(in_fd, STDIN_FILENO) != -1, cmd, "Error: dup2 in\n");
 	if_not_int(dup2(out_fd, STDOUT_FILENO) != -1, cmd, "Error: dup2 out\n");
 
@@ -86,11 +89,12 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 	close(pipe_fd[0]);
 	close(pipe_fd[1]);
 
+	if (cmd->args)
 	{
 		int k = 0;
 		while (cmd->args[k])
 		{
-			printf("  args[%d] = [%s]\n", k, cmd->args[k]);
+			printf("DEBUG  args[%d] = [%s]\n", k, cmd->args[k]);
 			k++;
 		}
 		fflush(stdout);
@@ -102,12 +106,16 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		exit(0);
 	}
 
-	debug_print_env(prompt->env);
+	if (!cmd->final_path)
+		exit_error(cmd, "Command not found\n");
+
+	printf("DEBUG: execve with %s\n", cmd->final_path);
 
 	execve(cmd->final_path, cmd->args, prompt->env);
 	perror("execve");
 	exit_error(cmd, "Error: execve failed\n");
 }
+
 
 // Gère l'exécution de deux commandes chaînées via un pipe
 // - Crée un pipe, ouvre les fichiers si nécessaire, fork deux processus
@@ -131,8 +139,12 @@ void	pipe_cmds(t_prompt *prompt)
 		if (prompt->cmd[i].outfile.name)
 			open_outfile(&prompt->cmd[i].outfile);
 
+		if (!prompt->cmd[i].args || !prompt->cmd[i].args[0])
+			exit_error(NULL, "Error: missing command in pipe\n");
+
 		pid = fork();
-		if_not_int(pid != -1, NULL, "Error: fork failed\n");
+		if (pid == -1)
+			exit_error(NULL, "Error: fork failed\n");
 		if (pid == 0)
 			child_exec(&prompt->cmd[i], prompt, in_fd, out_fd, prompt->pipes[i]);
 
@@ -141,6 +153,8 @@ void	pipe_cmds(t_prompt *prompt)
 	close_pipes(prompt->pipes, prompt->cmd_count - 1);
 	clean_wait(&prompt->cmd, prompt->cmd_count);
 }
+
+
 
 
 // Attend la fin d'exécution d'un processus et ferme les fichiers s'ils sont ouverts

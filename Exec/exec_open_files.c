@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 15:02:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:06:57 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,13 @@ int	try_open_input_files(t_cmd *cmd, t_prompt *prompt)
 
 	cur = cmd;
 	i = -1;
+
+	printf("DEBUG: try_open_input_files for cmd = %s\n", cur->args ? cur->args[0] : "NULL");
+
 	while (cur->input_file && cur->input_file[++i])
 	{
+		printf("  input_file[%d] = [%s]\n", i, cur->input_file[i]);
+
 		cur->infile.fd = open(cur->input_file[i], O_RDONLY);
 		if (cur->infile.fd == -1)
 		{
@@ -43,6 +48,7 @@ int	try_open_input_files(t_cmd *cmd, t_prompt *prompt)
 	}
 	return (0);
 }
+
 
 int	open_right_mode(char *file, int append_mode)
 {

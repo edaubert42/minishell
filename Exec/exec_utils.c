@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 13:07:52 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/17 20:23:02 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ void	exit_error(t_cmd *cmd, char *msg)
 	}
 	exit(EXIT_FAILURE);
 }
+
 // Ouvre un fichier en lecture seule et stocke son descripteur dans la struct
 // - Quitte le programme si l'ouverture échoue
 void open_infile(t_file *f)
@@ -62,5 +63,8 @@ void open_outfile(t_file *f)
 void	close_file(t_file *f)
 {
 	if (f->fd > 0)
-		close(f->fd);
+	{
+		if (close(f->fd) == -1)
+			perror("Error: close failed");
+	}
 }
