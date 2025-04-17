@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 18:01:34 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 12:22:32 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,6 @@ void	init_files(t_cmd **cmd, t_token *token);
 void	ft_strreplace(char **str, char *new_value);
 void	add_files_in_out(t_token *cur, t_cmd *cur_cmd);
 void	setup_signals(void);
-int		builtin_echo(t_cmd *cmd);
 void	free_all(t_prompt *prompt, char *error_msg);
 int		parse_input(t_prompt *prompt); // Changement ici
 void	exec_cmds(t_prompt *prompt);

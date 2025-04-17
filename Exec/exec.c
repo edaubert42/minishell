@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/16 17:53:55 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 11:04:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void	execute(t_prompt *prompt)
 {
-	printf("DEBUG: execute: cmd_count = %d, cmd->args[0] = [%s]\n",
-           prompt->cmd_count, prompt->cmd ? prompt->cmd->args[0] : "null");
+	// printf("DEBUG: execute: cmd_count = %d, cmd->args[0] = [%s]\n",
+    //        prompt->cmd_count, prompt->cmd ? prompt->cmd->args[0] : "null");
     fflush(stdout);
     
     if (prompt->cmd_count == 1)

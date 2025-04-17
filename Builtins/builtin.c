@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 18:06:26 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/17 10:56:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int is_builtin(t_cmd *cmd)
 void	dispatch_builtin(t_prompt *prompt)
 {
 	if (ft_strcmp(prompt->cmd->args[0], "echo") == 0)
-		builtin_echo(prompt->cmd);
+		builtin_echo(prompt->cmd, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "cd") == 0)
 		builtin_cd(prompt->cmd, prompt->env);
 	else if (ft_strcmp(prompt->cmd->args[0], "pwd") == 0)
