@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 21:19:41 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/17 21:31:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,7 +168,7 @@ int	parse_input(t_prompt *prompt)
 	// print_list(token);
 	if (parse_error(token, prompt) == -1 || check_file_name(token, prompt) == -1)
 		return (free(prompt->input), free_tokens(token), 1);
-	define_cmds(&prompt->cmd, token);
+	define_cmds(prompt, token);
 	remove_quotes(prompt);
 	count_cmds(prompt);
 	// printf("nombre de commandes : %d\n", prompt->cmd_count);
