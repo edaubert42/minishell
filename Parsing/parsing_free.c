@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 17:18:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 15:46:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ void	free_cmds(t_cmd *cmd)
 			free_tab(tmp->output_file);
 		if (tmp->heredoc_delim)
 			free(tmp->heredoc_delim);
+		if (tmp->final_path)
+			free(tmp->final_path);
 		free(tmp);
 		tmp = next;
 	}

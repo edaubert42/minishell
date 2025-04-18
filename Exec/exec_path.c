@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/07 16:43:50 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 15:45:08 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	search_path(t_cmd *cmd, char **env)
 		if (access(cmd->path_info.full, X_OK) == 0)
 		{
 			cmd->final_path = cmd->path_info.full;
-			return;
+			break ;
 		}
 		free(cmd->path_info.full);
 		cmd->path_info.full = NULL;
