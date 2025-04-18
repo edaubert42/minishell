@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_signal.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/09 12:44:05 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 17:23:09 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

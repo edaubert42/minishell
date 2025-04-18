@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 15:14:01 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 16:32:02 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,9 @@ int	parse_error(t_token *tokens, t_prompt *prompt)
 	t_token	*cur;
 
 	cur = tokens;
-	if (cur && ((cur->value && !cur->next && !is_not_operator(cur->value)) || cur->type == PIPE))
+	if (cur && cur->value && ((!cur->next && !is_not_operator(cur->value))
+			|| (cur->next && cur->type == REDIR_IN
+				&& cur->next->type == REDIR_OUT)))
 	{	
 		ft_putstr_fd("minishell: syntax error near `newline'\n", STDERR_FILENO);
 		return (prompt->exit_code = 2, -1);

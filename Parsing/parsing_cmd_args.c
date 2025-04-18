@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:34:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 12:32:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 17:11:28 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	init_args(t_cmd **cmd, t_token *token)
 			cur_token = cur_token->next;
 		while (cur_token && cur_token->type != PIPE)
 		{
-			if (cur_token->type == ARG)
+			if (cur_token->type == ARG && *cur_token->value)
 				count++;
 			cur_token = cur_token->next;
 		}

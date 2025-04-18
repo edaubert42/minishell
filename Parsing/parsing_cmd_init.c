@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 21:10:40 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 17:13:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 			add_files_in_out(cur, cur_cmd);
 			check_first_file_type(cur->type, cur_cmd);
 		}
-		else if (cur->value && cur->type == ARG)
+		else if (cur->value && *cur->value && cur->type == ARG)
 			add_argument(cur_cmd, cur->value);
 		cur = cur->next;
 	}

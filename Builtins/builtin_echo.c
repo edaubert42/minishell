@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/17 12:22:15 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 17:35:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	only_n(char *str)
 	{
 		if (str[i] != 'n')
 			return (0);
-		i++; 
+		i++;
 	}
 	return (1);
 }
@@ -40,13 +40,12 @@ int	builtin_echo(t_cmd *cmd, t_prompt *prompt)
 		n_option = 1;
 		i++;
 	}
-	while (cmd->args[i])
+	i = 0;
+	while (cmd->args[++i])
 	{
-		if (cmd->args[i])
-			ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
+		ft_putstr_fd(cmd->args[i], STDOUT_FILENO);
 		if (cmd->args[i + 1])
 			ft_putchar_fd(' ', STDOUT_FILENO);
-		i++;
 	}
 	if (!n_option)
 		ft_putchar_fd('\n', STDOUT_FILENO);

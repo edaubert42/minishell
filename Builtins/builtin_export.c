@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 15:04:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/18 18:35:29 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,30 +102,33 @@ void	add_var(char *var, char ***env_ptr)
 	*env_ptr = new_env;
 }
 
-int	builtin_export(t_cmd *cmd, char ***env)
+int	builtin_export(t_cmd *cmd, char ***env, t_prompt *prompt)
 {
 	int	i;
+	int	error;
 
 	if (!cmd->args[1])
 	{
 		print_sorted_tab(*env);
-		return (0);
+		return (prompt->exit_code = 0);
 	}
-	i = 1;
-	while (cmd->args[i])
+	i = 0;
+	while (cmd->args[++i])
 	{
 		// Si la variable n'est pas valide, on la saute
-		if (!var_is_valid(cmd->args[i]))
+		if (!var_is_valid(cmd->args[i]) && i++)
 		{
-			i++;
+			error_invalid_var(cmd->args[i], "export");
+			error = 1;
 			continue ;
 		}
 		if (var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
 		else
 			add_var(cmd->args[i], env);
-		i++;
 	}
+	if (error == 1)
+		prompt->exit_code = 1;
 	return (0);
 }
 

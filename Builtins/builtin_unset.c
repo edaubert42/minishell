@@ -3,19 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_unset.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/15 17:56:33 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 18:33:46 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "includes/minishell.h"
 
-void	error_invalid_var(char *var)
+void	error_invalid_var(char *var, char *builtin)
 {
-	ft_putstr_fd("unset: ", STDERR_FILENO);
+	ft_putstr_fd(builtin, STDERR_FILENO);
+	ft_putstr_fd(": ", STDERR_FILENO);
 	ft_putstr_fd(var, STDERR_FILENO);
 	ft_putstr_fd(": invalid parameter name\n", STDERR_FILENO);
 }
@@ -109,7 +110,7 @@ int	builtin_unset(t_cmd *cmd, char ***env)
 	{
 		if (var_is_valid(cmd->args[i]) == 0 && !invalid)
 		{
-			error_invalid_var(cmd->args[i]);
+			error_invalid_var(cmd->args[i], "unset");
 			invalid = 1;
 		}
 		else if (var_is_here(cmd->args[i], *env))
