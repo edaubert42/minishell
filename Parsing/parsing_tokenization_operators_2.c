@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_operators_2.c                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/10 11:34:49 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/21 16:40:00 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,17 @@ void	add_special_char(t_token **token, char *value, int *i)
 		new_value = ft_chardup(spec_char, 1);
 		(*i)++;
 	}
-	add_token(token, new_value);
+	add_token(token, new_value, 0);
 }
 
-void	add_substr_token(t_token **tokens, char *str, int start, int end)
+void	add_substr_token(t_token **tokens, char *str, int start, int end, int no_expand)
 {
 	char	*value;
 
 	if (end > start)
 	{
 		value = ft_substr(str, start, end - start);
-		add_token(tokens, value);
+		add_token(tokens, value, no_expand); // ✅ on appelle sans stocker le retour
 	}
 }
 

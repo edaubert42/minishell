@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 16:36:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/21 16:04:55 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,13 +95,18 @@ static void	skip_quotes(char *str, int *i, int *in_dquote)
 
 void	handle_var(t_token **token, t_prompt *prompt)
 {
-	int		i;
-	t_token	*cur;
-	int		in_dquote;
+	t_token	*cur = *token;
+	int		i, in_dquote;
 
-	cur = *token;
 	while (cur)
 	{
+		if (cur->no_expand || cur->type == HEREDOC_DELIM)
+		{
+			printf("🔒 TOKEN NON EXPANSÉ : [%s]\n", cur->value);
+			cur = cur->next;
+			continue;
+		}
+
 		i = 0;
 		in_dquote = 0;
 		while (cur->value[i])
@@ -117,3 +122,4 @@ void	handle_var(t_token **token, t_prompt *prompt)
 		cur = cur->next;
 	}
 }
+

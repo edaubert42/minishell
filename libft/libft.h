@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 10:04:08 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/15 17:29:32 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/21 13:12:15 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,5 +71,7 @@ void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 int		ft_isnumber(const char *str);
+char	*ft_strjoin_free(char *s1, char *s2);
+char	*ft_charjoin(char *s, char c);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 00:12:46 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 12:04:25 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 {
 	t_cmd	*cur_cmd;
 	t_token	*cur;
+	int		ret;
 
 	if (!prompt || !token)
 		return ;
@@ -98,8 +99,10 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 			cur_cmd = cur_cmd->next;
 		else if (cur->type == FILE_IN_NAME || cur->type == FILE_OUT_NAME
 			|| cur->type == FILE_APPEND_NAME || cur->type == HEREDOC_DELIM)
-		{	
-			add_files_in_out(cur, cur_cmd);
+		{
+			ret = add_files_in_out(cur, cur_cmd, prompt);
+			if (ret == 130)
+				return ;
 			check_first_file_type(cur->type, cur_cmd);
 		}
 		else if (cur->value && cur->type == ARG)
@@ -116,5 +119,6 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 		cur_cmd = cur_cmd->next;
 	}
 }
+
 
 

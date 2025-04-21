@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/09 12:44:05 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/18 10:44:19 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,11 @@ void	setup_signals(void)
 	sigaction(SIGINT, &sa, NULL);
 	sa.sa_handler = SIG_IGN;
 	sigaction(SIGQUIT, &sa, NULL);
+}
+
+void	sigint_heredoc_handler(int sig)
+{
+	(void)sig;
+	write(1, "\n", 1);
+	exit(130); // convention Bash : 130 = Ctrl+C
 }

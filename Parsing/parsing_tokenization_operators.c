@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 11:03:50 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 22:24:03 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/21 16:39:58 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,29 +55,39 @@ int	find_new_tokens(t_token *token)
 
 t_token	*split_tokens(t_token *token)
 {
-	t_token	*new_tokens;
-	int		i;
-	int		start;
+	t_token	*new_tokens = NULL;
+	int		i = 0;
+	int		start = 0;
+	int		no_expand_next = 0;
 
-	new_tokens = NULL;
-	i = 0;
-	start = 0;
 	while (token->value[i])
 	{
-		if ((token->value[i] == '<' || token->value[i] == '>'
-				|| token->value[i] == '|')
-			&& !is_inside_quotes(token->value, i) && token->value[i])
+		if ((token->value[i] == '<' || token->value[i] == '>' || token->value[i] == '|')
+			&& !is_inside_quotes(token->value, i))
 		{
-			add_substr_token(&new_tokens, token->value, start, i);
+			// ⚠️ ICI : token avant l’opérateur → jamais no_expand
+			add_substr_token(&new_tokens, token->value, start, i, 0);
+
+			// heredoc ? → le prochain token doit être marqué
+			if (token->value[i] == '<' && token->value[i + 1] == '<')
+				no_expand_next = 1;
+			else
+				no_expand_next = 0;
+
 			add_special_char(&new_tokens, token->value, &i);
 			start = i;
 		}
 		else
 			i++;
 	}
-	add_substr_token(&new_tokens, token->value, start, i);
+
+	// ✅ Token après << reçoit no_expand si flag actif
+	add_substr_token(&new_tokens, token->value, start, i, no_expand_next);
 	return (new_tokens);
 }
+
+
+
 
 void	insert_new_tokens(t_token *token, t_token *new_tokens)
 {
