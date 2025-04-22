@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 16:04:55 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/22 17:14:18 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,10 @@ int	find_var_end(char *token, int start)
 {
 	if (token[start] == '$')
 		start++;
+	if (token[start] && (token[start] == '\'' || token[start] == '"'))
+		return (start);
+	if (token[start] && ft_isdigit(token[start]))
+		return (start + 1);
 	while (token[start] && (ft_isalnum(token[start]) || token[start] == '_' ))
 		start++;
 	return (start);
@@ -100,19 +104,22 @@ void	handle_var(t_token **token, t_prompt *prompt)
 
 	while (cur)
 	{
-		if (cur->no_expand || cur->type == HEREDOC_DELIM)
-		{
-			printf("🔒 TOKEN NON EXPANSÉ : [%s]\n", cur->value);
-			cur = cur->next;
-			continue;
-		}
+		// if (cur->no_expand || cur->type == HEREDOC_DELIM)
+		// {
+		// 	printf("🔒 TOKEN NON EXPANSÉ : [%s]\n", cur->value);
+		// 	cur = cur->next;
+		// 	continue;
+		// }
 
 		i = 0;
 		in_dquote = 0;
-		while (cur->value[i])
+		while (cur->value[i]) //&& cur->type != HEREDOC_DELIM)
 		{
 			skip_quotes(cur->value, &i, &in_dquote);
-			if (cur->value[i] == '$' && cur->value[i + 1]
+			if (cur->value[i] == '$' && (cur->value[i + 1] == '\'' 
+				|| cur->value[i + 1] == '"' || ft_isdigit(cur->value[i + 1])))
+				cur->value = replace_by_var(cur->value, &i, prompt);
+			else if (cur->value[i] == '$' && cur->value[i + 1] && cur->type != HEREDOC_DELIM
 				&& (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
 				cur->value = replace_by_var(cur->value, &i, prompt);
@@ -123,3 +130,25 @@ void	handle_var(t_token **token, t_prompt *prompt)
 	}
 }
 
+char	*handle_var_heredoc(char *line, t_prompt *prompt)
+{
+	char	*value = line;
+	int		i, in_dquote;
+
+	i = 0;
+	in_dquote = 0;
+	while (value[i])
+	{
+		skip_quotes(value, &i, &in_dquote);
+		if (value[i] == '$' && (value[i + 1] == '\'' 
+			|| value[i + 1] == '"' || ft_isdigit(value[i + 1])))
+			value = replace_by_var(value, &i, prompt);
+		else if (value[i] == '$' && value[i + 1]
+			&& (ft_isalnum(value[i + 1])
+				|| value[i + 1] == '$' || value[i + 1] == '?'))
+			value = replace_by_var(value, &i, prompt);
+		else if (value[i])
+			i++;
+	}
+	return (value);
+}

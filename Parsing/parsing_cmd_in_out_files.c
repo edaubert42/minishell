@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_in_out_files.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 17:32:28 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/22 18:31:57 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,9 @@ char	**add_file_names(char **files, char *file)
 	return (new);
 }
 
-int	add_files_in_out(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
+int	add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 {
+	(void)prompt;
 	if (cur->type == FILE_IN_NAME)
 		cur_cmd->input_file = add_file_names(cur_cmd->input_file, cur->value);
 	else if (cur->type == FILE_OUT_NAME)
@@ -73,38 +74,25 @@ int	add_files_in_out(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	}
 	else if (cur->type == HEREDOC_DELIM)
 	{
+		cur_cmd->heredoc_delim = ft_strdup(cur->value);
 		char *tmp_name = generate_heredoc_name(prompt);
-		if (!tmp_name)
-			return (1);
-
-		// ✅ Sécurité : vérifier si args[3] existe avant d’y accéder
 		char *final_delim = NULL;
-		int count = 0;
-
-		if (prompt->cmd && prompt->cmd->args)
-		{
-			while (prompt->cmd->args[count])
-				count++;
-			if (count > 3)
-				final_delim = ft_strdup(prompt->cmd->args[3]);
-		}
-		if (!final_delim)
-			final_delim = resolve_heredoc_delimiter(prompt, cur->value);
-
+		final_delim = cur_cmd->heredoc_delim;
 		int hd_ret = create_heredoc(final_delim, tmp_name, prompt);
 		free(final_delim);
 
-		if (hd_ret == 130)
+		if (g_signal == SIGINT)
 		{
 			prompt->heredoc_interrupted = 1;
 			free(tmp_name);
+			free_tokens(token);
 			return (130);
 		}
 		else if (hd_ret == 0)
 		{
 			prompt->heredoc_interrupted = 0;
-			cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
-			cur_cmd->first_file_type = 1;
+			// cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
+			// cur_cmd->first_file_type = 1;
 		}
 
 		ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
@@ -113,7 +101,43 @@ int	add_files_in_out(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	return (0);
 }
 
+		// char *tmp_name = generate_heredoc_name(prompt);
+		// if (!tmp_name)
+		// 	return (1);
 
+		// // ✅ Sécurité : vérifier si args[3] existe avant d’y accéder
+		// char *final_delim = NULL;
+		// int count = 0;
+
+		// if (prompt->cmd && prompt->cmd->args)
+		// {
+		// 	while (prompt->cmd->args[count])
+		// 		count++;
+		// 	if (count > 3)
+		// 		final_delim = ft_strdup(prompt->cmd->args[3]);
+		// }
+		// if (!final_delim)
+		// 	final_delim = resolve_heredoc_delimiter(prompt, cur->value);
+		
+		// // final_delim = cur_cmd->heredoc_delim;
+		// int hd_ret = create_heredoc(final_delim, tmp_name, prompt);
+		// free(final_delim);
+
+		// if (hd_ret == 130)
+		// {
+		// 	prompt->heredoc_interrupted = 1;
+		// 	free(tmp_name);
+		// 	return (130);
+		// }
+		// else if (hd_ret == 0)
+		// {
+		// 	prompt->heredoc_interrupted = 0;
+		// 	cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
+		// 	cur_cmd->first_file_type = 1;
+		// }
+
+		// ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
+		// free(tmp_name);
 
 
 

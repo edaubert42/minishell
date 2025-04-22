@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/21 21:29:10 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/22 18:52:30 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 
 	if (!cmd->final_path)
 	{
-		fprintf(stderr, "DEBUG Error: final_path is NULL for [%s]\n", cmd->args ? cmd->args[0] : "NULL");
+		// fprintf(stderr, "DEBUG Error: final_path is NULL for [%s]\n", cmd->args ? cmd->args[0] : "NULL");
 		exit_error(cmd, "Command not found\n");
 	}
 

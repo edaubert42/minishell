@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 22:01:58 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/22 18:20:46 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ typedef struct s_token
 
 char	*find_var(char *var, char **env);
 void	handle_var(t_token **token, t_prompt *prompt);
+char	*handle_var_heredoc(char *line, t_prompt *prompt);
 void	print_list(t_token *tokens);
 t_token	*add_token(t_token **head, char *value, int no_expand);
 char	*ft_chardup(char c, int nb);
@@ -76,7 +77,7 @@ void	add_redir_in_out(t_token *cur, t_cmd *cur_cmd);
 void	add_argument(t_cmd *cmd, char *arg);
 void	init_files(t_cmd **cmd, t_token *token);
 void	ft_strreplace(char **str, char *new_value);
-int		add_files_in_out(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt);
+int		add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *prompt);
 void	setup_signals(void);
 int		parse_input(t_prompt *prompt); // Changement ici
 void	exec_cmds(t_prompt *prompt);
@@ -94,6 +95,8 @@ int		is_not_operator(char *value);
 int		is_inside_quotes(char *value, int pos);
 void	init_cmd(t_cmd **cmd, t_token *token);
 void	check_first_file_type(int type, t_cmd *cmd);
+void	remove_quotes_token(t_token **token);
 
+void	handle_signal(int sig);
 
 #endif
