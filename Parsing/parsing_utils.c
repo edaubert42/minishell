@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 15:12:57 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:15:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,16 +39,17 @@ int	check_unclosed_quotes(t_prompt *prompt)
 	return (0);
 }
 
-void	add_token(t_token **head, char *value)
+t_token	*add_token(t_token **head, char *value, int no_expand)
 {
 	t_token	*new_token;
 	t_token	*cur;
 
 	new_token = malloc(sizeof(t_token));
 	if (!new_token)
-		return ;
+		return (NULL);
 	new_token->value = value;
 	new_token->type = NONE;
+	new_token->no_expand = no_expand; // ✅ propagation du flag
 	new_token->next = NULL;
 	if (*head == NULL)
 		*head = new_token;
@@ -59,7 +60,9 @@ void	add_token(t_token **head, char *value)
 			cur = cur->next;
 		cur->next = new_token;
 	}
+	return (new_token);
 }
+
 
 char	*ft_chardup(char c, int nb)
 {

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 15:20:17 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:18:06 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,26 +155,55 @@ int	parse_input(t_prompt *prompt)
 	t_token	*token;
 
 	token = NULL;
+
+	// Libération d'une ancienne commande si elle existe
 	if (prompt->cmd)
 	{
 		free_cmds(prompt->cmd);
 		prompt->cmd = NULL;
 	}
+
+	// Étapes de parsing
 	parse_spaces_quotes(prompt->input, &token);
+
+	t_token *tmp = token;
+	while (tmp)
+	{
+		printf("DEBUG (après parse_spaces_quotes) = [%s]\n", tmp->value);
+		tmp = tmp->next;
+	}
+
 	parse_special_char(&token);
 	token_type_operator(token);
 	token_type_args_files(token);
-	handle_var(&token, prompt);
-	// print_list(token);
-	if (parse_error(token, prompt) == -1) // || check_file_name(token, prompt) == 0)
-		return (free(prompt->input), free_tokens(token), 1);
+
+	if (parse_error(token) == -1)
+	{
+		free_tokens(token);
+		return (1);
+	}
+
 	define_cmds(prompt, token);
+
+	// Vérifie si un heredoc a été interrompu par Ctrl+C
+	if (prompt->heredoc_interrupted)
+	{
+		prompt->heredoc_interrupted = 0;
+		prompt->exit_code = 130;
+		free_tokens(token);
+		return (1);
+	}
+
+	// Poursuite du parsing
 	remove_quotes(prompt);
 	count_cmds(prompt);
-	// printf("nombre de commandes : %d\n", prompt->cmd_count);
 	count_args(prompt);
 	define_infile_outfile(prompt);
 	open_files(prompt);
+
 	free_tokens(token);
 	return (0);
 }
+
+
+

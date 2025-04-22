@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 18:35:29 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:19:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,16 +68,6 @@ void	replace_var(char *var, char **env)
 		}
 		i++;
 	}
-}
-
-void	print_env_debug(char **env)
-{
-    int i = 0;
-    while (env[i])
-    {
-        printf("  env[%d] = [%s]\n", i, env[i]);
-        i++;
-    }
 }
 
 void	add_var(char *var, char ***env_ptr)

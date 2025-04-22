@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_quotes.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/16 16:23:35 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/21 20:14:26 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 		if (!len_token)
 			break ;
 		token_value = insert_word(input, i, len_token);
-		add_token(token, token_value);
+		add_token(token, token_value, 0);
 		i += len_token;
 	}
 }

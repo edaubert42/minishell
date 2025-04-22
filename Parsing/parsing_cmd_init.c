@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:01:51 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:17:42 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,13 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd = ft_calloc(1, sizeof(t_cmd));
 	if (!new_cmd)
 		return ;
-	
-	new_cmd->cmd_free = 0; // ✅ Important pour éviter les double-free
-	
+
+	new_cmd->cmd_free = 0; // Important pour éviter les double-free
+
+	// Initialisation correcte des fd
+	new_cmd->infile.fd = -1;
+	new_cmd->outfile.fd = -1;
+
 	if (!*cmd)
 		*cmd = new_cmd;
 	else
@@ -58,6 +62,7 @@ void	add_cmd(t_cmd **cmd)
 		cur->next = new_cmd;
 	}
 }
+
 
 void	init_cmd(t_cmd **cmd, t_token *token)
 {
@@ -76,6 +81,7 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 {
 	t_cmd	*cur_cmd;
 	t_token	*cur;
+	int		ret;
 
 	if (!prompt || !token)
 		return ;
@@ -93,8 +99,10 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 			cur_cmd = cur_cmd->next;
 		else if (cur->type == FILE_IN_NAME || cur->type == FILE_OUT_NAME
 			|| cur->type == FILE_APPEND_NAME || cur->type == HEREDOC_DELIM)
-		{	
-			add_files_in_out(cur, cur_cmd);
+		{
+			ret = add_files_in_out(cur, cur_cmd, prompt);
+			if (ret == 130)
+				return ;
 			check_first_file_type(cur->type, cur_cmd);
 		}
 		else if (cur->value && *cur->value && cur->type == ARG)
@@ -111,5 +119,6 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 		cur_cmd = cur_cmd->next;
 	}
 }
+
 
 

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 16:49:55 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:17:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,13 +113,18 @@ int	is_not_file(int type)
 
 void	handle_var(t_token **token, t_prompt *prompt)
 {
-	int		i;
-	t_token	*cur;
-	int		in_dquote;
+	t_token	*cur = *token;
+	int		i, in_dquote;
 
-	cur = *token;
 	while (cur)
 	{
+		if (cur->no_expand || cur->type == HEREDOC_DELIM)
+		{
+			printf("🔒 TOKEN NON EXPANSÉ : [%s]\n", cur->value);
+			cur = cur->next;
+			continue;
+		}
+
 		i = 0;
 		in_dquote = 0;
 		while (cur->type != HEREDOC_DELIM && cur->value[i])
@@ -139,3 +144,4 @@ void	handle_var(t_token **token, t_prompt *prompt)
 		cur = cur->next;
 	}
 }
+

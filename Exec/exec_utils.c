@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/17 20:23:02 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/21 21:46:47 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,12 @@ void open_outfile(t_file *f)
 // Ferme un fichier si son descripteur est valide (> 0)
 void	close_file(t_file *f)
 {
-	if (f->fd > 0)
+	if (!f)
+		return;
+	if (f->fd >= 0 && f->fd != STDOUT_FILENO && f->fd != STDIN_FILENO)
 	{
 		if (close(f->fd) == -1)
 			perror("Error: close failed");
+		f->fd = -1;
 	}
 }

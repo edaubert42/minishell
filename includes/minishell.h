@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/08 19:55:19 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/21 21:55:50 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ typedef struct s_cmd
 	struct s_cmd	*next;
 }	t_cmd;
 
-
 typedef struct s_prompt
 {
 	t_cmd			*cmd;     // Tableau de commandes **
@@ -78,6 +77,9 @@ typedef struct s_prompt
 	char			**env;
 	int				running;
 	int				exit_code;
+	int				heredoc_interrupted;
+	int				heredoc_index;
+
 }	t_prompt;
 
 #endif
