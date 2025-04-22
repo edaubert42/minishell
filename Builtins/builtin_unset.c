@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/22 19:14:24 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/22 19:20:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,27 +111,6 @@ int	builtin_unset(t_cmd *cmd, char ***env)
 		if (var_is_valid(cmd->args[i]) == 0 && !invalid)
 		{
 			error_invalid_var(cmd->args[i], "unset");
-			invalid = 1;
-		}
-		else if (var_is_here(cmd->args[i], *env))
-			*env = delete_str(*env, cmd->args[i]);
-		i++;
-	}
-	return (0);
-}
-
-int	builtin_unset(t_cmd *cmd, char ***env)
-{
-	int	i;
-	int	invalid;
-
-	invalid = 0;
-	i = 1;
-	while (cmd->args[i])
-	{
-		if (var_is_valid(cmd->args[i]) == 0 && !invalid)
-		{
-			error_invalid_var(cmd->args[i]);
 			invalid = 1;
 		}
 		else if (var_is_here(cmd->args[i], *env))

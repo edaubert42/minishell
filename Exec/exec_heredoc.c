@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/22 18:40:21 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/22 19:30:38 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 
 	delimiter = resolve_heredoc_delimiter(prompt, delimiter);
 
-	while (1 && prompt->heredoc_interrupted)
+	while (1)
 	{
 		line = readline("heredoc> ");
 		if (!line)
