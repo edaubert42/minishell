@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_free.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/04/18 15:46:58 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/21 22:03:13 by YonathanetS      ###   ########.fr       */
->>>>>>> Sarah
+/*   Updated: 2025/04/22 19:17:59 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,8 +107,10 @@ void free_all(t_prompt *prompt, char *error_msg)
         return;
     if (prompt->input)
         free(prompt->input);
-    free_tab(prompt->env);
-    free_cmds(prompt->cmd);
+    if (prompt->env)
+        free_tab(prompt->env);
+    if (prompt->cmd)
+        free_cmds(prompt->cmd);
     while (prompt->pipes && i < prompt->cmd_count - 1)
         free(prompt->pipes[i++]);
     if (prompt->pipes)
@@ -121,4 +119,5 @@ void free_all(t_prompt *prompt, char *error_msg)
         free(prompt->pids);
     if (error_msg)
         ft_putstr_fd(error_msg, STDERR_FILENO);
+    prompt = NULL;
 }

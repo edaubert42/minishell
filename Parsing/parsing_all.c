@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_all.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:18:06 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 19:16:55 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,30 @@ char	*dup_without_quotes(char *to_dup)
 // 	return (new_str);
 // }
 
+void	remove_quotes_token(t_token **token)
+{
+	char	*new_arg = NULL;
+	t_token	*cur_token;
+
+	if (!token || !*token)
+		return ;
+	cur_token = *token;
+	while (cur_token)
+	{
+		if (ft_strchr(cur_token->value, '\'')
+			|| ft_strchr(cur_token->value, '"'))
+		{
+			new_arg = dup_without_quotes(cur_token->value);
+			if (new_arg)
+			{
+				free(cur_token->value);
+				cur_token->value = new_arg;
+			}
+		}
+		cur_token = cur_token->next;
+	}
+}
+
 void	remove_quotes(t_prompt *prompt)
 {
 	int		i;
@@ -166,41 +190,36 @@ int	parse_input(t_prompt *prompt)
 	// Étapes de parsing
 	parse_spaces_quotes(prompt->input, &token);
 
-	t_token *tmp = token;
-	while (tmp)
-	{
-		printf("DEBUG (après parse_spaces_quotes) = [%s]\n", tmp->value);
-		tmp = tmp->next;
-	}
+	// t_token *tmp = token;
+	// while (tmp)
+	// {
+	// 	printf("DEBUG (après parse_spaces_quotes) = [%s]\n", tmp->value);
+	// 	tmp = tmp->next;
+	// }
 
 	parse_special_char(&token);
 	token_type_operator(token);
 	token_type_args_files(token);
-
-	if (parse_error(token) == -1)
+	handle_var(&token, prompt);
+	remove_quotes_token(&token);
+	// print_list(token);
+	if (parse_error(token, prompt) == -1)
 	{
 		free_tokens(token);
 		return (1);
 	}
-
+	
 	define_cmds(prompt, token);
-
+	
 	// Vérifie si un heredoc a été interrompu par Ctrl+C
-	if (prompt->heredoc_interrupted)
-	{
-		prompt->heredoc_interrupted = 0;
-		prompt->exit_code = 130;
-		free_tokens(token);
-		return (1);
-	}
 
-	// Poursuite du parsing
-	remove_quotes(prompt);
+		
+		// Poursuite du parsing
+	// remove_quotes(prompt);
 	count_cmds(prompt);
 	count_args(prompt);
 	define_infile_outfile(prompt);
 	open_files(prompt);
-
 	free_tokens(token);
 	return (0);
 }

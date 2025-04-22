@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_unset.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/18 18:33:46 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 19:14:24 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,6 +119,56 @@ int	builtin_unset(t_cmd *cmd, char ***env)
 	}
 	return (0);
 }
+
+int	builtin_unset(t_cmd *cmd, char ***env)
+{
+	int	i;
+	int	invalid;
+
+	invalid = 0;
+	i = 1;
+	while (cmd->args[i])
+	{
+		if (var_is_valid(cmd->args[i]) == 0 && !invalid)
+		{
+			error_invalid_var(cmd->args[i]);
+			invalid = 1;
+		}
+		else if (var_is_here(cmd->args[i], *env))
+			*env = delete_str(*env, cmd->args[i]);
+		i++;
+	}
+	return (0);
+}
+
+
+// char	**delete_str(char **tab, char *to_delete)
+// {
+// 	char	**new_tab;
+// 	char	**tmp;
+// 	char	*var;
+// 	int		i;
+// 	int		j;
+
+// 	tmp = tab;
+// 	var = ft_strjoin(to_delete, "=");
+// 	i = 0;
+// 	while (tab[i])
+// 		i++;
+// 	new_tab = malloc(i * sizeof(char *));
+// 	if (!new_tab)
+// 		return (free(var), NULL);
+// 	i = -1;
+// 	j = 0;
+// 	while (tab[++i])
+// 	{
+// 		if (ft_strncmp(tab[i], var, ft_strlen(var)) != 0)
+// 			new_tab[j++] = ft_strdup(tab[i]);
+// 	}
+// 	new_tab[j] = NULL;
+// 	tab = new_tab;
+// 	return (free(var), free_tab(tmp), tab);
+// }
 
 // void	init_args_with_av(t_cmd **cmd, char **av, int ac)
 // {

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+         #
+#    By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/04/14 22:39:50 by YonathanetS      ###   ########.fr        #
+#    Updated: 2025/04/22 13:44:26 by jbensimo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,7 +43,7 @@ $(NAME): $(OBJS) $(LIBFT)
 	$(GREEN)$(BOLD)Compilation complete $(SMILEY)\
 	$(CLEAR_LINE)$(RESET)\n" $(TOTAL_FILES) $(TOTAL_FILES)
 	
-	@$(CC) $(CFLAGS) $(INCLUDES) -o $(NAME) $(OBJS) $(LDFLAGS)
+	@$(CC) $(CFLAGS) $(INCLUDES) -o $(NAME) $(OBJS) $(LIBFT) $(LDFLAGS)
 
 %.o: %.c
 	@$(eval CURRENT=$(shell echo $$(($(CURRENT) + 1))))

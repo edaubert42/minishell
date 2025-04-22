@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 17:39:02 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 19:18:05 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include "includes/minishell.h"
 
 int	g_signal = 0;
+int	g_exit = 0;
 
 void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 {
@@ -31,12 +32,19 @@ void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 		ft_putstr_fd("There is no environment !\n", STDERR_FILENO);
 		exit(1);
 	}
-	prompt->cmd = NULL;
+	// prompt = ft_calloc(1, sizeof(t_prompt));
 	prompt->env = dup_env(env);
-	prompt->input = NULL;
-	prompt->running = 1;
-	prompt->exit_code = 0;
 	prompt->pid_minishell = getpid();
+	prompt->running = 1;
+	prompt->cmd = NULL;
+	prompt->pipes = NULL;
+	prompt->cmd_count = 0;
+	prompt->pid_minishell = 0;
+	prompt->pids = 0;
+	prompt->input = NULL;
+	prompt->exit_code = 0;
+	prompt->heredoc_index = 0;
+	prompt->heredoc_interrupted = 0;
 	setup_signals();
 }
 
@@ -70,6 +78,11 @@ int	main(int ac, char **av, char **env)
 		if (parse_input(&prompt))
 			continue ;
 		// print_cmd(prompt.cmd);
+		if (prompt.heredoc_interrupted == 1)
+		{
+			// free_tokens(token);
+			continue ;
+		}
 		execute(&prompt);
 		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
 		if (ft_strncmp(prompt.input, "exit", 5) == 0)
@@ -82,5 +95,5 @@ int	main(int ac, char **av, char **env)
 	}
 	rl_clear_history();
 	free_all(&prompt, NULL);
-	return (0);
+	return (prompt.exit_code);
 }
