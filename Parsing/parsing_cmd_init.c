@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 17:13:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:01:51 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd = ft_calloc(1, sizeof(t_cmd));
 	if (!new_cmd)
 		return ;
-
+	
 	new_cmd->cmd_free = 0; // ✅ Important pour éviter les double-free
-
+	
 	if (!*cmd)
 		*cmd = new_cmd;
 	else

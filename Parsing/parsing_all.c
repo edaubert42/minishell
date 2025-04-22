@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 17:15:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/21 15:20:17 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,7 +166,7 @@ int	parse_input(t_prompt *prompt)
 	token_type_args_files(token);
 	handle_var(&token, prompt);
 	// print_list(token);
-	if (parse_error(token, prompt) == -1 || check_file_name(token, prompt) == -1)
+	if (parse_error(token, prompt) == -1) // || check_file_name(token, prompt) == 0)
 		return (free(prompt->input), free_tokens(token), 1);
 	define_cmds(prompt, token);
 	remove_quotes(prompt);

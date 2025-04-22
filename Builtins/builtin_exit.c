@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/08 17:15:06 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/22 10:07:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,16 @@ int	is_number(char *str)
 		i++;
 	while (str[i])
 	{
-		if (!ft_isdigit(str[i]))
+		if (!ft_isdigit(str[i]) || i > 19 
+		|| (i >= 19 && ft_strncmp(str, "-9223372036854775809", 20) >= 0)
+		|| (i >= 18 && ft_strncmp(str, "9223372036854775808", 19) >= 0))
 		{
 			error_numeric_arg(str);
-			return (0);
+			exit(1);
 		}
 		i++;
 	}
-	return (1);
+	return (0);
 }
 
 int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
@@ -44,16 +46,12 @@ int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 
 	ft_putstr_fd("exit\n", STDERR_FILENO);
 	if (!cmd->args[1])
-	{	
+	{
 		free_all(prompt, NULL);
 		exit(prompt->exit_code);
 	}
 	if (!is_number(cmd->args[1]))
-	{
-		prompt->exit_code = 2;
-		return (1);
-	}
-	exit_code = ft_atoi(cmd->args[1]);
+		exit_code = ft_atoi(cmd->args[1]);
 	if (cmd->args[2])
 	{
 		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
