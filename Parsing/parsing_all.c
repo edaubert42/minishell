@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:16:55 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 14:10:30 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -180,23 +180,12 @@ int	parse_input(t_prompt *prompt)
 
 	token = NULL;
 
-	// Libération d'une ancienne commande si elle existe
 	if (prompt->cmd)
 	{
 		free_cmds(prompt->cmd);
 		prompt->cmd = NULL;
 	}
-
-	// Étapes de parsing
 	parse_spaces_quotes(prompt->input, &token);
-
-	// t_token *tmp = token;
-	// while (tmp)
-	// {
-	// 	printf("DEBUG (après parse_spaces_quotes) = [%s]\n", tmp->value);
-	// 	tmp = tmp->next;
-	// }
-
 	parse_special_char(&token);
 	token_type_operator(token);
 	token_type_args_files(token);
@@ -210,11 +199,7 @@ int	parse_input(t_prompt *prompt)
 	}
 	
 	define_cmds(prompt, token);
-	
-	// Vérifie si un heredoc a été interrompu par Ctrl+C
 
-		
-		// Poursuite du parsing
 	// remove_quotes(prompt);
 	count_cmds(prompt);
 	count_args(prompt);

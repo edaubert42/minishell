@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 16:13:08 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:55:06 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	search_path(t_cmd *cmd, char **env)
 	// if_not(cmd->path_info.raw, cmd, "Error: PATH not found\n");
 
 	cmd->path_info.paths = ft_split(cmd->path_info.raw, ':');
-	if_not(cmd->path_info.paths, cmd, "Error: split PATH failed\n");
+	//if_not(cmd->path_info.paths, cmd, "Error: split PATH failed\n");
 
 	while (cmd->path_info.paths[i])
 	{

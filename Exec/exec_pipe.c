@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 13:29:31 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/21 21:44:47 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/23 14:40:53 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

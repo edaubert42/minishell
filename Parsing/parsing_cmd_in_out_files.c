@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:29:41 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 14:11:04 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,27 +32,20 @@ char	**add_file_names(char **files, char *file)
 	int		i;
 	char	**new;
 	
-	// Compter la taille actuelle
 	i = 0;
 	while (files && files[i])
 		i++;
-
-	// Allouer +1 pour le nouveau +1 pour le NULL
 	new = malloc(sizeof(char *) * (i + 2));
 	if (!new)
 		return (NULL);
-
-	// Copier l'ancien contenu
 	i = 0;
 	while (files && files[i])
 	{
 		new[i] = files[i];
 		i++;
 	}
-	// Ajouter le nouveau fichier
 	new[i++] = ft_strdup(file);
 	new[i] = NULL;
-
 	free(files);
 	return (new);
 }
@@ -81,7 +74,7 @@ int	add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *pro
 		final_delim = ft_strdup(cur_cmd->heredoc_delim);
 		int hd_ret = create_heredoc(final_delim, tmp_name, prompt);
 		free(final_delim);
-		(void)hd_ret;
+		//(void)hd_ret;
 		// if (g_signal == SIGINT)
 		// {
 		// 	prompt->heredoc_interrupted = 1;
@@ -89,12 +82,12 @@ int	add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *pro
 		// 	free_tokens(token);
 		// 	return (130);
 		// }
-		// else if (hd_ret == 0)
-		// {
-		// 	prompt->heredoc_interrupted = 0;
-		// 	// cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
-		// 	// cur_cmd->first_file_type = 1;
-		// }
+		if (hd_ret == 0)
+		{
+			prompt->heredoc_interrupted = 0;
+			// cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
+			// cur_cmd->first_file_type = 1;
+		}
 
 		ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
 		free(tmp_name);

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 16:28:40 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:54:45 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,14 +60,11 @@ void	exec_builtin(t_prompt *prompt)
 		open_infile(&cmd->infile);
 	if (cmd->outfile.name)
 		open_outfile(&cmd->outfile);
-
 	if (cmd->infile.fd != -1)
 		dup2(cmd->infile.fd, STDIN_FILENO);
 	if (cmd->outfile.fd != -1)
 		dup2(cmd->outfile.fd, STDOUT_FILENO);
-
 	dispatch_builtin(prompt);
-
 	close_file(&cmd->infile);
 	close_file(&cmd->outfile);
 }
