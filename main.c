@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:18:05 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 19:55:25 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ int	main(int ac, char **av, char **env)
 		}
 		if (!prompt.input)
 		{	
-			free_all(&prompt, "exit\n");
+			free_all(&prompt, NULL);
 			exit (1);
 		}
 		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1
