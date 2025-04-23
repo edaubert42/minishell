@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 16:55:25 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 17:16:18 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ void	execute(t_prompt *prompt)
     }
     else if (prompt->cmd_count > 1)
     {
-		printf("nb de commande : %d\n", prompt->cmd_count);
 		prompt->pipes = create_pipes(prompt->cmd_count - 1);
         pipe_cmds(prompt);
         free_pipes(prompt->pipes, prompt->cmd_count - 1);

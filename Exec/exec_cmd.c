@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 17:02:35 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 17:13:19 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,11 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
     {
         ft_putstr_fd("minishell: Command not found\n", 2);
         ft_putendl_fd(cmd->args[0], 2);
-		exit(127);
+		exit(prompt->exit_code = 1);
     }
 	execve(cmd->final_path, cmd->args, prompt->env);
-	perror("execve");
+	// perror("execve");
+	prompt->exit_code = 127;
 	exit_error(cmd, "Error: execve failed\n");
 }
 
