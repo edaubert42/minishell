@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 17:13:19 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:24:59 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 // Fonction exécutée par le processus enfant
 void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
 {
-
 	if (cmd->infile.fd != -1)
 		in_fd = cmd->infile.fd;
 	if (cmd->outfile.fd != -1)
@@ -40,11 +39,12 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		int k = 0;
 		while (cmd->args[k])
 			k++;
-		fflush(stdout);
+		//fflush(stdout);
 	}
+    // printf("***test***\n");
 	if (is_builtin(cmd))
 	{
-		dispatch_builtin(prompt);
+        dispatch_builtin(prompt);
 		exit(0);
 	}
 	if (!cmd->final_path)
@@ -54,7 +54,6 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		exit(prompt->exit_code = 1);
     }
 	execve(cmd->final_path, cmd->args, prompt->env);
-	// perror("execve");
 	prompt->exit_code = 127;
 	exit_error(cmd, "Error: execve failed\n");
 }
@@ -108,7 +107,7 @@ void pipe_cmds(t_prompt *prompt)
         i++;
     }
     close_pipes(pipes, prompt->cmd_count - 1);
-    clean_wait(prompt->cmd, prompt->cmd_count);
+    prompt->exit_code = clean_wait(prompt->cmd, prompt->cmd_count);
 }
 
 // Attend la fin d'exécution d'un processus et ferme les fichiers s'ils sont ouverts

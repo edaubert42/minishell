@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/18 12:50:07 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/23 18:25:31 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void exec_external(t_cmd *cmd, t_prompt *prompt)
 			dup2(cmd->infile.fd, STDIN_FILENO);
 		if (cmd->outfile.fd != -1)
 			dup2(cmd->outfile.fd, STDOUT_FILENO);
-
 		execve(cmd->final_path, cmd->args, prompt->env);
 		perror("execve");
 		exit_error(cmd, "Error: execve failed\n");

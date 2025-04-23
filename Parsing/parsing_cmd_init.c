@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 16:10:17 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 19:40:39 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,6 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 
 	cur = token;
 	cur_cmd = prompt->cmd;
-
 	while (cur)
 	{
 		if (cur->type == PIPE)
