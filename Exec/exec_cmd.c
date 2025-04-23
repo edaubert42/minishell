@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 16:45:02 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 17:02:35 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,13 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		if_not_int(close(in_fd), cmd, "Error: close in_fd\n");
 	if (out_fd != STDOUT_FILENO && out_fd >= 0)
 		if_not_int(close(out_fd), cmd, "Error: close out_fd\n");
-	close(pipe_fd[0]);
-	close(pipe_fd[1]);
+    if (pipe_fd)
+    {
+        if (pipe_fd[0] >= 0)
+            close(pipe_fd[0]);
+        if (pipe_fd[1] >= 0)
+            close(pipe_fd[1]);
+    }
 	if (cmd->args)
 	{
 		int k = 0;
@@ -88,7 +93,12 @@ void pipe_cmds(t_prompt *prompt)
         if (pid < 0)
             exit_error(NULL, "Error: fork failed\n");
         if (pid == 0)
-            child_exec(current, prompt, in_fd, out_fd, pipes[i]);
+        {
+            if (i < prompt->cmd_count - 1)
+                child_exec(current, prompt, in_fd, out_fd, pipes[i]);
+            else
+                child_exec(current, prompt, in_fd, out_fd, NULL);
+        }
         if (in_fd != STDIN_FILENO)
             close(in_fd);
         if (out_fd != STDOUT_FILENO)
