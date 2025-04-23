@@ -3,14 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 17:34:57 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/23 16:30:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	error_too_many_arg(void)
+{
+	ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
+	ft_putstr_fd(": too many arguments\n", STDERR_FILENO);
+}
 
 void	error_no_file_folder(char *path)
 {
@@ -65,7 +71,7 @@ void	update_pwd(char **env)
 		replace_old_pwd(env, old_pwd);
 }
 
-int	builtin_cd(t_cmd *cmd, char **env)
+int	builtin_cd(t_cmd *cmd, char **env, t_prompt *prompt)
 {
 	char	*path;
 
@@ -78,12 +84,17 @@ int	builtin_cd(t_cmd *cmd, char **env)
 			return (1);
 		}
 	}
+	else if (has_spaces(cmd->args[1]) || cmd->args[2])
+	{	
+		error_too_many_arg();
+		return (prompt->exit_code = 1);
+	}
 	else
 		path = cmd->args[1];
 	if (chdir(path) == -1)
 	{
 		error_no_file_folder(path);
-		return (1);
+		return (prompt->exit_code = 1);
 	}
 	update_pwd(env);
 	return (0);

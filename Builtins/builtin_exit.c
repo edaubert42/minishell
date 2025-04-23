@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:09:50 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:40:49 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	error_numeric_arg(char *str)
 	ft_putstr_fd(": numeric argument required\n", STDERR_FILENO);
 }
 
-int	is_number(char *str)
+int	is_number(char *str, t_prompt *prompt)
 {
 	int	i;
 
@@ -28,12 +28,13 @@ int	is_number(char *str)
 		i++;
 	while (str[i])
 	{
-		if (!ft_isdigit(str[i]) || i > 19 
-		|| (i >= 19 && ft_strncmp(str, "-9223372036854775809", 20) >= 0)
-		|| (i >= 18 && ft_strncmp(str, "9223372036854775808", 19) >= 0))
+		if (!ft_isdigit(str[i]) || i > 19
+			|| (i >= 19 && ft_strncmp(str, "-9223372036854775809", 20) >= 0)
+			|| (i >= 18 && ft_strncmp(str, "9223372036854775808", 19) >= 0))
 		{
 			error_numeric_arg(str);
-			exit(1);
+			prompt->exit_code = 2;
+			exit(2);
 		}
 		i++;
 	}
@@ -50,7 +51,7 @@ int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 		free_all(prompt, NULL);
 		exit(prompt->exit_code);
 	}
-	if (!is_number(cmd->args[1]))
+	if (!is_number(cmd->args[1], prompt))
 		exit_code = ft_atoi(cmd->args[1]);
 	if (cmd->args[2])
 	{

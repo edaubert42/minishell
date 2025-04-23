@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:19:05 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:13:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,15 +106,15 @@ int	builtin_export(t_cmd *cmd, char ***env, t_prompt *prompt)
 	while (cmd->args[++i])
 	{
 		// Si la variable n'est pas valide, on la saute
-		if (!var_is_valid(cmd->args[i]) && i++)
+		if (!var_is_valid(cmd->args[i]))
 		{
-			error_invalid_var(cmd->args[i], "export");
+			error_invalid_var(cmd->args[i], "export", prompt);
 			error = 1;
 			continue ;
 		}
-		if (var_is_here(cmd->args[i], *env) == 1)
+		if (cmd->args[i] && var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
-		else
+		else if (cmd->args[i])
 			add_var(cmd->args[i], env);
 	}
 	if (error == 1)

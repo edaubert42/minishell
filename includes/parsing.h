@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:22:38 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:33:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ void	init_cmd(t_cmd **cmd, t_token *token);
 void	check_first_file_type(int type, t_cmd *cmd);
 void	remove_quotes_token(t_token **token);
 int		is_not_file(int type);
-
+int		has_spaces(char *str);
 void	handle_signal(int sig);
 
 #endif

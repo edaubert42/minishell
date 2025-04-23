@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/22 19:10:39 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:28:40 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,13 @@ void	dispatch_builtin(t_prompt *prompt)
 	if (ft_strcmp(prompt->cmd->args[0], "echo") == 0)
 		builtin_echo(prompt->cmd, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "cd") == 0)
-		builtin_cd(prompt->cmd, prompt->env);
+		builtin_cd(prompt->cmd, prompt->env, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "pwd") == 0)
-		builtin_pwd(prompt->cmd);
+		builtin_pwd(prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "export") == 0)
 		builtin_export(prompt->cmd, &prompt->env, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "unset") == 0)
-		builtin_unset(prompt->cmd, &prompt->env);
+		builtin_unset(prompt->cmd, &prompt->env, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "env") == 0)
 		builtin_env(prompt->env, prompt);
 	else if (ft_strcmp(prompt->cmd->args[0], "exit") == 0)

@@ -3,81 +3,110 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_unset.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/22 19:20:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 15:22:06 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "includes/minishell.h"
 
-void	error_invalid_var(char *var, char *builtin)
+void	error_invalid_var(char *var, char *builtin, t_prompt *prompt)
 {
 	ft_putstr_fd(builtin, STDERR_FILENO);
 	ft_putstr_fd(": ", STDERR_FILENO);
 	ft_putstr_fd(var, STDERR_FILENO);
-	ft_putstr_fd(": invalid parameter name\n", STDERR_FILENO);
+	ft_putstr_fd(": not a valid identifier\n", STDERR_FILENO);
+	prompt->exit_code = 1;
 }
+
+// char	**delete_str(char **tab, char *to_delete)
+// {
+// 	char	**new_tab;
+// 	char	*pattern;
+// 	int		count;
+// 	int		i;
+// 	int		j;
+
+// 	// Crée un motif sous forme de "to_delete=" pour comparer
+// 	pattern = ft_strjoin(to_delete, "=");
+// 	if (!pattern)
+// 		return (NULL);
+
+// 	// Comptabilise le nombre d'entrées de l'ancien environnement
+// 	count = 0;
+// 	while (tab[count])
+// 		count++;
+
+// 	// Alloue le nouveau tableau avec count+1 emplacements (pour le NULL final)
+// 	new_tab = malloc((count + 1) * sizeof(char *));
+// 	if (!new_tab)
+// 	{
+// 		free(pattern);
+// 		return (NULL);
+// 	}
+
+// 	j = 0;
+// 	for (i = 0; tab[i]; i++)
+// 	{
+// 		// Si l'entrée ne commence pas par le motif "to_delete="
+// 		if (ft_strncmp(tab[i], pattern, ft_strlen(pattern)) != 0)
+// 		{
+// 			new_tab[j] = ft_strdup(tab[i]);
+// 			if (!new_tab[j])
+// 			{
+// 				// En cas d'échec, libère ce qui a été alloué
+// 				while (j > 0)
+// 				{
+// 					j--;
+// 					free(new_tab[j]);
+// 				}
+// 				free(new_tab);
+// 				free(pattern);
+// 				return (NULL);
+// 			}
+// 			j++;
+// 		}
+// 	}
+// 	new_tab[j] = NULL;
+
+// 	// Libère le motif et l'ancien tableau d'environnement
+// 	free(pattern);
+// 	free_tab(tab);  // Assure-toi que free_tab libère chaque élément et le tableau lui-même.
+
+// 	return (new_tab);
+// }
+
 
 char	**delete_str(char **tab, char *to_delete)
 {
 	char	**new_tab;
-	char	*pattern;
-	int		count;
+	char	**tmp;
+	char	*var;
 	int		i;
 	int		j;
 
-	// Crée un motif sous forme de "to_delete=" pour comparer
-	pattern = ft_strjoin(to_delete, "=");
-	if (!pattern)
-		return (NULL);
-
-	// Comptabilise le nombre d'entrées de l'ancien environnement
-	count = 0;
-	while (tab[count])
-		count++;
-
-	// Alloue le nouveau tableau avec count+1 emplacements (pour le NULL final)
-	new_tab = malloc((count + 1) * sizeof(char *));
+	tmp = tab;
+	var = ft_strjoin(to_delete, "=");
+	i = 0;
+	while (tab[i])
+		i++;
+	new_tab = malloc(i * sizeof(char *));
 	if (!new_tab)
-	{
-		free(pattern);
-		return (NULL);
-	}
-
+		return (free(var), NULL);
+	i = -1;
 	j = 0;
-	for (i = 0; tab[i]; i++)
+	while (tab[++i])
 	{
-		// Si l'entrée ne commence pas par le motif "to_delete="
-		if (ft_strncmp(tab[i], pattern, ft_strlen(pattern)) != 0)
-		{
-			new_tab[j] = ft_strdup(tab[i]);
-			if (!new_tab[j])
-			{
-				// En cas d'échec, libère ce qui a été alloué
-				while (j > 0)
-				{
-					j--;
-					free(new_tab[j]);
-				}
-				free(new_tab);
-				free(pattern);
-				return (NULL);
-			}
-			j++;
-		}
+		if (ft_strncmp(tab[i], var, ft_strlen(var)) != 0)
+			new_tab[j++] = ft_strdup(tab[i]);
 	}
 	new_tab[j] = NULL;
-
-	// Libère le motif et l'ancien tableau d'environnement
-	free(pattern);
-	free_tab(tab);  // Assure-toi que free_tab libère chaque élément et le tableau lui-même.
-
-	return (new_tab);
+	tab = new_tab;
+	return (free(var), free_tab(tmp), tab);
 }
-
 
 int var_is_valid(char *var)
 {
@@ -99,7 +128,7 @@ int var_is_valid(char *var)
 	return (1);
 }
 
-int	builtin_unset(t_cmd *cmd, char ***env)
+int	builtin_unset(t_cmd *cmd, char ***env, t_prompt *prompt)
 {
 	int	i;
 	int	invalid;
@@ -110,13 +139,14 @@ int	builtin_unset(t_cmd *cmd, char ***env)
 	{
 		if (var_is_valid(cmd->args[i]) == 0 && !invalid)
 		{
-			error_invalid_var(cmd->args[i], "unset");
+			error_invalid_var(cmd->args[i], "unset", prompt);
 			invalid = 1;
 		}
 		else if (var_is_here(cmd->args[i], *env))
 			*env = delete_str(*env, cmd->args[i]);
 		i++;
 	}
+	prompt->exit_code = 0;
 	return (0);
 }
 

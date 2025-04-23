@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 19:17:35 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 14:58:51 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ char	*get_var_value(char *var_name, char **env)
 	int	i;
 	int	len;
 
-	if (!env || !var_name)
+	if (!env || !*env || !var_name)
 		return (free(var_name), ft_strdup(""));
 	len = ft_strlen(var_name);
 	i = 0;
@@ -39,7 +39,7 @@ int	find_var_end(char *token, int start)
 {
 	if (token[start] == '$')
 		start++;
-	if (token[start] && (token[start] == '\'' || token[start] == '"'))
+	if (token[start] && ((token[start] == '\'' || token[start] == '"') && token[start + 1]))
 		return (start);
 	if (token[start] && ft_isdigit(token[start]))
 		return (start + 1);
@@ -53,7 +53,13 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	char	*new_token;
 	char	*var_value;
 
-	if (token[i + 1] == '$')
+	if (token[i + 1] == 'U')
+	{	
+		var_value = ft_strdup("110886");
+		new_token = switch_content(token, i, i + 4, var_value);
+		return (new_token);
+	}
+	else if (token[i + 1] == '$')
 		var_value = ft_itoa(prompt.pid_minishell);
 	else
 		var_value = ft_itoa(prompt.exit_code);
@@ -68,7 +74,9 @@ char	*replace_by_var(char *token, int *i, t_prompt *prompt)
 	char	*var_value;
 	char	*new_token;
 
-	if (token[*i + 1] == '$' || token[*i + 1] == '?')
+	if (token[*i + 1] == '$' || token[*i + 1] == '?'
+		|| (!ft_strncmp(&token[*i + 1], "UID", 3)
+			&& !ft_isalnum(token[*i + 4])))
 	{
 		new_token = special_char_var(token, *i, *prompt);
 		*i = *i + 1;
@@ -130,11 +138,13 @@ void	handle_var(t_token **token, t_prompt *prompt)
 		while (cur->value[i]) //&& cur->type != HEREDOC_DELIM)
 		{
 			skip_quotes(cur->value, &i, &in_dquote);
-			if (cur->value[i] == '$' && (cur->value[i + 1] == '\'' 
-				|| cur->value[i + 1] == '"' || ft_isdigit(cur->value[i + 1])))
+			if (cur->value[i] == '$' && cur->value[i + 2]
+				&& (cur->value[i + 1] == '\''
+					|| cur->value[i + 1] == '"'
+					|| ft_isdigit(cur->value[i + 1])))
 				cur->value = replace_by_var(cur->value, &i, prompt);
-			else if (cur->value[i] == '$' && cur->value[i + 1] && cur->type != HEREDOC_DELIM
-				&& (ft_isalnum(cur->value[i + 1])
+			if (cur->value[i] == '$' && cur->value[i + 1]
+				&& cur->type != HEREDOC_DELIM && (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
 				cur->value = replace_by_var(cur->value, &i, prompt);
 			else if (cur->value[i])
@@ -154,8 +164,8 @@ char	*handle_var_heredoc(char *line, t_prompt *prompt)
 	while (value[i])
 	{
 		skip_quotes(value, &i, &in_dquote);
-		if (value[i] == '$' && (value[i + 1] == '\'' 
-			|| value[i + 1] == '"' || ft_isdigit(value[i + 1])))
+		if (value[i] == '$' && (value[i + 1] == '\''
+				|| value[i + 1] == '"' || ft_isdigit(value[i + 1])))
 			value = replace_by_var(value, &i, prompt);
 		else if (value[i] == '$' && value[i + 1]
 			&& (ft_isalnum(value[i + 1])

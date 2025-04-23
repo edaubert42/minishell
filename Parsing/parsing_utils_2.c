@@ -6,11 +6,25 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:15:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/23 16:34:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+int	has_spaces(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '\t' || str[i] == ' ')
+			return (1);
+		i++;
+	}
+	return (0);
+}
 
 int		double_redir(t_token *token)
 {
