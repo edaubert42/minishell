@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/15 17:34:57 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/23 16:39:10 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

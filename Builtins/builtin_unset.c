@@ -6,7 +6,7 @@
 /*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/04/22 19:20:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/23 14:12:44 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,12 @@ char	**delete_str(char **tab, char *to_delete)
 	int		i;
 	int		j;
 
-	// Crée un motif sous forme de "to_delete=" pour comparer
 	pattern = ft_strjoin(to_delete, "=");
 	if (!pattern)
 		return (NULL);
-
-	// Comptabilise le nombre d'entrées de l'ancien environnement
 	count = 0;
 	while (tab[count])
 		count++;
-
-	// Alloue le nouveau tableau avec count+1 emplacements (pour le NULL final)
 	new_tab = malloc((count + 1) * sizeof(char *));
 	if (!new_tab)
 	{
@@ -50,13 +45,11 @@ char	**delete_str(char **tab, char *to_delete)
 	j = 0;
 	for (i = 0; tab[i]; i++)
 	{
-		// Si l'entrée ne commence pas par le motif "to_delete="
 		if (ft_strncmp(tab[i], pattern, ft_strlen(pattern)) != 0)
 		{
 			new_tab[j] = ft_strdup(tab[i]);
 			if (!new_tab[j])
 			{
-				// En cas d'échec, libère ce qui a été alloué
 				while (j > 0)
 				{
 					j--;
@@ -70,10 +63,8 @@ char	**delete_str(char **tab, char *to_delete)
 		}
 	}
 	new_tab[j] = NULL;
-
-	// Libère le motif et l'ancien tableau d'environnement
 	free(pattern);
-	free_tab(tab);  // Assure-toi que free_tab libère chaque élément et le tableau lui-même.
+	free_tab(tab);
 
 	return (new_tab);
 }
