@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/24 10:52:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 18:39:44 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,10 @@ void exec_external(t_cmd *cmd, t_prompt *prompt)
 			dup2(cmd->outfile.fd, STDOUT_FILENO);
 
 		execve(cmd->final_path, cmd->args, prompt->env);
-		perror("execve");
+		prompt->exit_code = 127;
+		ft_putstr_fd("minishell: ", STDERR_FILENO);
+		ft_putstr_fd(cmd->args[0], STDERR_FILENO);
+		ft_putstr_fd(": command not found\n", STDERR_FILENO);
 		exit_error(cmd, "Error: execve failed\n");
 	}
 	else

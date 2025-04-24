@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/24 16:12:57 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 18:39:34 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		fflush(stdout);
 	}
 	if (cmd->file_error)
-		exit(0);
+		exit(1);
 	if (is_builtin(cmd) && !cmd->file_error)
 	{
 		dispatch_builtin(prompt, cmd);
@@ -57,14 +57,16 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		exit(prompt->exit_code = 1);
     }
 	execve(cmd->final_path, cmd->args, prompt->env);
-	// perror("execve");
 	prompt->exit_code = 127;
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd(cmd->args[0], STDERR_FILENO);
+	ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	exit_error(cmd, "Error: execve failed\n");
 }
 
 
 // Gère l'exécution de deux commandes chaînées via un pipe
-void pipe_cmds(t_prompt *prompt)
+int	pipe_cmds(t_prompt *prompt)
 {
     t_cmd  *current = prompt->cmd;
     int   **pipes  = prompt->pipes;
@@ -111,7 +113,7 @@ void pipe_cmds(t_prompt *prompt)
         i++;
     }
     close_pipes(pipes, prompt->cmd_count - 1);
-    clean_wait(prompt->cmd, prompt->cmd_count);
+    return (clean_wait(prompt->cmd, prompt->cmd_count));
 }
 
 // Attend la fin d'exécution d'un processus et ferme les fichiers s'ils sont ouverts

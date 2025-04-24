@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/24 16:08:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 17:57:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,8 +93,6 @@ int try_output_files(t_cmd *cmd, t_prompt *prompt)
 	}
 	return (0);
 }
-
-
 
 void	open_files(t_prompt *prompt)
 {

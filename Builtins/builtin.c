@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/24 12:51:42 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 17:02:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,19 +35,19 @@ int	is_builtin(t_cmd *cmd)
 
 void	dispatch_builtin(t_prompt *prompt, t_cmd *cmd)
 {
-	if (ft_strcmp(prompt->cmd->args[0], "echo") == 0)
+	if (ft_strcmp(cmd->args[0], "echo") == 0)
 		builtin_echo(cmd, prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "cd") == 0)
+	else if (ft_strcmp(cmd->args[0], "cd") == 0)
 		builtin_cd(cmd, prompt->env, prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "pwd") == 0)
+	else if (ft_strcmp(cmd->args[0], "pwd") == 0)
 		builtin_pwd(prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "export") == 0)
+	else if (ft_strcmp(cmd->args[0], "export") == 0)
 		builtin_export(cmd, &prompt->env, prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "unset") == 0)
+	else if (ft_strcmp(cmd->args[0], "unset") == 0)
 		builtin_unset(cmd, &prompt->env, prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "env") == 0)
+	else if (ft_strcmp(cmd->args[0], "env") == 0)
 		builtin_env(prompt->env, prompt);
-	else if (ft_strcmp(prompt->cmd->args[0], "exit") == 0)
+	else if (ft_strcmp(cmd->args[0], "exit") == 0)
 		builtin_exit(cmd, prompt);
 }
 

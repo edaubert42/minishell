@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/21 21:46:47 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/24 18:41:23 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ void	if_not_int(int status, t_cmd *cmd, char *msg)
 // - Utilisé dans toutes les erreurs fatales
 void	exit_error(t_cmd *cmd, char *msg)
 {
-	ft_putstr_fd(msg, 2);
+	if (!msg)
+		ft_putstr_fd(msg, 2);
 	if (cmd && cmd->cmd_free == 0)
 	{
 		free_cmd(cmd);
