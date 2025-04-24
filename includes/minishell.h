@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/21 21:55:50 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/24 15:40:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ typedef struct s_cmd
 	int				first_file_type;
 	int				append_mode;
 	char			*heredoc_delim;
+	int				file_error;
 	struct s_cmd	*next;
 }	t_cmd;
 

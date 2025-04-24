@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/18 12:50:07 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/24 10:52:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

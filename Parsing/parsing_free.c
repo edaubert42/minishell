@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_free.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 14:11:19 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/24 16:46:55 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,9 @@ void free_cmds(t_cmd *cmd)
 // Fonction generale pour tt vider
 void free_all(t_prompt *prompt, char *error_msg)
 {
-    int i;
+    // int i;
     
-    i = 0;
+    // i = 0;
     if (!prompt)
         return;
     if (prompt->input)
@@ -111,10 +111,10 @@ void free_all(t_prompt *prompt, char *error_msg)
         free_tab(prompt->env);
     if (prompt->cmd)
         free_cmds(prompt->cmd);
-    while (prompt->pipes && i < prompt->cmd_count - 1)
-        free(prompt->pipes[i++]);
-    if (prompt->pipes)
-        free(prompt->pipes);
+    // while (prompt->pipes && i < prompt->cmd_count - 1)
+	// 	free(prompt->pipes[i++]);
+    // if (prompt->pipes)
+    // 	free(prompt->pipes);
     if (prompt->pids)
         free(prompt->pids);
     if (error_msg)

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 17:16:18 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 16:29:43 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@ void	execute(t_prompt *prompt)
 {
 	if (prompt->cmd_count == 1)
     {
-        if (is_builtin(prompt->cmd))
+		// printf("file error : %d\n", prompt->cmd->file_error);
+		if (is_builtin(prompt->cmd) && !prompt->cmd->file_error)
         { 
-			// printf("nb de commande : %d\n", prompt->cmd_count);
 			exec_builtin(prompt);
 		}
-        else
+        else if (!prompt->cmd->file_error)
         {  
 			  exec_external(prompt->cmd, prompt);
 		}

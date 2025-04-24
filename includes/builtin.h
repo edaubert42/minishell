@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:04:45 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 16:28:52 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/24 12:51:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int		builtin_unset(t_cmd *cmd, char ***env, t_prompt *prompt);
 // dispatch
 int		is_builtin(t_cmd *cmd);
 void	exec_builtin(t_prompt *prompt);
-void	dispatch_builtin(t_prompt *prompt);
+void	dispatch_builtin(t_prompt *prompt, t_cmd *cmd);
 
 //utils
 char	**dup_env(char **env);

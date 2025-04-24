@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/18 00:14:40 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/24 16:08:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int	try_open_input_files(t_cmd *cmd, t_prompt *prompt)
 		if (fd == -1)
 		{
 			file_error(cur->input_file[i], prompt);
+			cur->file_error = 2;
 			return (1);
 		}
 
@@ -77,6 +78,7 @@ int try_output_files(t_cmd *cmd, t_prompt *prompt)
 		if (fd == -1)
 		{
 			file_error(cur->output_file[i], prompt);
+			cur->file_error = 2;
 			return (1);
 		}
 		if (cur->output_file[i + 1])
