@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:14:06 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:50:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,6 +179,7 @@ int	parse_input(t_prompt *prompt)
 	count_args(prompt);
 	define_infile_outfile(prompt);
 	open_files(prompt, token);
+	// print_cmd(prompt->cmd);
 	free_tokens(token);
 	return (0);
 }

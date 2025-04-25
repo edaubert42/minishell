@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:15:08 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:30:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,10 @@ int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		if (fd >= 0 && fd != STDOUT_FILENO)
 			close(fd);
 		else
+		{	
+			cmd->infile.name = ft_strdup(cmd->output_file[i]);
 			cmd->outfile.fd = fd;
+		}
 	}
 	return (0);
 }
@@ -103,7 +106,10 @@ int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		if (cmd->input_file[i + 1])
 			close(fd);
 		else
+		{	
+			cmd->infile.name = ft_strdup(cmd->input_file[i]);
 			cmd->infile.fd = fd;
+		}
 	}
 	return (0);
 }

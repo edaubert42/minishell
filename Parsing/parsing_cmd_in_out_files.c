@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_in_out_files.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 14:11:04 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:49:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,15 @@ void	define_infile_outfile(t_prompt *prompt)
 	while (cur)
 	{
 		if (cur->input_file && cur->input_file[0])
+		{
+			// fprintf(stderr, "input file : %s\n", cur->infile.name);
 			cur->infile.name = last_string(cur->input_file);
+		}
 		if (cur->output_file && cur->output_file[0])
+		{	
+			// fprintf(stderr, "output file : %s\n", cur->outfile.name);
 			cur->outfile.name = last_string(cur->output_file);
+		}
 		cur = cur->next;
 	}
 }
@@ -31,7 +37,7 @@ char	**add_file_names(char **files, char *file)
 {
 	int		i;
 	char	**new;
-	
+
 	i = 0;
 	while (files && files[i])
 		i++;
