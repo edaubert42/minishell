@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 16:55:38 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:07:15 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char	*last_string(char **tab);
 void	count_args(t_prompt *prompt);
 void	count_cmds(t_prompt *prompt);
 void	define_infile_outfile(t_prompt *prompt);
-void	open_files(t_prompt *prompt);
+void	open_files(t_prompt *prompt, t_token *token);
 int		check_required_char(t_prompt *prompt);
 int		parse_error(t_token *tokens, t_prompt *prompt);
 int		is_not_operator(char *value);
@@ -99,5 +99,6 @@ void	remove_quotes_token(t_token **token);
 int		is_not_file(int type);
 int		has_spaces(char *str);
 void	handle_signal(int sig);
+void	skip_to_next_pipe_token(t_token **token);
 
 #endif

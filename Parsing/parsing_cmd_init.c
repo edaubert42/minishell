@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 16:10:17 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/25 11:17:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd->cmd_free = 0;
 	new_cmd->infile.fd = -1;
 	new_cmd->outfile.fd = -1;
+	new_cmd->next = NULL;
 	if (!*cmd)
 		*cmd = new_cmd;
 	else

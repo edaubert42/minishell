@@ -23,3 +23,7 @@ minishell
 .env
 *.dSYM/
 test.c
+noperm
+test
+infile
+outfile
