@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:37:06 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:49:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:43:47 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,13 +138,6 @@ int	add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *pro
 
 		// ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
 		// free(tmp_name);
-
-
-
-
-
-
-
 
 int	count_files(t_token *token, int type)
 {

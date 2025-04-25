@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 15:47:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:18:11 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,12 +97,12 @@ int pipe_cmds(t_prompt *prompt)
         {
             // **Dans le fils**
 
-            if (current->infile.name)
+            if (current->infile.name && !current->file_error)
             {
                 open_infile(&current->infile);
                 in_fd = current->infile.fd;
             }
-            if (current->outfile.name)
+            if (current->outfile.name && !current->file_error)
             {
                 open_outfile(&current->outfile);
                 out_fd = current->outfile.fd;

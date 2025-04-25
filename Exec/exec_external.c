@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 15:12:30 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 16:40:07 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,54 +30,78 @@ void handle_exec_error(const char *cmd_name)
     _exit(EXIT_FAILURE);
 }
 
-// Configure les redirections d'entrée et de sortie
+
 static void setup_redirections(t_cmd *cmd)
 {
     int fd;
-    int i;
 
-    if (cmd->input_file)
+    if (cmd->infile.name)
     {
-        i = 0;
-        while (cmd->input_file[i])
-        {
-            fd = open(cmd->input_file[i], O_RDONLY);
-            if (fd < 0)
-            {
-                report_error(cmd->input_file[i], NULL);
-                _exit(1);
-            }
-            if (i == 0)
-                dup2(fd, STDIN_FILENO);
-            close(fd);
-            i++;
-        }
+        fd = open(cmd->infile.name, O_RDONLY);
+		dup2(fd, STDIN_FILENO);
+        close(fd);
     }
-
-    if (cmd->output_file)
+    if (cmd->outfile.name)
     {
         int flags;
         if (cmd->append_mode)
             flags = O_WRONLY | O_CREAT | O_APPEND;
         else
             flags = O_WRONLY | O_CREAT | O_TRUNC;
-
-        i = 0;
-        while (cmd->output_file[i])
-        {
-            fd = open(cmd->output_file[i], flags, 0644);
-            if (fd < 0)
-            {
-                report_error(cmd->output_file[i], NULL);
-                _exit(1);
-            }
-            if (cmd->output_file[i + 1] == NULL)
-                dup2(fd, STDOUT_FILENO);
-            close(fd);
-            i++;
-        }
+        fd = open(cmd->outfile.name, flags, 0644);
+    	dup2(fd, STDOUT_FILENO);
+    	close(fd);
     }
 }
+
+// // Configure les redirections d'entrée et de sortie
+// static void setup_redirections(t_cmd *cmd)
+// {
+//     int fd;
+//     int i;
+
+//     if (cmd->input_file)
+//     {
+//         i = 0;
+//         while (cmd->input_file[i])
+//         {
+//             fd = open(cmd->input_file[i], O_RDONLY);
+//             if (fd < 0)
+//             {
+//                 report_error(cmd->input_file[i], NULL);
+//                 _exit(1);
+//             }
+//             if (i == 0)
+//                 dup2(fd, STDIN_FILENO);
+//             close(fd);
+//             i++;
+//         }
+//     }
+
+//     if (cmd->output_file)
+//     {
+//         int flags;
+//         if (cmd->append_mode)
+//             flags = O_WRONLY | O_CREAT | O_APPEND;
+//         else
+//             flags = O_WRONLY | O_CREAT | O_TRUNC;
+
+//         i = 0;
+//         while (cmd->output_file[i])
+//         {
+//             fd = open(cmd->output_file[i], flags, 0644);
+//             if (fd < 0)
+//             {
+//                 report_error(cmd->output_file[i], NULL);
+//                 _exit(1);
+//             }
+//             if (cmd->output_file[i + 1] == NULL)
+//                 dup2(fd, STDOUT_FILENO);
+//             close(fd);
+//             i++;
+//         }
+//     }
+// }
 
 // Vérifie un chemin explicite
 static int check_explicit_path(const char *path, const char *name, t_prompt *prompt)
