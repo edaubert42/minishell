@@ -6,32 +6,36 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 16:18:11 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:55:42 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
 // Fonction exécutée par le processus enfant
-void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
+void child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
 {
-	if (cmd->infile.fd != -1)
-		in_fd = cmd->infile.fd;
-	if (cmd->outfile.fd != -1)
-		out_fd = cmd->outfile.fd;
-	dup2(in_fd, STDIN_FILENO);
-	dup2(out_fd, STDOUT_FILENO);
-    if (in_fd != STDIN_FILENO && in_fd >= 0)
+    if (cmd->infile.fd != -1)
+        in_fd = cmd->infile.fd;
+    if (cmd->outfile.fd != -1)
+        out_fd = cmd->outfile.fd;
+
+    if (in_fd >= 0 && in_fd != STDIN_FILENO)
     {
+        if (dup2(in_fd, STDIN_FILENO) == -1)
+            exit_error(cmd, "Error: dup2 in_fd failed\n");
         if (close(in_fd) == -1)
             exit_error(cmd, "Error: close in_fd\n");
     }
 
-    if (out_fd != STDOUT_FILENO && out_fd >= 0)
+    if (out_fd >= 0 && out_fd != STDOUT_FILENO)
     {
+        if (dup2(out_fd, STDOUT_FILENO) == -1)
+            exit_error(cmd, "Error: dup2 out_fd failed\n");
         if (close(out_fd) == -1)
             exit_error(cmd, "Error: close out_fd\n");
     }
+
     if (pipe_fd)
     {
         if (pipe_fd[0] >= 0)
@@ -39,33 +43,39 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
         if (pipe_fd[1] >= 0)
             close(pipe_fd[1]);
     }
-	if (cmd->args)
-	{
-		int k = 0;
-		while (cmd->args[k])
-			k++;
-		fflush(stdout);
-	}
-	if (cmd->file_error)
-		exit(1);
-	if (is_builtin(cmd) && !cmd->file_error)
-	{
-		dispatch_builtin(prompt, cmd);
-		exit(0);
-	}
-	if (!cmd->final_path)
+
+    if (cmd->file_error)
+        exit(1);
+
+    if (cmd->args)
+    {
+        int k = 0;
+        while (cmd->args[k])
+            k++;
+        fflush(stdout);
+    }
+
+    if (is_builtin(cmd) && !cmd->file_error)
+    {
+        dispatch_builtin(prompt, cmd);
+        exit(0);
+    }
+
+    if (!cmd->final_path)
     {
         ft_putstr_fd("minishell: Command not found\n", 2);
         ft_putendl_fd(cmd->args[0], 2);
-		exit(prompt->exit_code = 1);
+        exit(prompt->exit_code = 1);
     }
-	execve(cmd->final_path, cmd->args, prompt->env);
-	prompt->exit_code = 127;
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(cmd->args[0], STDERR_FILENO);
-	ft_putstr_fd(": command not found\n", STDERR_FILENO);
-	exit_error(cmd, "Error: execve failed\n");
+
+    execve(cmd->final_path, cmd->args, prompt->env);
+    prompt->exit_code = 127;
+    ft_putstr_fd("minishell: ", STDERR_FILENO);
+    ft_putstr_fd(cmd->args[0], STDERR_FILENO);
+    ft_putstr_fd(": command not found\n", STDERR_FILENO);
+    exit_error(cmd, "Error: execve failed\n");
 }
+
 
 
 // Gère l'exécution de deux commandes chaînées via un pipe
@@ -104,7 +114,7 @@ int pipe_cmds(t_prompt *prompt)
             }
             if (current->outfile.name && !current->file_error)
             {
-                open_outfile(&current->outfile);
+                open_outfile(&current->outfile, current->append_mode);
                 out_fd = current->outfile.fd;
             }
 

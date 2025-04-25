@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 14:02:52 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 15:58:04 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	if_not(void *ptr, t_cmd *cmd, char *msg);
 void 	if_not_int(int status, const char *what, t_prompt *prompt);
 void	exit_error(t_cmd *cmd, char *msg);
 void	open_infile(t_file *f);
-void	open_outfile(t_file *f);
+void 	open_outfile(t_file *f, int append_mode);
 void	close_file(t_file *f);
 int		str_contains_quotes(char *str);
 int 	report_error(const char *what, t_prompt *prompt);
