@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/24 17:33:56 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 08:58:21 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ int		str_contains_quotes(char *str); //
 void	execute(t_prompt *prompt);
 
 // exec_extenal.c
+void 	handle_exec_error(const char *cmd_name);
 void	exec_external(t_cmd *cmd, t_prompt *prompt);
 
 #endif
