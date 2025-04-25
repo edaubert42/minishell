@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_all.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 14:10:30 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:50:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,11 +103,12 @@ char	*dup_without_quotes(char *to_dup)
 
 void	remove_quotes_token(t_token **token)
 {
-	char	*new_arg = NULL;
+	char	*new_arg;
 	t_token	*cur_token;
 
 	if (!token || !*token)
 		return ;
+	new_arg = NULL;
 	cur_token = *token;
 	while (cur_token)
 	{
@@ -154,37 +155,13 @@ void	remove_quotes(t_prompt *prompt)
 	}
 }
 
-int	check_file_name(t_token *tokens, t_prompt *prompt)
-{
-	t_token	*cur;
-
-	cur = tokens;
-	while (cur)
-	{
-		if (!is_not_file(cur->type) && cur->value[0] == '$')
-		{
-			ft_putstr_fd("minishell: ", STDERR_FILENO);
-			ft_putstr_fd(cur->value, STDERR_FILENO);
-			ft_putstr_fd(": ambiguous redirect\n", STDERR_FILENO);
-			prompt->exit_code = 1;
-			return (-1);
-		}
-		cur = cur->next;
-	}
-	return (0);
-}
-
 int	parse_input(t_prompt *prompt)
 {
 	t_token	*token;
 
 	token = NULL;
-
 	if (prompt->cmd)
-	{
 		free_cmds(prompt->cmd);
-		prompt->cmd = NULL;
-	}
 	parse_spaces_quotes(prompt->input, &token);
 	parse_special_char(&token);
 	token_type_operator(token);
@@ -197,17 +174,12 @@ int	parse_input(t_prompt *prompt)
 		free_tokens(token);
 		return (1);
 	}
-	
 	define_cmds(prompt, token);
-
-	// remove_quotes(prompt);
 	count_cmds(prompt);
 	count_args(prompt);
 	define_infile_outfile(prompt);
-	open_files(prompt);
+	open_files(prompt, token);
+	// print_cmd(prompt->cmd);
 	free_tokens(token);
 	return (0);
 }
-
-
-

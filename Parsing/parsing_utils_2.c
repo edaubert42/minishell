@@ -6,11 +6,17 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 16:34:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:33:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	skip_to_next_pipe_token(t_token **token)
+{
+	while ((*token) && (*token)->type != PIPE)
+		(*token) = (*token)->next;
+}
 
 int	has_spaces(char *str)
 {
@@ -177,6 +183,8 @@ void	print_cmd(t_cmd *cmd)
 				printf("[%s] ", cur->output_file[n++]);
 			printf("\n");
 		}
+		printf("infile effectif : %s\n", cur->infile.name);
+		printf("outfile effectif : %s\n", cur->outfile.name);
 		printf("Append mode : %d\n\n", cur->append_mode);
 		cur = cur->next;
 	}
