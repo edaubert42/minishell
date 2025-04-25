@@ -6,12 +6,11 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 11:14:10 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 15:12:30 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
-
 
 // Vérifie si le nom contient un '/' (chemin explicite)
 static int is_explicit_path(const char *name)
@@ -19,35 +18,15 @@ static int is_explicit_path(const char *name)
     return (name && ft_strchr(name, '/') != NULL);
 }
 
-// Affiche un message d'erreur et termine le processus fils selon errno
+// Affiche l'erreur d'exécution et quitte avec le code approprié
 void handle_exec_error(const char *cmd_name)
 {
-    if (errno == ENOENT)
-    {
-        ft_putstr_fd("minishell: ", STDERR_FILENO);
-        ft_putstr_fd((char *)cmd_name, STDERR_FILENO);
-        ft_putstr_fd(": command not found\n", STDERR_FILENO);
+    int err = errno;
+    report_error(cmd_name, NULL);
+    if (err == ENOENT)
         _exit(127);
-    }
-    if (errno == EACCES)
-    {
-        ft_putstr_fd("minishell: ", STDERR_FILENO);
-        ft_putstr_fd((char *)cmd_name, STDERR_FILENO);
-        ft_putstr_fd(": Permission denied\n", STDERR_FILENO);
+    if (err == EACCES || err == EISDIR)
         _exit(126);
-    }
-    if (errno == EISDIR)
-    {
-        ft_putstr_fd("minishell: ", STDERR_FILENO);
-        ft_putstr_fd((char *)cmd_name, STDERR_FILENO);
-        ft_putstr_fd(": is a directory\n", STDERR_FILENO);
-        _exit(126);
-    }
-    // Cas générique : perror
-    ft_putstr_fd("minishell: ", STDERR_FILENO);
-    ft_putstr_fd((char *)cmd_name, STDERR_FILENO);
-    ft_putstr_fd(": ", STDERR_FILENO);
-    perror("");
     _exit(EXIT_FAILURE);
 }
 
@@ -55,122 +34,127 @@ void handle_exec_error(const char *cmd_name)
 static void setup_redirections(t_cmd *cmd)
 {
     int fd;
+    int i;
 
-    // Redirections d'entrée
     if (cmd->input_file)
     {
-        for (int i = 0; cmd->input_file[i]; i++)
+        i = 0;
+        while (cmd->input_file[i])
         {
             fd = open(cmd->input_file[i], O_RDONLY);
             if (fd < 0)
             {
-                ft_putstr_fd("minishell: ", STDERR_FILENO);
-                ft_putstr_fd(cmd->input_file[i], STDERR_FILENO);
-                ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+                report_error(cmd->input_file[i], NULL);
                 _exit(1);
             }
             if (i == 0)
                 dup2(fd, STDIN_FILENO);
             close(fd);
+            i++;
         }
     }
 
-    // Redirections de sortie
     if (cmd->output_file)
     {
         int flags;
-        for (int i = 0; cmd->output_file[i]; i++)
+        if (cmd->append_mode)
+            flags = O_WRONLY | O_CREAT | O_APPEND;
+        else
+            flags = O_WRONLY | O_CREAT | O_TRUNC;
+
+        i = 0;
+        while (cmd->output_file[i])
         {
-            flags = cmd->append_mode ? (O_WRONLY | O_CREAT | O_APPEND)
-                                     : (O_WRONLY | O_CREAT | O_TRUNC);
             fd = open(cmd->output_file[i], flags, 0644);
             if (fd < 0)
             {
-                ft_putstr_fd("minishell: ", STDERR_FILENO);
-                ft_putstr_fd(cmd->output_file[i], STDERR_FILENO);
-                ft_putstr_fd(": Permission denied\n", STDERR_FILENO);
+                report_error(cmd->output_file[i], NULL);
                 _exit(1);
             }
             if (cmd->output_file[i + 1] == NULL)
                 dup2(fd, STDOUT_FILENO);
             close(fd);
+            i++;
         }
     }
 }
 
-// Exécute une commande externe en gérant chemins et erreurs
+// Vérifie un chemin explicite
+static int check_explicit_path(const char *path, const char *name, t_prompt *prompt)
+{
+    struct stat st;
+
+    if (stat(path, &st) < 0)
+    {
+        report_error(name, prompt);
+        return (1);
+    }
+    if (S_ISDIR(st.st_mode))
+    {
+        errno = EISDIR;                 // 🛠️ FORCER l'erreur pour report_error
+        report_error(name, prompt);
+        prompt->exit_code = 126;
+        return (1);
+    }
+    if (access(path, X_OK) < 0)
+    {
+        report_error(name, prompt);
+        prompt->exit_code = 126;
+        return (1);
+    }
+    return (0);
+}
+
+
+// Vérifie si un répertoire est trouvé dans le PATH
+static int check_directory_in_path(const char *path, const char *name, t_prompt *prompt)
+{
+    struct stat st;
+
+    if (stat(path, &st) == 0 && S_ISDIR(st.st_mode))
+    {
+        report_cmd_not_found(name, prompt);
+        return (1);
+    }
+    return (0);
+}
+
+// Exécute une commande externe
 void exec_external(t_cmd *cmd, t_prompt *prompt)
 {
-    char        *name;
-    char        *path;
-    struct stat st;
-    pid_t       pid;
-    int         status;
+    char *name;
+    char *path;
+    pid_t pid;
+    int status;
 
-    // Cas commande vide ($EMPTY ou pas d'arguments)
     if (!cmd->args || !(name = cmd->args[0]) || name[0] == '\0')
     {
         prompt->exit_code = 0;
         return;
     }
 
-    // Détermination du chemin d'exécution
     if (is_explicit_path(name))
         path = name;
     else if (cmd->final_path)
         path = cmd->final_path;
     else
     {
-        ft_putstr_fd("minishell: ", STDERR_FILENO);
-        ft_putstr_fd(name, STDERR_FILENO);
-        ft_putstr_fd(": command not found\n", STDERR_FILENO);
-        prompt->exit_code = 127;
+        report_cmd_not_found(name, prompt);
         return;
     }
 
-    // Vérifications pour chemins explicites
     if (is_explicit_path(name))
     {
-        if (stat(path, &st) < 0)
-        {
-            ft_putstr_fd("minishell: ", STDERR_FILENO);
-            ft_putstr_fd(name, STDERR_FILENO);
-            ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
-            prompt->exit_code = 127;
+        if (check_explicit_path(path, name, prompt))
             return;
-        }
-        if (S_ISDIR(st.st_mode))
-        {
-            ft_putstr_fd("minishell: ", STDERR_FILENO);
-            ft_putstr_fd(name, STDERR_FILENO);
-            ft_putstr_fd(": is a directory\n", STDERR_FILENO);
-            prompt->exit_code = 126;
-            return;
-        }
-        if (access(path, X_OK) < 0)
-        {
-            ft_putstr_fd("minishell: ", STDERR_FILENO);
-            ft_putstr_fd(name, STDERR_FILENO);
-            ft_putstr_fd(": Permission denied\n", STDERR_FILENO);
-            prompt->exit_code = 126;
-            return;
-        }
     }
     else
     {
-        // Détection de répertoire dans PATH
-        if (stat(path, &st) == 0 && S_ISDIR(st.st_mode))
-        {
-            ft_putstr_fd("minishell: ", STDERR_FILENO);
-            ft_putstr_fd(name, STDERR_FILENO);
-            ft_putstr_fd(": command not found\n", STDERR_FILENO);
-            prompt->exit_code = 127;
+        if (check_directory_in_path(path, name, prompt))
             return;
-        }
     }
 
-    // Création du processus fils et exécution
-    if_not_int((pid = fork()) != -1, cmd, "Erreur : fork");
+    if_not_int((pid = fork()) != -1, "fork", prompt);
     if (pid == 0)
     {
         setup_redirections(cmd);

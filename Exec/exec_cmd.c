@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 13:54:10 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/25 15:47:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,17 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		out_fd = cmd->outfile.fd;
 	dup2(in_fd, STDIN_FILENO);
 	dup2(out_fd, STDOUT_FILENO);
-	// if (dup2(in_fd, STDIN_FILENO) == -1)
-	// 	perror("dup2 in");
-	// if (dup2(out_fd, STDOUT_FILENO) == -1)
-	// 	perror("dup2 out");
-	if (in_fd != STDIN_FILENO && in_fd >= 0)
-		if_not_int(close(in_fd), cmd, "Error: close in_fd\n");
-	if (out_fd != STDOUT_FILENO && out_fd >= 0)
-		if_not_int(close(out_fd), cmd, "Error: close out_fd\n");
+    if (in_fd != STDIN_FILENO && in_fd >= 0)
+    {
+        if (close(in_fd) == -1)
+            exit_error(cmd, "Error: close in_fd\n");
+    }
+
+    if (out_fd != STDOUT_FILENO && out_fd >= 0)
+    {
+        if (close(out_fd) == -1)
+            exit_error(cmd, "Error: close out_fd\n");
+    }
     if (pipe_fd)
     {
         if (pipe_fd[0] >= 0)
@@ -66,52 +69,67 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 
 
 // Gère l'exécution de deux commandes chaînées via un pipe
-int	pipe_cmds(t_prompt *prompt)
+int pipe_cmds(t_prompt *prompt)
 {
-    t_cmd  *current = prompt->cmd;
-    int   **pipes  = prompt->pipes;
-    int     i       = 0;
-    pid_t   pid;
-    int     in_fd;
-    int     out_fd;
-	
+    t_cmd *current = prompt->cmd;
+    int **pipes = prompt->pipes;
+    int i = 0;
+    pid_t pid;
+    int in_fd;
+    int out_fd;
+
     while (current)
     {
         if (i == 0)
             in_fd = STDIN_FILENO;
         else
             in_fd = pipes[i - 1][0];
+
         if (i == prompt->cmd_count - 1)
             out_fd = STDOUT_FILENO;
         else
             out_fd = pipes[i][1];
-        if (current->infile.name && !current->file_error)
-        {
-            open_infile(&current->infile);
-            in_fd = current->infile.fd;
-        }
-        if (current->outfile.name && !current->file_error)
-        {
-            open_outfile(&current->outfile);
-            out_fd = current->outfile.fd;
-        }
         pid = fork();
         if (pid < 0)
             exit_error(NULL, "Error: fork failed\n");
+
         if (pid == 0)
         {
+            // **Dans le fils**
+
+            if (current->infile.name)
+            {
+                open_infile(&current->infile);
+                in_fd = current->infile.fd;
+            }
+            if (current->outfile.name)
+            {
+                open_outfile(&current->outfile);
+                out_fd = current->outfile.fd;
+            }
+
             if (i < prompt->cmd_count - 1)
                 child_exec(current, prompt, in_fd, out_fd, pipes[i]);
             else
                 child_exec(current, prompt, in_fd, out_fd, NULL);
         }
+
+        // **Dans le parent**
         if (in_fd != STDIN_FILENO)
-            close(in_fd);
+        {
+            if (close(in_fd) == -1)
+                exit_error(NULL, "Error: close in_fd failed\n");
+        }
         if (out_fd != STDOUT_FILENO)
-            close(out_fd);  
+        {
+            if (close(out_fd) == -1)
+                exit_error(NULL, "Error: close out_fd failed\n");
+        }
+
         current = current->next;
         i++;
     }
+
     close_pipes(pipes, prompt->cmd_count - 1);
     return (clean_wait(prompt->cmd, prompt->cmd_count));
 }

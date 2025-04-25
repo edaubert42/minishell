@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 08:58:21 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 14:02:52 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,14 @@ int		**create_pipes(int count);
 
 // exec_utils.c
 void	if_not(void *ptr, t_cmd *cmd, char *msg);
-void	if_not_int(int status, t_cmd *cmd, char *msg);
+void 	if_not_int(int status, const char *what, t_prompt *prompt);
 void	exit_error(t_cmd *cmd, char *msg);
 void	open_infile(t_file *f);
 void	open_outfile(t_file *f);
 void	close_file(t_file *f);
-int		str_contains_quotes(char *str); //
+int		str_contains_quotes(char *str);
+int 	report_error(const char *what, t_prompt *prompt);
+void 	report_cmd_not_found(const char *cmd, t_prompt *prompt);
 
 // exec.c
 void	execute(t_prompt *prompt);
