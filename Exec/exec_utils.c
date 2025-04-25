@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 15:05:21 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 16:13:03 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,45 @@ void exit_error(t_cmd *cmd, char *msg)
 // Ouvre un fichier en lecture seule
 void open_infile(t_file *f)
 {
+    if (f->fd > 0 && f->fd != STDIN_FILENO)
+    {
+        if (close(f->fd) == -1)
+            exit_error(NULL, "Error: close old infile\n");
+    }
     f->fd = open(f->name, O_RDONLY);
-    if_not_int(f->fd, f->name, NULL);
+    if (f->fd < 0)
+    {
+        report_error(f->name, NULL);
+        f->fd = -1; // important : fd invalide mais pas de _exit
+    }
 }
 
+
+
 // Ouvre ou crée un fichier en écriture
-void open_outfile(t_file *f)
+void open_outfile(t_file *f, int append_mode)
 {
-    f->fd = open(f->name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if_not_int(f->fd, f->name, NULL);
+    int flags;
+
+    if (f->fd > 0 && f->fd != STDOUT_FILENO)
+    {
+        if (close(f->fd) == -1)
+            exit_error(NULL, "Error: close old outfile\n");
+    }
+    if (append_mode)
+        flags = O_WRONLY | O_CREAT | O_APPEND;
+    else
+        flags = O_WRONLY | O_CREAT | O_TRUNC;
+
+    f->fd = open(f->name, flags, 0644);
+    if (f->fd < 0)
+    {
+        report_error(f->name, NULL);
+        f->fd = -1;
+    }
 }
+
+
 
 // Ferme un fichier si valide
 void close_file(t_file *f)
