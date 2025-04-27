@@ -3,55 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/25 16:57:51 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 19:37:38 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/*char	*resolve_heredoc_delimiter(t_prompt *prompt, char *cur_value)
-{
-#if FORCE_HEREDOC_RAW
-	if (prompt && prompt->cmd && prompt->cmd->args)
-	{
-		char **args = prompt->cmd->args;
-		int count = 0;
-
-		while (args[count])
-			count++;
-
-		if (count > 3)
-			return ft_strdup(args[3]);
-	}
-#endif
-	return ft_strdup(cur_value);
-}*/
-
-
 int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 {
 	char	*line;
+	int		fd;
 
-	signal(SIGINT, handle_signal);// sigint_heredoc_handler);
-	int	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	signal(SIGINT, handle_signal);
+	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (1);
-	// delimiter = resolve_heredoc_delimiter(prompt, delimiter);
-	//delimiter = *prompt->env;
 	while (1)
 	{
 		line = readline("heredoc> ");
 		if (!line)
-			break;
+			break ;
 		if (ft_strcmp(line, delimiter) == 0)
 		{
 			free(line);
-			break;
+			break ;
 		}
-		line = handle_var_heredoc(line, prompt),
+		line = handle_var_heredoc(line, prompt);
 		ft_putendl_fd(line, fd);
 		free(line);
 		if (g_signal == SIGINT)
@@ -73,4 +53,3 @@ char	*generate_heredoc_name(t_prompt *prompt)
 	free(index_str);
 	return (filename);
 }
-

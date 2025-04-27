@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 16:07:00 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 19:08:15 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ int	open_right_mode(char *file, int append_mode)
 
 	append_flags = O_WRONLY | O_CREAT | O_APPEND;
 	trunc_flags = O_WRONLY | O_CREAT | O_TRUNC;
-
 	if (append_mode)
 		return (open(file, append_flags, 0644));
 	else
@@ -66,7 +65,7 @@ int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 	while (cmd->output_file && ft_strcmp(cmd->output_file[i], file))
 		i++;
 	if (!ft_strcmp(cmd->output_file[i], file))
-	{	
+	{
 		fd = open_right_mode(cmd->output_file[i], cmd->append_mode);
 		if (fd == -1)
 		{
@@ -77,14 +76,13 @@ int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		if (fd >= 0 && fd != STDOUT_FILENO)
 			close(fd);
 		else
-		{	
+		{
 			cmd->infile.name = ft_strdup(cmd->output_file[i]);
 			cmd->outfile.fd = fd;
 		}
 	}
 	return (0);
 }
-
 
 int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 {
@@ -95,7 +93,7 @@ int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 	while (cmd->input_file && ft_strcmp(cmd->input_file[i], file))
 		i++;
 	if (!ft_strcmp(cmd->input_file[i], file))
-	{	
+	{
 		fd = open(cmd->input_file[i], O_RDONLY);
 		if (fd == -1)
 		{
@@ -106,7 +104,7 @@ int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		if (cmd->input_file[i + 1])
 			close(fd);
 		else
-		{	
+		{
 			cmd->infile.name = ft_strdup(cmd->input_file[i]);
 			cmd->infile.fd = fd;
 		}
@@ -142,74 +140,3 @@ void	open_files(t_prompt *prompt, t_token *token)
 		cur_cmd = cur_cmd->next;
 	}
 }
-
-
-// int try_output_files(t_cmd *cmd, t_prompt *prompt)
-// {
-// 	t_cmd	*cur = cmd;
-// 	int		i = 0;
-// 	int		fd;
-
-// 	while (cur->output_file && cur->output_file[i])
-// 	{
-// 		fd = open_right_mode(cur->output_file[i], cur->append_mode);
-// 		if (fd == -1)
-// 		{
-// 			file_error(cur->output_file[i], prompt);
-// 			cur->file_error = 2;
-// 			return (1);
-// 		}
-// 		if (cur->output_file[i + 1])
-// 		{
-// 			if (fd >= 0 && fd != STDOUT_FILENO)
-// 				close(fd);
-// 		}
-// 		else
-// 			cur->outfile.fd = fd;
-
-// 		i++;
-// 	}
-// 	return (0);
-// }
-
-// int	try_open_input_files(t_cmd *cmd, t_prompt *prompt)
-// {
-// 	t_cmd	*cur = cmd;
-// 	int		i = 0;
-// 	int		fd;
-
-// 	while (cur->input_file && cur->input_file[i])
-// 	{
-// 		fd = open(cur->input_file[i], O_RDONLY);
-// 		if (fd == -1)
-// 		{
-// 			file_error(cur->input_file[i], prompt);
-// 			cur->file_error = 2;
-// 			return (1);
-// 		}
-
-// 		// Fermer le précédent si ce n’est pas le dernier
-// 		if (cur->input_file[i + 1])
-// 			close(fd);
-// 		else
-// 			cur->infile.fd = fd;
-
-// 		i++;
-// 	}
-// 	return (0);
-// }
-
-// void	open_files(t_prompt *prompt)
-// {
-// 	t_cmd	*cur;
-
-// 	cur = prompt->cmd;
-// 	while (cur)
-// 	{
-// 		if (cur->first_file_type == 1)
-// 			try_open_input_files(cur, prompt);
-// 		else if (cur->first_file_type == 2)
-// 			try_output_files(cur, prompt);
-// 		cur = cur->next;
-// 	}
-// }

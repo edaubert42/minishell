@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_echo.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 10:28:34 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/24 17:03:41 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 18:54:42 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,47 +52,3 @@ int	builtin_echo(t_cmd *cmd, t_prompt *prompt)
 	prompt->exit_code = 0;
 	return (0);
 }
-
-// int	main(int ac, char **av)
-// {
-// 	t_cmd	*cmd = NULL;
-// 	int		i;
-// 	int		j;
-
-// 	cmd = malloc(1 * sizeof(t_cmd));
-// 	cmd->args = NULL;
-// 	cmd->args = malloc((ac) * sizeof(char *));
-// 	cmd->args[ac - 1] = NULL;
-// 	i = 0;
-// 	j = 1;
-// 	if (ac < 2)
-// 		return (1);
-// 	printf("arg 1 : %s\n", av[1]);
-// 	while (i < ac - 1)
-// 		cmd->args[i++] = av[j++];
-// 	cmd->args[i] = NULL;
-// 	builtin_echo(cmd);
-// 	free(cmd->args);
-// 	free(cmd);
-// }
-
-// void	putstr_avoid_quotes(char *str)
-// {
-// 	int	quote;
-// 	int	i;
-
-// 	quote = 0;
-// 	i = 0;
-// 	while (str[i])
-// 	{
-// 		if ((str[i] == '"' || str[i] == '\'') && !quote)
-// 			quote = str[i++];
-// 		else if (str[i] == quote)
-// 		{	
-// 			quote = 0;
-// 			i++;
-// 		}
-// 		else 
-// 			ft_putchar_fd(str[i++], STDOUT_FILENO);
-// 	}
-// }

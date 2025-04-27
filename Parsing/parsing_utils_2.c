@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils_2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:33:33 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 20:47:28 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	parse_error(t_token *tokens, t_prompt *prompt)
 	if (cur && cur->value && ((!cur->next && !is_not_operator(cur->value))
 			|| (cur->next && cur->type == REDIR_IN
 				&& cur->next->type == REDIR_OUT)))
-	{	
+	{
 		ft_putstr_fd("minishell: syntax error near `newline'\n", STDERR_FILENO);
 		return (prompt->exit_code = 2, -1);
 	}
@@ -123,6 +123,7 @@ int	parse_error(t_token *tokens, t_prompt *prompt)
 void	print_list(t_token *tokens)
 {
 	int	i;
+
 	const char *token_type_str[] = {
 		"NONE",
 		"ARG",
@@ -140,8 +141,7 @@ void	print_list(t_token *tokens)
 	i = 0;
 	while (tokens)
 	{
-		printf("[%d %s]	: %s\n", i++, \
-			token_type_str[tokens->type], tokens->value);
+		printf("[%d %s]	: %s\n", i++, token_type_str[tokens->type], tokens->value);
 		tokens = tokens->next;
 	}
 	printf("\n");

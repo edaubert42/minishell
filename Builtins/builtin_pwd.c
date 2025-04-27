@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_pwd.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 18:33:14 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 15:12:35 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 19:02:48 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,24 +32,14 @@ int	builtin_pwd(t_prompt *prompt)
 	}
 }
 
-// int	main(int ac, char **av)
-// {
-// 	t_cmd	*cmd = NULL;
-// 	int		i;
-// 	int		j;
+void	update_pwd(char **env)
+{
+	char	cwd[4096];
+	char	*old_pwd;
 
-// 	cmd = malloc(1 * sizeof(t_cmd));
-// 	cmd->args = NULL;
-// 	cmd->args = malloc((ac) * sizeof(char *));
-// 	cmd->args[ac - 1] = NULL;
-// 	i = 0;
-// 	j = 1;
-// 	if (ac < 2)
-// 		return (1);
-// 	while (i < ac - 1)
-// 		cmd->args[i++] = av[j++];
-// 	cmd->args[i] = NULL;
-// 	builtin_pwd(cmd);
-// 	free(cmd->args);
-// 	free(cmd);
-// }
+	old_pwd = getenv("PWD");
+	if (getcwd(cwd, 4096))
+		replace_pwd(env, cwd);
+	if (getenv("OLDPWD") && old_pwd)
+		replace_old_pwd(env, old_pwd);
+}

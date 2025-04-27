@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_all.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:50:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 20:33:39 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	find_nb_quotes(char *str)
 	while (str[++i])
 	{
 		if (!quote && (str[i] == '"' || str[i] == '\''))
-		{	
+		{
 			quote = str[i];
 			count++;
 		}
@@ -61,45 +61,6 @@ char	*dup_without_quotes(char *to_dup)
 	new_str[j] = '\0';
 	return (new_str);
 }
-
-// char	*dup_without_quotes(char *to_dup)
-// {
-// 	int		i;
-// 	int		j;
-// 	int		new_len;
-// 	char	*new_str;
-
-// 	if (!to_dup)
-// 		return (NULL);
-// 	/* Calculer la longueur de la nouvelle chaîne en ignorant les quotes */
-// 	new_len = 0;
-// 	i = 0;
-// 	while (to_dup[i])
-// 	{
-// 		if (to_dup[i] != '"' && to_dup[i] != '\'')
-// 			new_len++;
-// 		i++;
-// 	}
-// 	/* Allouer la nouvelle chaîne avec espace pour le '\0' */
-// 	new_str = malloc(new_len + 1);
-// 	if (!new_str)
-// 		return (NULL);
-// 	/* Copier les caractères non-quote dans la nouvelle chaîne */
-// 	i = 0;
-// 	j = 0;
-// 	while (to_dup[i])
-// 	{
-// 		if (to_dup[i] != '"' && to_dup[i] != '\'')
-// 		{
-// 			new_str[j] = to_dup[i];
-// 			j++;
-// 		}
-// 		i++;
-// 	}
-// 	new_str[j] = '\0';
-// 	printf("valeur str : %s\n", new_str);
-// 	return (new_str);
-// }
 
 void	remove_quotes_token(t_token **token)
 {
@@ -168,7 +129,6 @@ int	parse_input(t_prompt *prompt)
 	token_type_args_files(token);
 	handle_var(&token, prompt);
 	remove_quotes_token(&token);
-	// print_list(token);
 	if (parse_error(token, prompt) == -1)
 	{
 		free_tokens(token);
@@ -179,7 +139,6 @@ int	parse_input(t_prompt *prompt)
 	count_args(prompt);
 	define_infile_outfile(prompt);
 	open_files(prompt, token);
-	// print_cmd(prompt->cmd);
 	free_tokens(token);
 	return (0);
 }

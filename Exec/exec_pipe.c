@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 13:29:31 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/23 14:40:53 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/27 19:28:44 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 
 void	close_pipes(int **pipes, int count)
 {
-	int	i = 0;
+	int	i;
+
+	i = 0;
 	while (i < count)
 	{
 		close(pipes[i][0]);
@@ -25,8 +27,9 @@ void	close_pipes(int **pipes, int count)
 
 void	free_pipes(int **pipes, int count)
 {
-	int	i = 0;
+	int	i;
 
+	i = 0;
 	while (i < count)
 	{
 		free(pipes[i]);
