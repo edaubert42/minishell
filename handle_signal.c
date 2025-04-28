@@ -6,12 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:15:22 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:31:28 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
-
 #include <readline/readline.h>
 #include <readline/history.h>
 

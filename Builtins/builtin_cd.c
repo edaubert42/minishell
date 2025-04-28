@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 19:02:36 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 13:02:36 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,19 +69,21 @@ int	builtin_cd(t_cmd *cmd, char **env, t_prompt *prompt)
 		if (!path)
 		{
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-			prompt->exit_code = 1;
-			return (1);
+			return (prompt->exit_code = 1);
 		}
+	}
+	else if (has_spaces(cmd->args[1]) || cmd->args[2])
+	{
+		error_too_many_arg();
+		return (prompt->exit_code = 1);
 	}
 	else
 		path = cmd->args[1];
 	if (chdir(path) == -1)
 	{
 		error_no_file_folder(path);
-		prompt->exit_code = 1;
-		return (1);
+		return (prompt->exit_code = 1);
 	}
 	update_pwd(env);
-	prompt->exit_code = 0;
 	return (0);
 }

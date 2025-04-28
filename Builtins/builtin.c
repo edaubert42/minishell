@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:26:57 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 13:02:46 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,4 @@ void	exec_builtin(t_prompt *prompt)
 	dup2(save_out, STDOUT_FILENO);
 	close_file(&cmd->infile);
 	close_file(&cmd->outfile);
-	
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 20:45:15 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 13:04:44 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,10 +129,9 @@ void	handle_var(t_token **token, t_prompt *prompt)
 	cur = *token;
 	while (cur)
 	{
-		i = 0;
-		cur = *token;
+		i = -1;
 		in_dquote = 0;
-		while (cur->value[i])
+		while (cur->value[++i])
 		{
 			skip_quotes(cur->value, &i, &in_dquote);
 			if (cur->value[i] == '$' && cur->value[i + 2]
@@ -144,8 +143,6 @@ void	handle_var(t_token **token, t_prompt *prompt)
 				&& cur->type != HEREDOC_DELIM && (ft_isalnum(cur->value[i + 1])
 					|| cur->value[i + 1] == '$' || cur->value[i + 1] == '?'))
 				cur->value = replace_by_var(cur->value, &i, prompt);
-			else if (cur->value[i])
-				i++;
 		}
 		cur = cur->next;
 	}

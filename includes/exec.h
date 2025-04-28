@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/04/23 19:24:23 by jbensimo         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/27 19:55:17 by YonathanetS      ###   ########.fr       */
->>>>>>> refs/remotes/origin/Sarah
+/*   Updated: 2025/04/28 12:32:07 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

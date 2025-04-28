@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 12:26:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:44:33 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	is_number(char *str, t_prompt *prompt)
 		{
 			error_numeric_arg(str);
 			free_all(prompt, NULL);
-			exit(255);
+			exit(2);
 		}
 		i++;
 	}
