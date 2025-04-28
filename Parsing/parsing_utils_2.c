@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils_2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 20:47:28 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 14:21:30 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	has_spaces(char *str)
 	return (0);
 }
 
-int		double_redir(t_token *token)
+int	double_redir(t_token *token)
 {
 	t_token	*cur;
 
