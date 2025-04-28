@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 11:03:50 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 16:39:58 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/27 20:16:41 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,7 @@ int	find_new_tokens(t_token *token)
 	i = 0;
 	while (token->value[i])
 	{
-		if ((token->value[i] == '<' || token->value[i] == '>'
-				|| token->value[i] == '|')
-			&& !is_inside_quotes(token->value, i))
+		if ((token->value[i] == '<' || token->value[i] == '>' || token->value[i] == '|') && !is_inside_quotes(token->value, i))
 		{
 			count++;
 			if ((token->value[i] == '<' && token->value[i + 1] == '<')
@@ -65,10 +63,7 @@ t_token	*split_tokens(t_token *token)
 		if ((token->value[i] == '<' || token->value[i] == '>' || token->value[i] == '|')
 			&& !is_inside_quotes(token->value, i))
 		{
-			// ⚠️ ICI : token avant l’opérateur → jamais no_expand
 			add_substr_token(&new_tokens, token->value, start, i, 0);
-
-			// heredoc ? → le prochain token doit être marqué
 			if (token->value[i] == '<' && token->value[i + 1] == '<')
 				no_expand_next = 1;
 			else
@@ -80,14 +75,9 @@ t_token	*split_tokens(t_token *token)
 		else
 			i++;
 	}
-
-	// ✅ Token après << reçoit no_expand si flag actif
 	add_substr_token(&new_tokens, token->value, start, i, no_expand_next);
 	return (new_tokens);
 }
-
-
-
 
 void	insert_new_tokens(t_token *token, t_token *new_tokens)
 {
@@ -123,18 +113,3 @@ void	parse_special_char(t_token **tokens)
 		current = current->next;
 	}
 }
-
-// int	main(int ac, char **av)
-// {
-// 	int	pos;
-// 	int	i;
-
-// 	i = -1;
-// 	if (ac <= 1)
-// 		return 1;
-// 	while (av[++i])
-// 		printf("argument %d : %s\n", i, av[i]);
-// 	pos = find_pos(av[1]);
-// 	printf("OUI (1) ou NON (2) : %d\n", is_inside_quotes(av[1], pos));
-// 	printf("Combien de new tokens a creer ? : %d\n", find_new_tokens(av[1]));
-// }

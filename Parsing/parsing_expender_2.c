@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender_2.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 18:01:08 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/22 10:17:29 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 20:10:06 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,9 @@ char	*switch_content(char *token, int start, int end, char *value)
 
 int	str_contains_quotes(char *str)
 {
-	int	i = 0;
+	int	i;
 
+	i = 0;
 	while (str && str[i])
 	{
 		if (str[i] == '\'' || str[i] == '"')
@@ -46,21 +47,27 @@ int	str_contains_quotes(char *str)
 
 char	*expand_variables(char *str, t_prompt *prompt)
 {
-	int		i = 0;
-	char	*result = ft_strdup("");
+	int		i;
+	int		j;
+	int		k;
+	char	*result;
+	char	*token;
+	char	*expanded;
 
+	i = 0;
+	result = ft_strdup("");
 	while (str && str[i])
 	{
-		if (str[i] == '$' && str[i + 1] &&
-			(ft_isalnum(str[i + 1]) || str[i + 1] == '_' || str[i + 1] == '?' || str[i + 1] == '$'))
+		if (str[i] == '$' && str[i + 1] && (ft_isalnum(str[i + 1])
+				|| str[i + 1] == '_' || str[i + 1] == '?' || str[i + 1] == '$'))
 		{
-			int j = i;
-			while (str[j] && (ft_isalnum(str[j + 1]) || str[j + 1] == '_' || str[j + 1] == '?'))
+			j = i;
+			while (str[j] && (ft_isalnum(str[j + 1]) || str[j + 1] == '_'
+					|| str[j + 1] == '?'))
 				j++;
-
-			char *token = ft_substr(str, i, j - i + 1);
-			int k = 0;
-			char *expanded = replace_by_var(ft_strdup(token), &k, prompt);
+			token = ft_substr(str, i, j - i + 1);
+			k = 0;
+			expanded = replace_by_var(ft_strdup(token), &k, prompt);
 			result = ft_strjoin_free(result, expanded);
 			free(token);
 			i = j + 1;
@@ -77,8 +84,11 @@ char	*expand_variables(char *str, t_prompt *prompt)
 char	*ft_remove_quotes(char *str)
 {
 	char	*res;
-	int		i = 0, j = 0;
+	int		i;
+	int		j;
 
+	i = 0;
+	j = 0;
 	if (!str)
 		return (NULL);
 	res = malloc(ft_strlen(str) + 1);

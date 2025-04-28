@@ -6,34 +6,31 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/21 21:46:47 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/27 19:42:35 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-// Vérifie si un pointeur est NULL, sinon quitte avec message d'erreur
-// - Utilisé pour contrôler les malloc, strdup, split...
 void	if_not(void *ptr, t_cmd *cmd, char *msg)
 {
 	if (!ptr)
 		exit_error(cmd, msg);
 }
 
-// Vérifie si un appel système a échoué (retour -1), sinon quitte
-// - Utilisé pour open, dup2, close, etc.
-void	if_not_int(int status, t_cmd *cmd, char *msg)
+void	if_not_int(int status, const char *what, t_prompt *prompt)
 {
-	if (status == -1)
-		exit_error(cmd, msg);
+	if (status < 0)
+	{
+		report_error(what, prompt);
+		exit(EXIT_FAILURE);
+	}
 }
 
-// Affiche un message d'erreur et libère la mémoire si nécessaire
-// - Vérifie si la commande est déjà free pour éviter double free
-// - Utilisé dans toutes les erreurs fatales
 void	exit_error(t_cmd *cmd, char *msg)
 {
-	ft_putstr_fd(msg, 2);
+	if (msg)
+		ft_putstr_fd(msg, STDERR_FILENO);
 	if (cmd && cmd->cmd_free == 0)
 	{
 		free_cmd(cmd);
@@ -43,31 +40,32 @@ void	exit_error(t_cmd *cmd, char *msg)
 	exit(EXIT_FAILURE);
 }
 
-// Ouvre un fichier en lecture seule et stocke son descripteur dans la struct
-// - Quitte le programme si l'ouverture échoue
-void open_infile(t_file *f)
+int	report_error(const char *what, t_prompt *prompt)
 {
-    f->fd = open(f->name, O_RDONLY);
-    if_not_int(f->fd != -1, NULL, "Error: cannot open infile");
-}
+	int	err;
 
-// Ouvre (ou crée) un fichier en écriture et le tronque
-// - Quitte le programme si l'ouverture échoue
-void open_outfile(t_file *f)
-{
-    f->fd = open(f->name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if_not_int(f->fd != -1, NULL, "Error: cannot open or create outfile");
-}
-
-// Ferme un fichier si son descripteur est valide (> 0)
-void	close_file(t_file *f)
-{
-	if (!f)
-		return;
-	if (f->fd >= 0 && f->fd != STDOUT_FILENO && f->fd != STDIN_FILENO)
+	err = errno;
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd((char *)what, STDERR_FILENO);
+	ft_putstr_fd(": ", STDERR_FILENO);
+	ft_putendl_fd(strerror(err), STDERR_FILENO);
+	if (prompt)
 	{
-		if (close(f->fd) == -1)
-			perror("Error: close failed");
-		f->fd = -1;
+		if (err == EACCES)
+			prompt->exit_code = 126;
+		else if (err == ENOENT)
+			prompt->exit_code = 127;
+		else
+			prompt->exit_code = err;
 	}
+	return (-1);
+}
+
+void	report_cmd_not_found(const char *cmd, t_prompt *prompt)
+{
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd((char *)cmd, STDERR_FILENO);
+	ft_putstr_fd(": command not found\n", STDERR_FILENO);
+	if (prompt)
+		prompt->exit_code = 127;
 }

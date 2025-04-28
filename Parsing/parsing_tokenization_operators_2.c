@@ -6,7 +6,7 @@
 /*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 16:40:00 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/27 20:32:30 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	add_substr_token(t_token **tokens, char *str, int start, int end, int no_ex
 	if (end > start)
 	{
 		value = ft_substr(str, start, end - start);
-		add_token(tokens, value, no_expand); // ✅ on appelle sans stocker le retour
+		add_token(tokens, value, no_expand);
 	}
 }
 

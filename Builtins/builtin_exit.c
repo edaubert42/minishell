@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 17:41:31 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:26:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	is_number(char *str, t_prompt *prompt)
 	int	i;
 
 	i = 0;
+	(void)prompt;
 	if (str[i] == '+' || str[i] == '-')
 		i++;
 	while (str[i])
@@ -33,12 +34,12 @@ int	is_number(char *str, t_prompt *prompt)
 			|| (i >= 18 && ft_strncmp(str, "9223372036854775808", 19) >= 0))
 		{
 			error_numeric_arg(str);
-			prompt->exit_code = 2;
-			exit(2);
+			free_all(prompt, NULL);
+			exit(255);
 		}
 		i++;
 	}
-	return (0);
+	return (1);
 }
 
 int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
@@ -52,15 +53,18 @@ int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 		exit(prompt->exit_code);
 	}
 	if (!is_number(cmd->args[1], prompt))
-		exit_code = ft_atoi(cmd->args[1]);
+	{
+		error_numeric_arg(cmd->args[1]);
+		free_all(prompt, NULL);
+		exit(255);
+	}
 	if (cmd->args[2])
 	{
-		ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
-		ft_putstr_fd("too many arguments\n", STDERR_FILENO);
+		ft_putstr_fd("minishell: exit: too many arguments\n", STDERR_FILENO);
 		prompt->exit_code = 1;
 		return (1);
 	}
+	exit_code = ft_atoi(cmd->args[1]);
 	free_all(prompt, NULL);
 	exit((unsigned char)exit_code);
-	return (0);
 }

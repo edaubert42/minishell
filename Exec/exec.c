@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 19:37:34 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:28:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,20 @@
 void execute(t_prompt *prompt)
 {
 	if (prompt->cmd_count == 1)
-    {
-        if (is_builtin(prompt->cmd))
+	{
+		if (is_builtin(prompt->cmd) && !prompt->cmd->file_error)
+		{
 			exec_builtin(prompt);
-        else
-            exec_external(prompt->cmd, prompt);
-    }
-    else if (prompt->cmd_count > 1)
-    {
-        prompt->pipes = create_pipes(prompt->cmd_count - 1);
-        pipe_cmds(prompt);
-        free_pipes(prompt->pipes, prompt->cmd_count - 1);
-    }
+		}
+		else if (!prompt->cmd->file_error)
+		{
+			exec_external(prompt->cmd, prompt);
+		}
+	}
+	else if (prompt->cmd_count > 1)
+	{
+		prompt->pipes = create_pipes(prompt->cmd_count - 1);
+		prompt->exit_code = pipe_cmds(prompt);
+		free_pipes(prompt->pipes, prompt->cmd_count - 1);
+	}
 }

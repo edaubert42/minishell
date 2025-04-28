@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:20:30 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 14:58:51 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/27 20:45:15 by YonathanetS      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*get_var_value(char *var_name, char **env)
 	{
 		if (ft_strncmp(env[i], var_name, len) == 0
 			&& env[i][len] == '=')
-		{	
+		{
 			free(var_name);
 			return (ft_strdup(env[i] + len + 1));
 		}
@@ -39,7 +39,8 @@ int	find_var_end(char *token, int start)
 {
 	if (token[start] == '$')
 		start++;
-	if (token[start] && ((token[start] == '\'' || token[start] == '"') && token[start + 1]))
+	if (token[start] && ((token[start] == '\''
+				|| token[start] == '"') && token[start + 1]))
 		return (start);
 	if (token[start] && ft_isdigit(token[start]))
 		return (start + 1);
@@ -54,7 +55,7 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	char	*var_value;
 
 	if (token[i + 1] == 'U')
-	{	
+	{
 		var_value = ft_strdup("110886");
 		new_token = switch_content(token, i, i + 4, var_value);
 		return (new_token);
@@ -92,7 +93,7 @@ char	*replace_by_var(char *token, int *i, t_prompt *prompt)
 static void	skip_quotes(char *str, int *i, int *in_dquote)
 {
 	if (str[*i] == '"')
-	{	
+	{
 		*in_dquote = !*in_dquote;
 		(*i)++;
 	}
@@ -104,7 +105,7 @@ static void	skip_quotes(char *str, int *i, int *in_dquote)
 		if (str[*i])
 			(*i)++;
 	}
-}	
+}
 
 int	is_not_file(int type)
 {
@@ -121,21 +122,17 @@ int	is_not_file(int type)
 
 void	handle_var(t_token **token, t_prompt *prompt)
 {
-	t_token	*cur = *token;
-	int		i, in_dquote;
+	t_token	*cur;
+	int		i;
+	int		in_dquote;
 
+	cur = *token;
 	while (cur)
 	{
-		// if (cur->no_expand || cur->type == HEREDOC_DELIM)
-		// {
-		// 	printf("🔒 TOKEN NON EXPANSÉ : [%s]\n", cur->value);
-		// 	cur = cur->next;
-		// 	continue;
-		// }
-
 		i = 0;
+		cur = *token;
 		in_dquote = 0;
-		while (cur->value[i]) //&& cur->type != HEREDOC_DELIM)
+		while (cur->value[i])
 		{
 			skip_quotes(cur->value, &i, &in_dquote);
 			if (cur->value[i] == '$' && cur->value[i + 2]
@@ -156,9 +153,11 @@ void	handle_var(t_token **token, t_prompt *prompt)
 
 char	*handle_var_heredoc(char *line, t_prompt *prompt)
 {
-	char	*value = line;
-	int		i, in_dquote;
+	char	*value;
+	int		i;
+	int		in_dquote;
 
+	value = line;
 	i = 0;
 	in_dquote = 0;
 	while (value[i])

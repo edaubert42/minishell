@@ -3,18 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   exec_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/23 18:24:04 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:28:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-// Récupère la variable PATH depuis l'environnement
-// - Parcourt envp[] pour trouver "PATH="
-// - Stocke le chemin brut dans cmd->path_info.raw (sans le "PATH=")
 void	get_path_from_env(t_cmd *cmd, char **env)
 {
 	int	i;
@@ -25,35 +22,28 @@ void	get_path_from_env(t_cmd *cmd, char **env)
 		if (ft_strncmp(env[i], "PATH=", 5) == 0)
 		{
 			cmd->path_info.raw = env[i] + 5;
-			return;
+			return ;
 		}
 		i++;
 	}
 	cmd->path_info.raw = NULL;
 }
 
-// Cherche le chemin absolu vers une commande (ex: "ls" → "/bin/ls")
-// - Si déjà accessible tel quel, copie simplement
-// - Sinon : récupère le PATH, le découpe, et teste chaque chemin
-// - Stocke le bon chemin trouvé dans cmd->final_path
 void	search_path(t_cmd *cmd, char **env)
 {
-	int	i = 0;
+	int	i;
 
+	i = 0;
 	if (access(cmd->args[0], X_OK) == 0)
 	{
 		cmd->final_path = ft_strdup(cmd->args[0]);
 		if_not(cmd->final_path, cmd, "Error: malloc final_path failed\n");
-		return;
+		return ;
 	}
 	get_path_from_env(cmd, env);
 	if (!cmd->path_info.raw)
 		return ;
-	// if_not(cmd->path_info.raw, cmd, "Error: PATH not found\n");
-
 	cmd->path_info.paths = ft_split(cmd->path_info.raw, ':');
-	//if_not(cmd->path_info.paths, cmd, "Error: split PATH failed\n");
-
 	while (cmd->path_info.paths[i])
 	{
 		concat_full_path(cmd, cmd->path_info.paths[i], cmd->args[0]);
@@ -70,9 +60,6 @@ void	search_path(t_cmd *cmd, char **env)
 	cmd->path_info.paths = NULL;
 }
 
-// Construit un chemin complet depuis un dossier et une commande
-// - Exemple : ("/bin", "ls") → "/bin/ls"
-// - Stocke le chemin dans cmd->path_info.full
 void	concat_full_path(t_cmd *cmd, char *dir, char *arg)
 {
 	char	*tmp;
@@ -84,7 +71,6 @@ void	concat_full_path(t_cmd *cmd, char *dir, char *arg)
 	}
 	tmp = ft_strjoin(dir, "/");
 	if_not(tmp, cmd, "Error: malloc (strjoin 1) failed\n");
-
 	cmd->path_info.full = ft_strjoin(tmp, arg);
 	free(tmp);
 	if_not(cmd->path_info.full, cmd, "Error: malloc (strjoin 2) failed\n");

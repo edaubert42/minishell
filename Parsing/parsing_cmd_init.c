@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_cmd_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/23 19:40:39 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/28 12:28:51 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd->cmd_free = 0;
 	new_cmd->infile.fd = -1;
 	new_cmd->outfile.fd = -1;
+	new_cmd->next = NULL;
 	if (!*cmd)
 		*cmd = new_cmd;
 	else
@@ -58,7 +59,6 @@ void	add_cmd(t_cmd **cmd)
 		cur->next = new_cmd;
 	}
 }
-
 
 void	init_cmd(t_cmd **cmd, t_token *token)
 {
@@ -77,15 +77,12 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 {
 	t_cmd	*cur_cmd;
 	t_token	*cur;
-	// int		ret;
 
 	if (!prompt || !token)
 		return ;
-
 	init_cmd(&prompt->cmd, token);
 	init_args(&prompt->cmd, token);
 	init_files(&prompt->cmd, token);
-
 	cur = token;
 	cur_cmd = prompt->cmd;
 	while (cur)
@@ -96,16 +93,12 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 			|| cur->type == FILE_APPEND_NAME || cur->type == HEREDOC_DELIM)
 		{
 			add_files_in_out(token, cur, cur_cmd, prompt);
-			// if (ret == 130)
-			// 	return ;
 			check_first_file_type(cur->type, cur_cmd);
 		}
 		else if (cur->value && *cur->value && cur->type == ARG)
 			add_argument(cur_cmd, cur->value);
 		cur = cur->next;
 	}
-
-	// Ajout du chemin pour chaque commande (Sarah)
 	cur_cmd = prompt->cmd;
 	while (cur_cmd)
 	{
@@ -114,6 +107,3 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 		cur_cmd = cur_cmd->next;
 	}
 }
-
-
-

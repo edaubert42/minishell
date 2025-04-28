@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/21 21:55:50 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/25 16:59:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,15 +26,19 @@ extern int	g_signal;
 # include <readline/history.h>
 # include <signal.h>
 # include <sys/types.h>
+# include <sys/stat.h>
 # include <sys/wait.h>
 # include <fcntl.h>
 # include <limits.h>
+# include <errno.h>
 # include "parsing.h"
 # include "exec.h"
 # include "builtin.h"
 
 // Libft
 # include "../libft/libft.h"
+
+typedef struct stat t_stat;
 
 typedef struct s_path
 {
@@ -63,6 +67,8 @@ typedef struct s_cmd
 	int				first_file_type;
 	int				append_mode;
 	char			*heredoc_delim;
+	int				file_error;
+	t_stat     		st;				// Résultat de stat() sur args[0]
 	struct s_cmd	*next;
 }	t_cmd;
 
