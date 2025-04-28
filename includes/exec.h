@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:32:07 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 18:19:16 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	close_file(t_file *f);
 // exec_heredoc.c
 int		create_heredoc(char *delimiter, char *filename, t_prompt *prompt);
 char	*generate_heredoc_name(t_prompt *prompt);
+void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt);
 
 // exec_path.c
 void	get_path_from_env(t_cmd *cmd, char **env);

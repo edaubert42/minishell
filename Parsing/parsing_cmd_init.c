@@ -6,36 +6,11 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 13:05:39 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 17:10:30 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
-
-void	check_first_file_type(int type, t_cmd *cmd)
-{
-	if (!cmd->first_file_type)
-	{
-		if (type == FILE_IN_NAME)
-			cmd->first_file_type = 1;
-		else if (type == FILE_OUT_NAME || type == FILE_APPEND_NAME)
-			cmd->first_file_type = 2;
-	}
-}
-
-int	count_pipes(t_token *token)
-{
-	int	count;
-
-	count = 0;
-	while (token)
-	{
-		if (token->type == PIPE)
-			count++;
-		token = token->next;
-	}
-	return (count);
-}
 
 void	add_cmd(t_cmd **cmd)
 {
@@ -49,6 +24,7 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd->cmd_free = 0;
 	new_cmd->infile.fd = -1;
 	new_cmd->outfile.fd = -1;
+	new_cmd->heredoc_delim = NULL;
 	new_cmd->next = NULL;
 	if (!*cmd)
 		*cmd = new_cmd;
@@ -73,6 +49,19 @@ void	init_cmd(t_cmd **cmd, t_token *token)
 	}
 }
 
+void	add_path(t_cmd *cmd, t_prompt *prompt)
+{
+	t_cmd	*cur_cmd;
+
+	cur_cmd = cmd;
+	while (cur_cmd)
+	{
+		if (cur_cmd->args && cur_cmd->args[0])
+			search_path(cur_cmd, prompt->env);
+		cur_cmd = cur_cmd->next;
+	}
+}
+
 void	define_cmds(t_prompt *prompt, t_token *token)
 {
 	t_cmd	*cur_cmd;
@@ -92,18 +81,12 @@ void	define_cmds(t_prompt *prompt, t_token *token)
 		else if (cur->type == FILE_IN_NAME || cur->type == FILE_OUT_NAME
 			|| cur->type == FILE_APPEND_NAME || cur->type == HEREDOC_DELIM)
 		{
-			add_files_in_out(token, cur, cur_cmd, prompt);
+			add_files_in_out(cur, cur_cmd, prompt);
 			check_first_file_type(cur->type, cur_cmd);
 		}
 		else if (cur->value && *cur->value && cur->type == ARG)
 			add_argument(cur_cmd, cur->value);
 		cur = cur->next;
 	}
-	cur_cmd = prompt->cmd;
-	while (cur_cmd)
-	{
-		if (cur_cmd->args && cur_cmd->args[0])
-			search_path(cur_cmd, prompt->env);
-		cur_cmd = cur_cmd->next;
-	}
+	add_path(prompt->cmd, prompt);
 }

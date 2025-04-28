@@ -6,13 +6,13 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:28:35 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 18:06:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-void execute(t_prompt *prompt)
+void	execute(t_prompt *prompt)
 {
 	if (prompt->cmd_count == 1)
 	{

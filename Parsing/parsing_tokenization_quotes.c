@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_quotes.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/12 11:53:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/21 20:14:26 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 16:22:45 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ void	parse_spaces_quotes(char *input, t_token **token)
 		if (!len_token)
 			break ;
 		token_value = insert_word(input, i, len_token);
-		add_token(token, token_value, 0);
+		add_token(token, token_value);
 		i += len_token;
 	}
 }
@@ -131,7 +131,8 @@ int	main(int ac, char **av, char **env)
 	char *input = "< infile0 >outfile15 echo \"hello there\" \
 				how are 'you'doing? >>file1 \
 			| <infile << infile22 <infile2 <<infile42 $$ $USER USER \
-			|<infile5 <infile10 wc -l -a >outfile > outfile2 > outfile3 >>outfile17";
+			|<infile5 <infile10 wc -l -a >outfile > \
+			outfile2 > outfile3 >>outfile17";
 	//char *input = "< logs.txt cat | grep \"error\" \
 		| $USER | wc > error_nb.txt -l";
 

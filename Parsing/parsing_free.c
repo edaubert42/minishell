@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_free.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 20:41:28 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 16:30:20 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,10 +79,8 @@ void	free_cmds(t_cmd *cmd)
 		if (tmp->input_file)
 		{
 			while (tmp->input_file[i])
-			{
 				if (ft_strnstr(tmp->input_file[i++], ".heredoc_", 9))
-					unlink(tmp->input_file[i-1]);
-			}
+					unlink(tmp->input_file[i - 1]);
 		}
 		free_tab(tmp->input_file);
 		free_tab(tmp->output_file);

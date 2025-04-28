@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 12:29:03 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 18:18:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 #include "includes/minishell.h"
 
 int	g_signal = 0;
-int	g_exit = 0;
 
 void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 {

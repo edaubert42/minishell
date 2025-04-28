@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_expender_2.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 18:01:08 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 20:10:06 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 16:47:34 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,75 +31,80 @@ char	*switch_content(char *token, int start, int end, char *value)
 	return (full_token);
 }
 
-int	str_contains_quotes(char *str)
+char	*special_char_var(char *token, int i, t_prompt prompt)
+{
+	char	*new_token;
+	char	*var_value;
+
+	if (token[i + 1] == 'U')
+	{
+		var_value = ft_strdup("110886");
+		new_token = switch_content(token, i, i + 4, var_value);
+		return (new_token);
+	}
+	else if (token[i + 1] == '$')
+		var_value = ft_itoa(prompt.pid_minishell);
+	else if (token[i + 1] == '?')
+		var_value = ft_itoa(prompt.exit_code);
+	new_token = switch_content(token, i, i + 2, var_value);
+	return (new_token);
+}
+
+char	*get_var_value(char *var_name, char **env)
 {
 	int	i;
+	int	len;
 
+	if (!env || !*env || !var_name)
+		return (free(var_name), ft_strdup(""));
+	len = ft_strlen(var_name);
 	i = 0;
-	while (str && str[i])
+	while (env[i])
 	{
-		if (str[i] == '\'' || str[i] == '"')
-			return (1);
+		if (ft_strncmp(env[i], var_name, len) == 0
+			&& env[i][len] == '=')
+		{
+			free(var_name);
+			return (ft_strdup(env[i] + len + 1));
+		}
 		i++;
 	}
-	return (0);
+	free(var_name);
+	return (ft_strdup(""));
 }
 
-char	*expand_variables(char *str, t_prompt *prompt)
+int	find_var_end(char *token, int start)
 {
-	int		i;
-	int		j;
-	int		k;
-	char	*result;
-	char	*token;
-	char	*expanded;
-
-	i = 0;
-	result = ft_strdup("");
-	while (str && str[i])
-	{
-		if (str[i] == '$' && str[i + 1] && (ft_isalnum(str[i + 1])
-				|| str[i + 1] == '_' || str[i + 1] == '?' || str[i + 1] == '$'))
-		{
-			j = i;
-			while (str[j] && (ft_isalnum(str[j + 1]) || str[j + 1] == '_'
-					|| str[j + 1] == '?'))
-				j++;
-			token = ft_substr(str, i, j - i + 1);
-			k = 0;
-			expanded = replace_by_var(ft_strdup(token), &k, prompt);
-			result = ft_strjoin_free(result, expanded);
-			free(token);
-			i = j + 1;
-		}
-		else
-		{
-			result = ft_charjoin(result, str[i]);
-			i++;
-		}
-	}
-	return (result);
+	if (token[start] == '$')
+		start++;
+	if (token[start] && ((token[start] == '\''
+				|| token[start] == '"') && token[start + 1]))
+		return (start);
+	if (token[start] && ft_isdigit(token[start]))
+		return (start + 1);
+	while (token[start] && (ft_isalnum(token[start]) || token[start] == '_' ))
+		start++;
+	return (start);
 }
 
-char	*ft_remove_quotes(char *str)
+char	*replace_by_var(char *token, int *i, t_prompt *prompt)
 {
-	char	*res;
-	int		i;
-	int		j;
+	int		end;
+	char	*var_name;
+	char	*var_value;
+	char	*new_token;
 
-	i = 0;
-	j = 0;
-	if (!str)
-		return (NULL);
-	res = malloc(ft_strlen(str) + 1);
-	if (!res)
-		return (NULL);
-	while (str[i])
+	if (token[*i + 1] == '$' || token[*i + 1] == '?'
+		|| (!ft_strncmp(&token[*i + 1], "UID", 3)
+			&& !ft_isalnum(token[*i + 4])))
 	{
-		if (str[i] != '\'' && str[i] != '"')
-			res[j++] = str[i];
-		i++;
+		new_token = special_char_var(token, *i, *prompt);
+		*i = *i + 1;
+		return (new_token);
 	}
-	res[j] = '\0';
-	return (res);
+	end = find_var_end(token, *i + 1);
+	var_name = ft_substr(token, *i + 1, end - (*i + 1));
+	var_value = get_var_value(var_name, prompt->env);
+	new_token = switch_content(token, *i, end, var_value);
+	return (new_token);
 }

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/25 14:07:15 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/28 17:50:41 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,11 @@ char	*find_var(char *var, char **env);
 void	handle_var(t_token **token, t_prompt *prompt);
 char	*handle_var_heredoc(char *line, t_prompt *prompt);
 void	print_list(t_token *tokens);
-t_token	*add_token(t_token **head, char *value, int no_expand);
+t_token	*add_token(t_token **head, char *value);
 char	*ft_chardup(char c, int nb);
 void	parse_special_char(t_token **tokens);
 void	add_special_char(t_token **token, char *value, int *i);
-void	add_substr_token(t_token **tokens, char *str, int start, int end, int no_expand);
+void	add_substr_token(t_token **tokens, char *str, int start, int end);
 
 // parsing_free.c
 void 	free_tab(char **tab);
@@ -77,7 +77,7 @@ void	add_redir_in_out(t_token *cur, t_cmd *cur_cmd);
 void	add_argument(t_cmd *cmd, char *arg);
 void	init_files(t_cmd **cmd, t_token *token);
 void	ft_strreplace(char **str, char *new_value);
-int		add_files_in_out(t_token *token, t_token *cur, t_cmd *cur_cmd, t_prompt *prompt);
+int		add_files_in_out(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt);
 void	setup_signals(void);
 int		parse_input(t_prompt *prompt); // Changement ici
 void	exec_cmds(t_prompt *prompt);
@@ -100,5 +100,7 @@ int		is_not_file(int type);
 int		has_spaces(char *str);
 void	handle_signal(int sig);
 void	skip_to_next_pipe_token(t_token **token);
+int		count_pipes(t_token *token);
+char	**add_file_names(char **files, char *file);
 
 #endif

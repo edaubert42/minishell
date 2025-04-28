@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_tokenization_operators.c                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 11:03:50 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 20:16:41 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 16:47:17 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,9 @@ int	find_new_tokens(t_token *token)
 	i = 0;
 	while (token->value[i])
 	{
-		if ((token->value[i] == '<' || token->value[i] == '>' || token->value[i] == '|') && !is_inside_quotes(token->value, i))
+		if ((token->value[i] == '<' || token->value[i] == '>'
+				|| token->value[i] == '|')
+			&& !is_inside_quotes(token->value, i))
 		{
 			count++;
 			if ((token->value[i] == '<' && token->value[i + 1] == '<')
@@ -53,29 +55,27 @@ int	find_new_tokens(t_token *token)
 
 t_token	*split_tokens(t_token *token)
 {
-	t_token	*new_tokens = NULL;
-	int		i = 0;
-	int		start = 0;
-	int		no_expand_next = 0;
+	t_token	*new_tokens;
+	int		i;
+	int		start;
 
+	new_tokens = NULL;
+	i = 0;
+	start = 0;
 	while (token->value[i])
 	{
-		if ((token->value[i] == '<' || token->value[i] == '>' || token->value[i] == '|')
+		if ((token->value[i] == '<' || token->value[i] == '>'
+				|| token->value[i] == '|')
 			&& !is_inside_quotes(token->value, i))
 		{
-			add_substr_token(&new_tokens, token->value, start, i, 0);
-			if (token->value[i] == '<' && token->value[i + 1] == '<')
-				no_expand_next = 1;
-			else
-				no_expand_next = 0;
-
+			add_substr_token(&new_tokens, token->value, start, i);
 			add_special_char(&new_tokens, token->value, &i);
 			start = i;
 		}
 		else
 			i++;
 	}
-	add_substr_token(&new_tokens, token->value, start, i, no_expand_next);
+	add_substr_token(&new_tokens, token->value, start, i);
 	return (new_tokens);
 }
 

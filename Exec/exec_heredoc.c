@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/27 19:37:38 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/28 18:18:05 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,3 +53,41 @@ char	*generate_heredoc_name(t_prompt *prompt)
 	free(index_str);
 	return (filename);
 }
+
+void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
+{
+	char	*tmp_name;
+	char	*final_delim;
+	int		hd_ret;
+
+	cur_cmd->heredoc_delim = cur->value;
+	tmp_name = generate_heredoc_name(prompt);
+	final_delim = ft_strdup(cur_cmd->heredoc_delim);
+	hd_ret = create_heredoc(final_delim, tmp_name, prompt);
+	free(final_delim);
+	if (hd_ret == 0)
+	{
+		prompt->heredoc_interrupted = 0;
+		cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
+		cur_cmd->first_file_type = 1;
+	}
+	free(tmp_name);
+}
+
+// void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
+// {
+// 	char	*tmp_name;
+// 	char	*final_delim;
+// 	int		hd_ret;
+
+// 	cur_cmd->heredoc_delim = ft_strdup(cur->value);
+// 	tmp_name = generate_heredoc_name(prompt);
+// 	final_delim = NULL;
+// 	final_delim = ft_strdup(cur_cmd->heredoc_delim);
+// 	hd_ret = create_heredoc(final_delim, tmp_name, prompt);
+// 	free(final_delim);
+// 	if (hd_ret == 0)
+// 		prompt->heredoc_interrupted = 0;
+// 	ft_strreplace(&cur_cmd->heredoc_delim, cur->value);
+// 	free(tmp_name);
+// }

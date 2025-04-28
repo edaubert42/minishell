@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/20 12:40:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 14:21:30 by edaubert         ###   ########.fr       */
+/*   Created: 2025/04/28 15:36:01 by edaubert          #+#    #+#             */
+/*   Updated: 2025/04/28 16:21:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,94 +32,45 @@ int	has_spaces(char *str)
 	return (0);
 }
 
-int	double_redir(t_token *token)
+void	check_first_file_type(int type, t_cmd *cmd)
 {
-	t_token	*cur;
-
-	cur = token;
-	if ((!cur->next && !is_not_operator(cur->value))
-		|| ((cur->type == REDIR_IN && cur->next->type != FILE_IN_NAME
-				&& cur->next->type)
-			|| (cur->type == REDIR_OUT && cur->next->type != FILE_OUT_NAME
-				&& cur->next->type)
-			|| (cur->type == REDIR_APPEND && cur->next->type != FILE_APPEND_NAME
-				&& cur->next->type)
-			|| (cur->type == REDIR_HEREDOC && cur->next->type != HEREDOC_DELIM
-				&& cur->next->type)
-			|| (cur->type == PIPE && cur->next->type == PIPE
-				&& cur->next->type)))
-		return (1);
-	return (0);
-}
-
-int	not_required_char(char c)
-{
-	if (c == '\\' || c == ';' || c == '&' || c == '(' || c == ')'
-		|| c == '{' || c == '}' || c == '!' || c == ':')
-		return (1);
-	return (0);
-}
-
-int	check_required_char(t_prompt *prompt)
-{
-	char	special_char;
-	int		i;
-
-	i = -1;
-	while (prompt->input[++i])
+	if (!cmd->first_file_type)
 	{
-		if (!is_inside_quotes(prompt->input, i)
-			&& not_required_char(prompt->input[i]))
-		{
-			special_char = prompt->input[i];
-			ft_putstr_fd("minishell: syntax error: `", STDERR_FILENO);
-			ft_putchar_fd(special_char, STDERR_FILENO);
-			ft_putstr_fd("'\n", STDERR_FILENO);
-			add_history(prompt->input);
-			prompt->exit_code = 2;
-			return (-1);
-		}
+		if (type == FILE_IN_NAME)
+			cmd->first_file_type = 1;
+		else if (type == FILE_OUT_NAME || type == FILE_APPEND_NAME)
+			cmd->first_file_type = 2;
 	}
-	return (0);
 }
 
-void	print_syntax_error(char *value, t_prompt *prompt)
+int	count_pipes(t_token *token)
 {
-	ft_putstr_fd("minishell: syntax error near `", STDERR_FILENO);
-	ft_putstr_fd(value, STDERR_FILENO);
-	ft_putstr_fd("'\n", STDERR_FILENO);
-	prompt->exit_code = 2;
+	int	count;
+
+	count = 0;
+	while (token)
+	{
+		if (token->type == PIPE)
+			count++;
+		token = token->next;
+	}
+	return (count);
 }
 
-int	parse_error(t_token *tokens, t_prompt *prompt)
+int	is_not_file(int type)
 {
-	t_token	*cur;
-
-	cur = tokens;
-	if (cur && cur->value && ((!cur->next && !is_not_operator(cur->value))
-			|| (cur->next && cur->type == REDIR_IN
-				&& cur->next->type == REDIR_OUT)))
-	{
-		ft_putstr_fd("minishell: syntax error near `newline'\n", STDERR_FILENO);
-		return (prompt->exit_code = 2, -1);
-	}
-	if (cur && cur->type == PIPE)
-		return (print_syntax_error(cur->value, prompt), -1);
-	while (cur)
-	{
-		if (cur->value && double_redir(cur))
-		{
-			if (cur->next)
-				print_syntax_error(cur->next->value, prompt);
-			else
-				print_syntax_error(cur->value, prompt);
-			return (-1);
-		}
-		cur = cur->next;
-	}
-	return (0);
+	if (type == FILE_IN_NAME)
+		return (0);
+	if (type == FILE_OUT_NAME)
+		return (0);
+	if (type == FILE_APPEND_NAME)
+		return (0);
+	if (type == HEREDOC_DELIM)
+		return (0);
+	return (1);
 }
 
+/*
 void	print_list(t_token *tokens)
 {
 	int	i;
@@ -141,7 +92,8 @@ void	print_list(t_token *tokens)
 	i = 0;
 	while (tokens)
 	{
-		printf("[%d %s]	: %s\n", i++, token_type_str[tokens->type], tokens->value);
+		printf("[%d %s]	: %s\n", i++, \
+		token_type_str[tokens->type], tokens->value);
 		tokens = tokens->next;
 	}
 	printf("\n");
@@ -189,3 +141,4 @@ void	print_cmd(t_cmd *cmd)
 		cur = cur->next;
 	}
 }
+*/
