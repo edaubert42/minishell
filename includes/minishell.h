@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 17:07:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:03:57 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,5 +87,11 @@ typedef struct s_prompt
 	int				heredoc_index;
 
 }	t_prompt;
+
+void	interactive_signal_handler(int sig);
+void	execution_signal_handler(int sig);
+void	setup_interactive_signals(void);
+void	setup_execution_signals(void);
+void	sigint_heredoc_handler(int sig);
 
 #endif
