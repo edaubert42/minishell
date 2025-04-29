@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_files.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 19:39:51 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/27 19:40:21 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/29 14:52:25 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

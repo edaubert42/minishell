@@ -3,21 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:28:02 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:18:54 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-static int	is_explicit_path(const char *name);
-static void	setup_redirections(t_cmd *cmd);
-static int	check_explicit_path(const char *path, const char *name, t_prompt *prompt);
-static int	check_directory_in_path(const char *path, const char *name, t_prompt *prompt);
-
-static int	is_explicit_path(const char *name)
+int	is_explicit_path(const char *name)
 {
 	return (name && ft_strchr(name, '/') != NULL);
 }
@@ -35,7 +30,7 @@ void	handle_exec_error(const char *cmd_name)
 	_exit(EXIT_FAILURE);
 }
 
-static void	setup_redirections(t_cmd *cmd)
+void	setup_redirections(t_cmd *cmd)
 {
 	int	fd;
 	int	flags;
@@ -58,7 +53,7 @@ static void	setup_redirections(t_cmd *cmd)
 	}
 }
 
-static int	check_explicit_path(const char *path, const char *name, t_prompt *prompt)
+int	check_explicit_path(const char *path, const char *name, t_prompt *prompt)
 {
 	struct stat	st;
 
@@ -83,7 +78,7 @@ static int	check_explicit_path(const char *path, const char *name, t_prompt *pro
 	return (0);
 }
 
-static int	check_directory_in_path(const char *path, const char *name, t_prompt *prompt)
+ int	check_directory_in_path(const char *path, const char *name, t_prompt *prompt)
 {
 	struct stat	st;
 
@@ -93,52 +88,4 @@ static int	check_directory_in_path(const char *path, const char *name, t_prompt 
 		return (1);
 	}
 	return (0);
-}
-
-void	exec_external(t_cmd *cmd, t_prompt *prompt)
-{
-	char	*name;
-	char	*path;
-	pid_t	pid;
-	int		status;
-
-	if (!cmd->args || !(name = cmd->args[0]) || name[0] == '\0')
-	{
-		prompt->exit_code = 0;
-		return ;
-	}
-	if (is_explicit_path(name))
-		path = name;
-	else if (cmd->final_path)
-		path = cmd->final_path;
-	else
-	{
-		report_cmd_not_found(name, prompt);
-		return ;
-	}
-	if (is_explicit_path(name))
-	{
-		if (check_explicit_path(path, name, prompt))
-			return ;
-	}
-	else
-	{
-		if (check_directory_in_path(path, name, prompt))
-			return ;
-	}
-	if_not_int((pid = fork()) != -1, "fork", prompt);
-	if (pid == 0)
-	{
-		setup_redirections(cmd);
-		execve(path, cmd->args, prompt->env);
-		handle_exec_error(name);
-	}
-	else
-	{
-		waitpid(pid, &status, 0);
-		if (WIFEXITED(status))
-			prompt->exit_code = WEXITSTATUS(status);
-		else if (WIFSIGNALED(status))
-			prompt->exit_code = 128 + WTERMSIG(status);
-	}
 }

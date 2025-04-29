@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:10:23 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:28:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 14:25:25 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+static char	*resolve_exec_path(t_cmd *cmd, char **env);
 
 void	get_path_from_env(t_cmd *cmd, char **env)
 {
@@ -29,35 +31,41 @@ void	get_path_from_env(t_cmd *cmd, char **env)
 	cmd->path_info.raw = NULL;
 }
 
-void	search_path(t_cmd *cmd, char **env)
+static char	*resolve_exec_path(t_cmd *cmd, char **env)
 {
-	int	i;
+	int		i;
+	char	**paths;
 
-	i = 0;
 	if (access(cmd->args[0], X_OK) == 0)
-	{
-		cmd->final_path = ft_strdup(cmd->args[0]);
-		if_not(cmd->final_path, cmd, "Error: malloc final_path failed\n");
-		return ;
-	}
+		return (ft_strdup(cmd->args[0]));
 	get_path_from_env(cmd, env);
 	if (!cmd->path_info.raw)
-		return ;
-	cmd->path_info.paths = ft_split(cmd->path_info.raw, ':');
-	while (cmd->path_info.paths[i])
+		return (NULL);
+	paths = ft_split(cmd->path_info.raw, ':');
+	i = 0;
+	while (paths[i])
 	{
-		concat_full_path(cmd, cmd->path_info.paths[i], cmd->args[0]);
+		concat_full_path(cmd, paths[i], cmd->args[0]);
 		if (access(cmd->path_info.full, X_OK) == 0)
 		{
-			cmd->final_path = cmd->path_info.full;
-			break ;
+			free_tab(paths);
+			return (cmd->path_info.full);
 		}
 		free(cmd->path_info.full);
 		cmd->path_info.full = NULL;
 		i++;
 	}
-	free_tab(cmd->path_info.paths);
-	cmd->path_info.paths = NULL;
+	free_tab(paths);
+	return (NULL);
+}
+
+void	search_path(t_cmd *cmd, char **env)
+{
+	char	*found;
+
+	found = resolve_exec_path(cmd, env);
+	if (found)
+		cmd->final_path = found;
 }
 
 void	concat_full_path(t_cmd *cmd, char *dir, char *arg)
