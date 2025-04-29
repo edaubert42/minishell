@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 16:30:20 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 11:59:49 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,12 +75,12 @@ void	free_cmds(t_cmd *cmd)
 	{
 		tmp = cmd;
 		cmd = cmd->next;
-		i = 0;
+		i = -1;
 		if (tmp->input_file)
 		{
-			while (tmp->input_file[i])
-				if (ft_strnstr(tmp->input_file[i++], ".heredoc_", 9))
-					unlink(tmp->input_file[i - 1]);
+			while (tmp->input_file[++i])
+				if (ft_strnstr(tmp->input_file[i], ".heredoc_", 9))
+					unlink(tmp->input_file[i]);
 		}
 		free_tab(tmp->input_file);
 		free_tab(tmp->output_file);

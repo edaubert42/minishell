@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/25 16:59:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 17:07:45 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 # define MINISHELL_H
 
 # define _POSIX_C_SOURCE 200809L
-
-extern int	g_signal;
 
 // Libs
 # include <stdio.h>
@@ -31,6 +29,7 @@ extern int	g_signal;
 # include <fcntl.h>
 # include <limits.h>
 # include <errno.h>
+# include <dirent.h>
 # include "parsing.h"
 # include "exec.h"
 # include "builtin.h"
@@ -38,29 +37,30 @@ extern int	g_signal;
 // Libft
 # include "../libft/libft.h"
 
-typedef struct stat t_stat;
+extern int			g_signal;
+typedef struct stat	t_stat;
 
 typedef struct s_path
 {
-	char			*raw;		// valeur brute de PATH
-	char			**paths;	// tableau des répertoires de PATH
-	char			*full;		// chemin complet vers la commande
+	char			*raw;
+	char			**paths;
+	char			*full;
 }	t_path;
 
 typedef struct s_file
 {
-	char			*name; // nom du fichier
-	int				fd; // file descriptor
+	char			*name;
+	int				fd;
 }	t_file;
 
 typedef struct s_cmd
 {
-	char			**args;			// arguments découpés
-	char			*final_path;	// chemin absolu de la commande
-	t_file			infile;			// fichier d'entrée
-	t_file			outfile;		// fichier de sortie
-	t_path			path_info;		// infos liées au PATH
-	int				cmd_free;		// flag de libération
+	char			**args;
+	char			*final_path;
+	t_file			infile;
+	t_file			outfile;
+	t_path			path_info;
+	int				cmd_free;
 	int				arg_count;
 	char			**input_file;
 	char			**output_file;
@@ -68,17 +68,17 @@ typedef struct s_cmd
 	int				append_mode;
 	char			*heredoc_delim;
 	int				file_error;
-	t_stat     		st;				// Résultat de stat() sur args[0]
+	t_stat			st;
 	struct s_cmd	*next;
 }	t_cmd;
 
 typedef struct s_prompt
 {
-	t_cmd			*cmd;     // Tableau de commandes **
-	int				**pipes;    // Tableau de pipes
-	int				cmd_count;  // Nombre total de commandes
-	pid_t			*pids;      // Tableau des PIDs des enfants
-	pid_t			pid_minishell; // parent
+	t_cmd			*cmd;
+	int				**pipes;
+	int				cmd_count;
+	pid_t			*pids;
+	pid_t			pid_minishell;
 	char			*input;
 	char			**env;
 	int				running;

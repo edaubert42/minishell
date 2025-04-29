@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 12:31:28 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 16:26:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 // dans sa_flags on met 0 pour avoir le comportement par defaut
 // pour SIGQUIT on change le gestionnaire (SIG_IGN => ignore signal)
 
-void	handle_signal(int sig)
+void	interactive_signal_handler(int sig)
 {
 	g_signal = sig;
 	if (g_signal)
@@ -34,12 +34,19 @@ void	handle_signal(int sig)
 	}
 }
 
-void	setup_signals(void)
+void	execution_signal_handler(int sig)
+{
+	g_signal = sig;
+	if (sig == SIGINT)
+		ft_putstr_fd("\n", STDOUT_FILENO);
+}
+
+void	setup_interactive_signals(void)
 {
 	struct sigaction	sa;
 
 	g_signal = 0;
-	sa.sa_handler = handle_signal;
+	sa.sa_handler = interactive_signal_handler;
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = 0;
 	sigaction(SIGINT, &sa, NULL);
@@ -47,9 +54,24 @@ void	setup_signals(void)
 	sigaction(SIGQUIT, &sa, NULL);
 }
 
+void	setup_execution_signals(void)
+{
+	struct sigaction	sa;
+
+	g_signal = 0;
+	sa.sa_handler = execution_signal_handler;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
+	sa.sa_handler = SIG_DFL;
+	sigaction(SIGQUIT, &sa, NULL);
+}
+
 void	sigint_heredoc_handler(int sig)
 {
 	(void)sig;
-	write(1, "\n", 1);
-	exit(130); // convention Bash : 130 = Ctrl+C
+	g_signal = SIGINT;
+	delete_here_doc();
+	ft_putstr_fd("\n", STDOUT_FILENO);
+	rl_done = 1;
 }

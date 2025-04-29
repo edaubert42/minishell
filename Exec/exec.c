@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 18:06:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 16:26:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 void	execute(t_prompt *prompt)
 {
+	setup_execution_signals();
 	if (prompt->cmd_count == 1)
 	{
 		if (is_builtin(prompt->cmd) && !prompt->cmd->file_error)
@@ -31,4 +32,5 @@ void	execute(t_prompt *prompt)
 		prompt->exit_code = pipe_cmds(prompt);
 		free_pipes(prompt->pipes, prompt->cmd_count - 1);
 	}
+	setup_interactive_signals();
 }

@@ -6,10 +6,9 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 18:18:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 16:34:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 // if (!input) => qd readline recoit un ctrl + D, il renvoie NULL
 // if (*input) => pour sauvegarder l'historique, il faut utiliser add_history
@@ -31,20 +30,36 @@ void	init_prompt(t_prompt *prompt, int ac, char **av, char **env)
 		ft_putstr_fd("There is no environment !\n", STDERR_FILENO);
 		exit(1);
 	}
-	// prompt = ft_calloc(1, sizeof(t_prompt));
 	prompt->env = dup_env(env);
 	prompt->pid_minishell = getpid();
 	prompt->running = 1;
 	prompt->cmd = NULL;
 	prompt->pipes = NULL;
 	prompt->cmd_count = 0;
-	prompt->pid_minishell = 0;
 	prompt->pids = 0;
 	prompt->input = NULL;
 	prompt->exit_code = 0;
 	prompt->heredoc_index = 0;
 	prompt->heredoc_interrupted = 0;
-	setup_signals();
+	setup_interactive_signals();
+}
+
+int	check_prompt_input(t_prompt *prompt)
+{
+	if (!prompt->input)
+	{	
+		free_all(prompt, NULL);
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
+		exit(0);
+	}
+	if (!*prompt->input || check_unclosed_quotes(prompt) == -1
+		|| check_required_char(prompt) == -1)
+	{	
+		free(prompt->input);
+		prompt->input = NULL;
+		return (1);
+	}
+	return (0);
 }
 
 int	main(int ac, char **av, char **env)
@@ -54,43 +69,20 @@ int	main(int ac, char **av, char **env)
 	init_prompt(&prompt, ac, av, env);
 	while (prompt.running)
 	{
+		if (prompt.input)
+			try_free(prompt.input);
 		prompt.input = readline("minishell> ");
 		if (g_signal == SIGINT)
-		{
 			prompt.exit_code = 128 + SIGINT;
-			g_signal = 0;
-		}
-		if (!prompt.input)
-		{	
-			free_all(&prompt, NULL);
-			exit (1);
-		}
-		if (!*prompt.input || check_unclosed_quotes(&prompt) == -1
-			|| check_required_char(&prompt) == -1)
-		{	
-			free(prompt.input);
-			prompt.input = NULL;
+		if (check_prompt_input(&prompt))
 			continue ;
-		}
 		if (*prompt.input)
 			add_history(prompt.input);
 		if (parse_input(&prompt))
 			continue ;
-		// print_cmd(prompt.cmd);
-		if (prompt.heredoc_interrupted == 1)
-		{
-			// free_tokens(token);
-			continue ;
-		}
 		execute(&prompt);
-		// printf("[**INPUT**]%s[**STOP**]\n", prompt.input);
 		if (ft_strncmp(prompt.input, "exit", 5) == 0)
 			prompt.running = 0;
-		if (prompt.input)
-		{	
-			free(prompt.input);
-			prompt.input = NULL;
-		}
 	}
 	rl_clear_history();
 	free_all(&prompt, NULL);

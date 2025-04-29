@@ -6,7 +6,7 @@
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/04/23 17:00:39 by edaubert         ###   ########.fr        #
+#    Updated: 2025/04/29 17:00:55 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,40 @@ NAME	= minishell
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline -lcurses
-SRCS	= $(wildcard *.c) $(wildcard Builtins/*.c) $(wildcard Exec/*.c) $(wildcard Parsing/*.c)
+SRCS	= 	main.c handle_signal.c \
+			Parsing/parsing_all.c \
+			Parsing/parsing_cmd_args.c \
+			Parsing/parsing_check.c \
+			Parsing/parsing_cmd_in_out_files.c \
+			Parsing/parsing_cmd_init.c \
+			Parsing/parsing_expender.c \
+			Parsing/parsing_expender_2.c \
+			Parsing/parsing_free.c \
+			Parsing/parsing_free_2.c \
+			Parsing/parsing_tokenization_args.c \
+			Parsing/parsing_tokenization_quotes.c \
+			Parsing/parsing_tokenization_operators.c \
+			Parsing/parsing_tokenization_operators_2.c \
+			Parsing/parsing_utils.c \
+			Parsing/parsing_utils_2.c \
+			Builtins/builtin.c \
+			Builtins/builtin_cd.c \
+			Builtins/builtin_echo.c \
+			Builtins/builtin_env.c \
+			Builtins/builtin_exit.c \
+			Builtins/builtin_export.c \
+			Builtins/builtin_pwd.c \
+			Builtins/builtin_unset.c \
+			Exec/exec.c \
+			Exec/exec_cmd.c \
+			Exec/exec_external.c \
+			Exec/exec_files.c \
+			Exec/exec_heredoc.c \
+			Exec/exec_open_files.c \
+			Exec/exec_path.c \
+			Exec/exec_pipe.c \
+			Exec/exec_utils.c
+
 OBJS	= $(SRCS:.c=.o)
 
 INCLUDES = -I. -Iincludes -Ilibft

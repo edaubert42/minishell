@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 16:23:15 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 16:27:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,15 +130,17 @@ int	parse_input(t_prompt *prompt)
 	handle_var(&token, prompt);
 	remove_quotes_token(&token);
 	if (parse_error(token, prompt) == -1)
-	{
-		free_tokens(token);
-		return (1);
-	}
+		return (free_tokens(token), 1);
 	define_cmds(prompt, token);
 	count_cmds(prompt);
 	count_args(prompt);
 	define_infile_outfile(prompt);
 	open_files(prompt, token);
 	free_tokens(token);
+	if (prompt->heredoc_interrupted)
+	{
+		prompt->heredoc_interrupted = 0;
+		return (rl_on_new_line(), rl_replace_line("", 0), 1);
+	}
 	return (0);
 }

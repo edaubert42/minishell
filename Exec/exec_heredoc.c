@@ -6,26 +6,39 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/28 18:18:05 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:59:45 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	setup_heredoc_signals(void)
+{
+	struct sigaction	sa;
+
+	g_signal = 0;
+	sa.sa_handler = sigint_heredoc_handler;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
+	sa.sa_handler = SIG_IGN;
+	sigaction(SIGQUIT, &sa, NULL);
+}
 
 int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 {
 	char	*line;
 	int		fd;
 
-	signal(SIGINT, handle_signal);
+	setup_heredoc_signals();
 	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (1);
 	while (1)
 	{
-		line = readline("heredoc> ");
-		if (!line)
-			break ;
+		line = readline("> ");
+		if (!line || g_signal == SIGINT)
+			return (setup_interactive_signals(), try_free(line), close(fd), 1);
 		if (ft_strcmp(line, delimiter) == 0)
 		{
 			free(line);
@@ -34,13 +47,9 @@ int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 		line = handle_var_heredoc(line, prompt);
 		ft_putendl_fd(line, fd);
 		free(line);
-		if (g_signal == SIGINT)
-			prompt->heredoc_interrupted = 0;
 	}
-	if (close(fd) == -1)
-		perror("Error: close heredoc");
-	signal(SIGINT, SIG_IGN);
-	return (0);
+	setup_interactive_signals();
+	return (close(fd), 0);
 }
 
 char	*generate_heredoc_name(t_prompt *prompt)
@@ -67,9 +76,14 @@ void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	free(final_delim);
 	if (hd_ret == 0)
 	{
-		prompt->heredoc_interrupted = 0;
 		cur_cmd->input_file = add_file_names(cur_cmd->input_file, tmp_name);
 		cur_cmd->first_file_type = 1;
+	}
+	else
+	{	
+		prompt->heredoc_interrupted = 1;
+		prompt->exit_code = 130;
+		g_signal = 0;
 	}
 	free(tmp_name);
 }

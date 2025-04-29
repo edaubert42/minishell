@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin_free.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/21 13:08:14 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/21 13:09:55 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/29 17:02:10 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
