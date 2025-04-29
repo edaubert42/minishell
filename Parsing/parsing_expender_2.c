@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 18:01:08 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 16:47:34 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 11:42:36 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 	char	*new_token;
 	char	*var_value;
 
+	var_value = NULL;
 	if (token[i + 1] == 'U')
 	{
 		var_value = ft_strdup("110886");
