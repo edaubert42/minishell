@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 12:27:46 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:53:21 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		k = 0;
 		while (cmd->args[k])
 			k++;
-		//fflush(stdout);
 	}
 	if (is_builtin(cmd) && !cmd->file_error)
 	{
@@ -69,72 +68,13 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 	exit_error(cmd, "Error: execve failed\n");
 }
 
-int	pipe_cmds(t_prompt *prompt)
-{
-	t_cmd	*current;
-	int		**pipes;
-	int		i;
-	pid_t	pid;
-	int		in_fd;
-	int		out_fd;
-
-	current = prompt->cmd;
-	pipes = prompt->pipes;
-	i = 0;
-	while (current)
-	{
-		if (i == 0)
-			in_fd = STDIN_FILENO;
-		else
-			in_fd = pipes[i - 1][0];
-		if (i == prompt->cmd_count - 1)
-			out_fd = STDOUT_FILENO;
-		else
-			out_fd = pipes[i][1];
-		pid = fork();
-		if (pid < 0)
-			exit_error(NULL, "Error: fork failed\n");
-		if (pid == 0)
-		{
-			if (current->infile.name && !current->file_error)
-			{
-				open_infile(&current->infile);
-				in_fd = current->infile.fd;
-			}
-			if (current->outfile.name && !current->file_error)
-			{
-				open_outfile(&current->outfile, current->append_mode);
-				out_fd = current->outfile.fd;
-			}
-			if (i < prompt->cmd_count - 1)
-				child_exec(current, prompt, in_fd, out_fd, pipes[i]);
-			else
-				child_exec(current, prompt, in_fd, out_fd, NULL);
-		}
-		if (in_fd != STDIN_FILENO)
-		{
-			if (close(in_fd) == -1)
-				exit_error(NULL, "Error: close in_fd failed\n");
-		}
-		if (out_fd != STDOUT_FILENO)
-		{
-			if (close(out_fd) == -1)
-				exit_error(NULL, "Error: close out_fd failed\n");
-		}
-		current = current->next;
-		i++;
-	}
-	close_pipes(pipes, prompt->cmd_count - 1);
-	return (clean_wait(prompt->cmd, prompt->cmd_count));
-}
-
 int	clean_wait(t_cmd *head, int count)
 {
 	t_cmd	*cur;
 	int		i;
 	int		status;
 	int		last_status;
-
+	
 	cur = head;
 	i = 0;
 	last_status = 0;

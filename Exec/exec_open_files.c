@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 12:28:16 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 14:51:49 by jbensimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,17 +32,6 @@ int	check_file_name(t_token *tokens, t_prompt *prompt)
 	return (0);
 }
 
-void	file_error(char *file, t_prompt *prompt)
-{
-	if (access(file, F_OK) == -1)
-		ft_putstr_fd("minishell: no such file or directory: ", STDERR_FILENO);
-	else
-		ft_putstr_fd("minishell: permission denied: ", STDERR_FILENO);
-	ft_putstr_fd(file, STDERR_FILENO);
-	ft_putchar_fd('\n', STDERR_FILENO);
-	prompt->exit_code = 1;
-}
-
 int	open_right_mode(char *file, int append_mode)
 {
 	int	append_flags;
@@ -58,8 +47,8 @@ int	open_right_mode(char *file, int append_mode)
 
 int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 {
-	int		i;
-	int		fd;
+	int	i;
+	int	fd;
 
 	i = 0;
 	while (cmd->output_file && ft_strcmp(cmd->output_file[i], file))
