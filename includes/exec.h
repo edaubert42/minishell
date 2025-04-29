@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 17:11:49 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:28:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,15 @@ int		pipe_cmds(t_prompt *prompt);
 int		clean_wait(t_cmd *head, int count);
 int		cmd_len(t_prompt *prompt);
 
-// exec_extenal.c
+// exec_external.c
 void	handle_exec_error(const char *cmd_name);
 void	exec_external(t_cmd *cmd, t_prompt *prompt);
+int		is_explicit_path(const char *name);
+void	setup_redirections(t_cmd *cmd);
+int		check_explicit_path(const char *path, \
+		const char *name, t_prompt *prompt);
+int		check_directory_in_path(const char *path, \
+		const char *name, t_prompt *prompt);
 
 // exec_files.c
 void	open_infile(t_file *f);
@@ -47,6 +53,7 @@ void	concat_full_path(t_cmd *cmd, char *dir, char *arg);
 void	close_pipes(int **pipes, int count);
 void	free_pipes(int **pipes, int count);
 int		**create_pipes(int count);
+int		pipe_cmds(t_prompt *prompt);
 
 // exec_utils.c
 void	if_not(void *ptr, t_cmd *cmd, char *msg);

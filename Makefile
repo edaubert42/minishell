@@ -6,7 +6,7 @@
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/04/29 17:00:55 by edaubert         ###   ########.fr        #
+#    Updated: 2025/04/29 18:40:59 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,12 +42,15 @@ SRCS	= 	main.c handle_signal.c \
 			Exec/exec.c \
 			Exec/exec_cmd.c \
 			Exec/exec_external.c \
+			Exec/exec_external_2.c \
 			Exec/exec_files.c \
 			Exec/exec_heredoc.c \
 			Exec/exec_open_files.c \
 			Exec/exec_path.c \
+			Exec/exec_pipe_cmds.c \
 			Exec/exec_pipe.c \
-			Exec/exec_utils.c
+			Exec/exec_utils.c \
+			Exec/exec_utils_2.c
 
 OBJS	= $(SRCS:.c=.o)
 

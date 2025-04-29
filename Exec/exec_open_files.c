@@ -3,37 +3,44 @@
 /*                                                        :::      ::::::::   */
 /*   exec_open_files.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/04/29 18:05:43 by edaubert         ###   ########.fr       */
-=======
-/*   Updated: 2025/04/29 14:51:49 by jbensimo         ###   ########.fr       */
->>>>>>> Sarah
+/*   Updated: 2025/04/29 18:27:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-int	check_file_name(t_token *tokens, t_prompt *prompt)
-{
-	t_token	*cur;
+// int	check_file_name(t_token *tokens, t_prompt *prompt)
+// {
+// 	t_token	*cur;
 
-	cur = tokens;
-	while (cur)
-	{
-		if (!is_not_file(cur->type) && cur->value[0] == '$')
-		{
-			ft_putstr_fd("minishell: ", STDERR_FILENO);
-			ft_putstr_fd(cur->value, STDERR_FILENO);
-			ft_putstr_fd(": ambiguous redirect\n", STDERR_FILENO);
-			prompt->exit_code = 1;
-			return (-1);
-		}
-		cur = cur->next;
-	}
-	return (0);
+// 	cur = tokens;
+// 	while (cur)
+// 	{
+// 		if (!is_not_file(cur->type) && cur->value[0] == '$')
+// 		{
+// 			ft_putstr_fd("minishell: ", STDERR_FILENO);
+// 			ft_putstr_fd(cur->value, STDERR_FILENO);
+// 			ft_putstr_fd(": ambiguous redirect\n", STDERR_FILENO);
+// 			prompt->exit_code = 1;
+// 			return (-1);
+// 		}
+// 		cur = cur->next;
+// 	}
+// 	return (0);
+// }
+
+void	file_error(char *file, t_prompt *prompt)
+{
+	if (access(file, F_OK) == -1)
+		ft_putstr_fd("minishell: no such file or directory: ", STDERR_FILENO);
+	else
+		ft_putstr_fd("minishell: permission denied: ", STDERR_FILENO);
+	ft_putstr_fd(file, STDERR_FILENO);
+	ft_putchar_fd('\n', STDERR_FILENO);
+	prompt->exit_code = 1;
 }
 
 int	open_right_mode(char *file, int append_mode)

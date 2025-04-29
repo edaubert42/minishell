@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external_2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 15:13:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 15:42:26 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:37:51 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,10 @@ int	prepare_path(t_cmd *cmd, t_prompt *prompt, char **out_path)
 {
 	char	*name;
 
-	if (!cmd->args || !(name = cmd->args[0]) || name[0] == '\0')
+	name = NULL;
+	if (cmd->args && cmd->args[0])
+		name = cmd->args[0];
+	if (!cmd->args || !name || name[0] == '\0')
 	{
 		prompt->exit_code = 0;
 		return (1);

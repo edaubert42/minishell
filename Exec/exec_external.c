@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_external.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 19:19:19 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 18:18:54 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:25:59 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,8 @@ int	check_explicit_path(const char *path, const char *name, t_prompt *prompt)
 	return (0);
 }
 
- int	check_directory_in_path(const char *path, const char *name, t_prompt *prompt)
+int	check_directory_in_path(const char *path, \
+			const char *name, t_prompt *prompt)
 {
 	struct stat	st;
 
