@@ -6,11 +6,19 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 15:20:41 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 15:59:40 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 19:59:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	ft_swap(char *tmp, char **to_print, int *i)
+{
+	tmp = to_print[*i];
+	to_print[*i] = to_print[*i + 1];
+	to_print[*i + 1] = tmp;
+	*i = 0;
+}
 
 void	add_special_char(t_token **token, char *value, int *i)
 {

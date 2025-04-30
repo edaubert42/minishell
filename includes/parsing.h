@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/30 18:22:56 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 20:00:20 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,7 @@ void	add_substr_token(t_token **tokens, char *str, int start, int end);
 void	token_type_operator(t_token *tokens);
 int		check_unclosed_quotes(t_prompt *prompt);
 t_token	*add_token(t_token **head, char *value);
+void	ft_swap(char *tmp, char **to_print, int *i);
 
 // parsing_utils
 char	*ft_chardup(char c, int nb);
@@ -128,7 +129,7 @@ int		open_right_mode(char *file, int append_mode);
 int		try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt);
 int		try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt);
 void	open_files(t_prompt *prompt, t_token *token);
-void	print_list(t_token *tokens);
-void	print_cmd(t_cmd *cmd);
+// void	print_list(t_token *tokens);
+// void	print_cmd(t_cmd *cmd);
 
 #endif

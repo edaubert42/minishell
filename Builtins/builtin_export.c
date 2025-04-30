@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/30 14:51:53 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 20:08:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,23 @@ void	print_sorted_tab(char **env)
 	char	**to_print;
 	int		pos;
 
+	tmp = NULL;
 	to_print = dup_env(env);
 	i = -1;
 	while (to_print[++i] && to_print[i + 1])
 	{
 		if (ft_strncmp(to_print[i], to_print[i + 1], 4096) > 0)
-		{
-			tmp = to_print[i];
-			to_print[i] = to_print[i + 1];
-			to_print[i + 1] = tmp;
-			i = 0;
-		}
+			ft_swap(tmp, to_print, &i);
 	}
 	i = -1;
 	while (to_print[++i])
 	{
 		pos = find_pos_equal(to_print[i]);
-		printf("export %.*s=\"%s\"\n", pos, to_print[i], to_print[i] + pos + 1);
+		if (pos != ft_strlen(to_print[i]))
+			printf("export %.*s=\"%s\"\n", pos,
+				to_print[i], to_print[i] + pos + 1);
+		else
+			printf("export %s\n", to_print[i]);
 	}
 	free_tab(to_print);
 }
@@ -97,21 +97,20 @@ int	builtin_export(t_cmd *cmd, char ***env, t_prompt *prompt)
 	int	i;
 	int	error;
 
+	error = 0;
 	if (!cmd->args[1])
-	{
-		print_sorted_tab(*env);
-		return (cmd->exit_code = 0);
-	}
+		return (print_sorted_tab(*env), cmd->exit_code = 0);
 	i = 0;
-	while (cmd->args[++i])
+	while (cmd->args[++i] && prompt->cmd_count == 1)
 	{
-		if (!var_is_valid(cmd->args[i]))
+		if (cmd->args[i] && !var_is_valid(cmd->args[i]))
 		{
 			error_invalid_var(cmd->args[i], "export", prompt);
 			error = 1;
 			continue ;
 		}
-		if (cmd->args[i] && var_is_here(cmd->args[i], *env) == 1)
+		if (cmd->args[i] && ft_strchr(cmd->args[i], '=')
+			&& var_is_here(cmd->args[i], *env) == 1)
 			replace_var(cmd->args[i], *env);
 		else if (cmd->args[i])
 			add_var(cmd->args[i], env);
