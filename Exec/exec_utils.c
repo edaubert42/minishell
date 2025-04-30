@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/27 19:42:35 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/30 15:42:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@ void	if_not(void *ptr, t_cmd *cmd, char *msg)
 		exit_error(cmd, msg);
 }
 
-void	if_not_int(int status, const char *what, t_prompt *prompt)
+void	if_not_int(int status, const char *what, t_prompt *prompt, t_cmd *cmd)
 {
 	if (status < 0)
 	{
-		report_error(what, prompt);
+		report_error(what, prompt, cmd);
 		exit(EXIT_FAILURE);
 	}
 }
@@ -40,7 +40,7 @@ void	exit_error(t_cmd *cmd, char *msg)
 	exit(EXIT_FAILURE);
 }
 
-int	report_error(const char *what, t_prompt *prompt)
+int	report_error(const char *what, t_prompt *prompt, t_cmd *cmd)
 {
 	int	err;
 
@@ -52,20 +52,20 @@ int	report_error(const char *what, t_prompt *prompt)
 	if (prompt)
 	{
 		if (err == EACCES)
-			prompt->exit_code = 126;
+			cmd->exit_code = 126;
 		else if (err == ENOENT)
-			prompt->exit_code = 127;
+			cmd->exit_code = 127;
 		else
-			prompt->exit_code = err;
+			cmd->exit_code = err;
 	}
 	return (-1);
 }
 
-void	report_cmd_not_found(const char *cmd, t_prompt *prompt)
+void	report_cmd_not_found(const char *cmd, t_prompt *prompt, t_cmd *cur_cmd)
 {
 	ft_putstr_fd("minishell: ", STDERR_FILENO);
 	ft_putstr_fd((char *)cmd, STDERR_FILENO);
 	ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	if (prompt)
-		prompt->exit_code = 127;
+		cur_cmd->exit_code = 127;
 }

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 12:44:33 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:18:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 	if (cmd->args[2])
 	{
 		ft_putstr_fd("minishell: exit: too many arguments\n", STDERR_FILENO);
-		prompt->exit_code = 1;
+		cmd->exit_code = 1;
 		return (1);
 	}
 	exit_code = ft_atoi(cmd->args[1]);

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 15:13:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 18:37:51 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 16:09:40 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	prepare_path(t_cmd *cmd, t_prompt *prompt, char **out_path)
 		name = cmd->args[0];
 	if (!cmd->args || !name || name[0] == '\0')
 	{
-		prompt->exit_code = 0;
+		prompt->cmd->exit_code = 0;
 		return (1);
 	}
 	if (is_explicit_path(name))
@@ -30,7 +30,7 @@ int	prepare_path(t_cmd *cmd, t_prompt *prompt, char **out_path)
 		*out_path = cmd->final_path;
 	else
 	{
-		report_cmd_not_found(name, prompt);
+		report_cmd_not_found(name, prompt, cmd);
 		return (1);
 	}
 	return (0);
@@ -40,12 +40,12 @@ int	validate_access(char *path, t_cmd *cmd, t_prompt *prompt)
 {
 	if (is_explicit_path(path))
 	{
-		if (check_explicit_path(path, cmd->args[0], prompt))
+		if (check_explicit_path(path, cmd->args[0], prompt, cmd))
 			return (1);
 	}
 	else
 	{
-		if (check_directory_in_path(path, cmd->args[0], prompt))
+		if (check_directory_in_path(path, cmd->args[0], prompt, cmd))
 			return (1);
 	}
 	return (0);
@@ -56,20 +56,20 @@ void	spawn_and_wait(t_cmd *cmd, t_prompt *prompt, char *path)
 	pid_t	pid;
 	int		status;
 
-	if_not_int((pid = fork()) != -1, "fork", prompt);
+	if_not_int((pid = fork()) != -1, "fork", prompt, cmd);
 	if (pid == 0)
 	{
 		setup_redirections(cmd);
-		execve(path, cmd->args, prompt->env);
-		handle_exec_error(cmd->args[0]);
+		cmd->exit_code = execve(path, cmd->args, prompt->env);
+		handle_exec_error(cmd->args[0], cmd);
 	}
 	else
 	{
 		waitpid(pid, &status, 0);
 		if (WIFEXITED(status))
-			prompt->exit_code = WEXITSTATUS(status);
+			cmd->exit_code = WEXITSTATUS(status);
 		else if (WIFSIGNALED(status))
-			prompt->exit_code = 128 + WTERMSIG(status);
+			cmd->exit_code = 128 + WTERMSIG(status);
 	}
 }
 

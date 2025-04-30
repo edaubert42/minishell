@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_files.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 19:39:51 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/29 14:52:25 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:58:44 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	open_infile(t_file *f)
+void	open_infile(t_file *f, t_cmd *cmd)
 {
 	if (f->fd > 0 && f->fd != STDIN_FILENO)
 	{
@@ -22,12 +22,12 @@ void	open_infile(t_file *f)
 	f->fd = open(f->name, O_RDONLY);
 	if (f->fd < 0)
 	{
-		report_error(f->name, NULL);
+		report_error(f->name, NULL, cmd);
 		f->fd = -1;
 	}
 }
 
-void	open_outfile(t_file *f, int append_mode)
+void	open_outfile(t_file *f, int append_mode, t_cmd *cmd)
 {
 	int	flags;
 
@@ -43,7 +43,7 @@ void	open_outfile(t_file *f, int append_mode)
 	f->fd = open(f->name, flags, 0644);
 	if (f->fd < 0)
 	{
-		report_error(f->name, NULL);
+		report_error(f->name, NULL, cmd);
 		f->fd = -1;
 	}
 }
@@ -54,8 +54,7 @@ void	close_file(t_file *f)
 		return ;
 	if (f->fd >= 0 && f->fd != STDOUT_FILENO && f->fd != STDIN_FILENO)
 	{
-		if (close(f->fd) == -1)
-			perror("Error: close failed");
+		close(f->fd);
 		f->fd = -1;
 	}
 }

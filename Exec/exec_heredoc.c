@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/29 15:59:45 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:20:20 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	else
 	{	
 		prompt->heredoc_interrupted = 1;
+		cur_cmd->exit_code = 130;
 		prompt->exit_code = 130;
 		g_signal = 0;
 	}

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 11:19:15 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 17:10:30 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:06:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ void	add_cmd(t_cmd **cmd)
 	new_cmd->cmd_free = 0;
 	new_cmd->infile.fd = -1;
 	new_cmd->outfile.fd = -1;
+	new_cmd->exit_code = 0;
+	new_cmd->executed = 0;
 	new_cmd->heredoc_delim = NULL;
 	new_cmd->next = NULL;
 	if (!*cmd)

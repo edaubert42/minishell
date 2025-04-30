@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/17 18:01:08 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 11:42:36 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:47:48 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ char	*switch_content(char *token, int start, int end, char *value)
 	return (full_token);
 }
 
-char	*special_char_var(char *token, int i, t_prompt prompt)
+char	*special_char_var(char *token, int i, t_prompt *prompt)
 {
 	char	*new_token;
 	char	*var_value;
@@ -44,9 +44,9 @@ char	*special_char_var(char *token, int i, t_prompt prompt)
 		return (new_token);
 	}
 	else if (token[i + 1] == '$')
-		var_value = ft_itoa(prompt.pid_minishell);
+		var_value = ft_itoa(prompt->pid_minishell);
 	else if (token[i + 1] == '?')
-		var_value = ft_itoa(prompt.exit_code);
+		var_value = ft_itoa(prompt->exit_code);
 	new_token = switch_content(token, i, i + 2, var_value);
 	return (new_token);
 }
@@ -99,7 +99,7 @@ char	*replace_by_var(char *token, int *i, t_prompt *prompt)
 		|| (!ft_strncmp(&token[*i + 1], "UID", 3)
 			&& !ft_isalnum(token[*i + 4])))
 	{
-		new_token = special_char_var(token, *i, *prompt);
+		new_token = special_char_var(token, *i, prompt);
 		*i = *i + 1;
 		return (new_token);
 	}

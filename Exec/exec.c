@@ -6,11 +6,30 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 16:26:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 19:03:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+void	exit_code(t_prompt *prompt)
+{
+	t_cmd	*cur_cmd;
+	t_cmd	*last_executed;
+
+	last_executed = NULL;
+	if (!prompt->cmd)
+		return ;
+	cur_cmd = prompt->cmd;
+	while (cur_cmd)
+	{
+		if (!cur_cmd->executed || !last_executed)
+			last_executed = cur_cmd;
+		cur_cmd = cur_cmd->next;
+	}
+	if (last_executed)
+		prompt->exit_code = last_executed->exit_code;
+}
 
 void	execute(t_prompt *prompt)
 {
@@ -29,8 +48,9 @@ void	execute(t_prompt *prompt)
 	else if (prompt->cmd_count > 1)
 	{
 		prompt->pipes = create_pipes(prompt->cmd_count - 1);
-		prompt->exit_code = pipe_cmds(prompt);
+		pipe_cmds(prompt);
 		free_pipes(prompt->pipes, prompt->cmd_count - 1);
 	}
+	exit_code(prompt);
 	setup_interactive_signals();
 }

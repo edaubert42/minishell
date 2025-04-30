@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 18:28:35 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:46:20 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,24 @@ typedef struct s_cmd	t_cmd;
 typedef struct s_file	t_file;
 
 // exec_cmd.c
-void	child_exec(t_cmd *cmd, t_prompt *prompt, \
-		int in_fd, int out_fd, int pipe_fd[2]);
+void	child_exec(t_cmd *cmd, t_prompt *prompt, int pipe_fd[2]);
 int		pipe_cmds(t_prompt *prompt);
 int		clean_wait(t_cmd *head, int count);
 int		cmd_len(t_prompt *prompt);
 
 // exec_external.c
-void	handle_exec_error(const char *cmd_name);
+void	handle_exec_error(const char *cmd_name, t_cmd *cmd);
 void	exec_external(t_cmd *cmd, t_prompt *prompt);
 int		is_explicit_path(const char *name);
 void	setup_redirections(t_cmd *cmd);
 int		check_explicit_path(const char *path, \
-		const char *name, t_prompt *prompt);
+		const char *name, t_prompt *prompt, t_cmd *cmd);
 int		check_directory_in_path(const char *path, \
-		const char *name, t_prompt *prompt);
+		const char *name, t_prompt *prompt, t_cmd *cmd);
 
 // exec_files.c
-void	open_infile(t_file *f);
-void	open_outfile(t_file *f, int append_mode);
+void	open_infile(t_file *f, t_cmd *cmd);
+void	open_outfile(t_file *f, int append_mode, t_cmd *cmd);
 void	close_file(t_file *f);
 
 // exec_heredoc.c
@@ -57,10 +56,10 @@ int		pipe_cmds(t_prompt *prompt);
 
 // exec_utils.c
 void	if_not(void *ptr, t_cmd *cmd, char *msg);
-void	if_not_int(int status, const char *what, t_prompt *prompt);
+void	if_not_int(int status, const char *what, t_prompt *prompt, t_cmd *cmd);
 void	exit_error(t_cmd *cmd, char *msg);
-int		report_error(const char *what, t_prompt *prompt);
-void	report_cmd_not_found(const char *cmd, t_prompt *prompt);
+int		report_error(const char *what, t_prompt *prompt, t_cmd *cmd);
+void	report_cmd_not_found(const char *cmd, t_prompt *prompt, t_cmd *cur_cmd);
 
 // exec.c
 void	execute(t_prompt *prompt);

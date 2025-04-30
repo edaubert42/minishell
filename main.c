@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:36:07 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 16:34:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 14:12:47 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,6 @@ int	main(int ac, char **av, char **env)
 	init_prompt(&prompt, ac, av, env);
 	while (prompt.running)
 	{
-		if (prompt.input)
-			try_free(prompt.input);
 		prompt.input = readline("minishell> ");
 		if (g_signal == SIGINT)
 			prompt.exit_code = 128 + SIGINT;
@@ -83,6 +81,7 @@ int	main(int ac, char **av, char **env)
 		execute(&prompt);
 		if (ft_strncmp(prompt.input, "exit", 5) == 0)
 			prompt.running = 0;
+		try_free(prompt.input);
 	}
 	rl_clear_history();
 	free_all(&prompt, NULL);

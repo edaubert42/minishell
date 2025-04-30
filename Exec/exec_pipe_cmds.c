@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe_cmds.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 15:46:57 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 18:07:25 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/30 17:50:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,10 @@ void	compute_fds(t_cmd *current, t_prompt *prompt, int index)
 void	process_child(t_cmd *current, t_prompt *prompt, int *pipe_fd)
 {
 	if (current->infile.name && !current->file_error)
-		open_infile(&current->infile);
+		open_infile(&current->infile, current);
 	if (current->outfile.name && !current->file_error)
-		open_outfile(&current->outfile, current->append_mode);
-	child_exec(current, prompt, current->infile.fd,
-		current->outfile.fd, pipe_fd);
+		open_outfile(&current->outfile, current->append_mode, current);
+	child_exec(current, prompt, pipe_fd);
 }
 
 void	cleanup_fds(t_cmd *current)

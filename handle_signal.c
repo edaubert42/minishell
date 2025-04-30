@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 16:26:04 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/29 19:41:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ void	sigint_heredoc_handler(int sig)
 {
 	(void)sig;
 	g_signal = SIGINT;
-	delete_here_doc();
 	ft_putstr_fd("\n", STDOUT_FILENO);
 	rl_done = 1;
 }

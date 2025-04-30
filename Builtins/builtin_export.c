@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_export.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 11:38:13 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/27 18:41:54 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/04/30 14:51:53 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	builtin_export(t_cmd *cmd, char ***env, t_prompt *prompt)
 	if (!cmd->args[1])
 	{
 		print_sorted_tab(*env);
-		return (prompt->exit_code = 0);
+		return (cmd->exit_code = 0);
 	}
 	i = 0;
 	while (cmd->args[++i])
@@ -117,6 +117,6 @@ int	builtin_export(t_cmd *cmd, char ***env, t_prompt *prompt)
 			add_var(cmd->args[i], env);
 	}
 	if (error == 1)
-		prompt->exit_code = 1;
+		cmd->exit_code = 1;
 	return (0);
 }

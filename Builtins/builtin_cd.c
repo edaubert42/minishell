@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 11:34:00 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 13:02:36 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:48:35 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,26 +63,24 @@ int	builtin_cd(t_cmd *cmd, char **env, t_prompt *prompt)
 {
 	char	*path;
 
+	(void)prompt;
 	if (!cmd->args[1])
 	{
 		path = getenv("HOME");
 		if (!path)
 		{
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-			return (prompt->exit_code = 1);
+			return (cmd->exit_code = 1);
 		}
 	}
 	else if (has_spaces(cmd->args[1]) || cmd->args[2])
-	{
-		error_too_many_arg();
-		return (prompt->exit_code = 1);
-	}
+		return (error_too_many_arg(), cmd->exit_code = 1);
 	else
 		path = cmd->args[1];
 	if (chdir(path) == -1)
 	{
 		error_no_file_folder(path);
-		return (prompt->exit_code = 1);
+		return (cmd->exit_code = 1);
 	}
 	update_pwd(env);
 	return (0);

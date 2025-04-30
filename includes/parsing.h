@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 17:22:52 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 18:07:19 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:22:56 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	delete_here_doc(void);
 void	handle_var(t_token **token, t_prompt *prompt);
 char	*handle_var_heredoc(char *line, t_prompt *prompt);
 char	*switch_content(char *token, int start, int end, char *value);
-char	*special_char_var(char *token, int i, t_prompt prompt);
+char	*special_char_var(char *token, int i, t_prompt *prompt);
 char	*get_var_value(char *var_name, char **env);
 int		find_var_end(char *token, int start);
 char	*replace_by_var(char *token, int *i, t_prompt *prompt);
@@ -128,5 +128,7 @@ int		open_right_mode(char *file, int append_mode);
 int		try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt);
 int		try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt);
 void	open_files(t_prompt *prompt, t_token *token);
+void	print_list(t_token *tokens);
+void	print_cmd(t_cmd *cmd);
 
 #endif

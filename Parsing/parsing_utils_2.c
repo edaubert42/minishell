@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 15:36:01 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/28 16:21:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 19:09:52 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,6 +138,8 @@ void	print_cmd(t_cmd *cmd)
 		printf("infile effectif : %s\n", cur->infile.name);
 		printf("outfile effectif : %s\n", cur->outfile.name);
 		printf("Append mode : %d\n\n", cur->append_mode);
+		printf("exit code : %d\n", cur->exit_code);
+		printf("executed : %d\n", cur->executed);
 		cur = cur->next;
 	}
 }

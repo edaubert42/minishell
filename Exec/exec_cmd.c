@@ -3,35 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbensimo <jbensimo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/29 15:53:21 by jbensimo         ###   ########.fr       */
+/*   Updated: 2025/04/30 17:50:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
 
-void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd[2])
+void	error_msg_cmd(t_cmd *cmd, t_prompt *prompt)
 {
-	int	k;
+	cmd->exit_code = 127;
+	prompt->exit_code = 127;
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd(cmd->args[0], STDERR_FILENO);
+	ft_putstr_fd(": command not found\n", STDERR_FILENO);
+	exit_error(cmd, "Error: execve failed\n");
+}
 
-	if (cmd->infile.fd != -1)
-		in_fd = cmd->infile.fd;
-	if (cmd->outfile.fd != -1)
-		out_fd = cmd->outfile.fd;
-	if (in_fd >= 0 && in_fd != STDIN_FILENO)
+void	redir_child_exec(t_cmd *cmd, int *pipe_fd)
+{
+	if (cmd->infile.fd >= 0 && cmd->infile.fd != STDIN_FILENO)
 	{
-		if (dup2(in_fd, STDIN_FILENO) == -1)
+		if (dup2(cmd->infile.fd, STDIN_FILENO) == -1)
 			exit_error(cmd, "Error: dup2 in_fd failed\n");
-		if (close(in_fd) == -1)
+		if (close(cmd->infile.fd) == -1)
 			exit_error(cmd, "Error: close in_fd\n");
 	}
-	if (out_fd >= 0 && out_fd != STDOUT_FILENO)
+	if (cmd->outfile.fd >= 0 && cmd->outfile.fd != STDOUT_FILENO)
 	{
-		if (dup2(out_fd, STDOUT_FILENO) == -1)
+		if (dup2(cmd->outfile.fd, STDOUT_FILENO) == -1)
 			exit_error(cmd, "Error: dup2 out_fd failed\n");
-		if (close(out_fd) == -1)
+		if (close(cmd->outfile.fd) == -1)
 			exit_error(cmd, "Error: close out_fd\n");
 	}
 	if (pipe_fd)
@@ -41,6 +45,14 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 		if (pipe_fd[1] >= 0)
 			close(pipe_fd[1]);
 	}
+}
+
+void	child_exec(t_cmd *cmd, t_prompt *prompt, int pipe_fd[2])
+{
+	int	k;
+
+	redir_child_exec(cmd, pipe_fd);
+	close_pipes(prompt->pipes, prompt->cmd_count - 1);
 	if (cmd->file_error)
 		exit(1);
 	if (cmd->args)
@@ -58,14 +70,10 @@ void	child_exec(t_cmd *cmd, t_prompt *prompt, int in_fd, int out_fd, int pipe_fd
 	{
 		ft_putstr_fd("minishell: Command not found\n", 2);
 		ft_putendl_fd(cmd->args[0], 2);
-		exit(prompt->exit_code = 1);
+		exit(cmd->exit_code = 1);
 	}
 	execve(cmd->final_path, cmd->args, prompt->env);
-	prompt->exit_code = 127;
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(cmd->args[0], STDERR_FILENO);
-	ft_putstr_fd(": command not found\n", STDERR_FILENO);
-	exit_error(cmd, "Error: execve failed\n");
+	error_msg_cmd(cmd, prompt);
 }
 
 int	clean_wait(t_cmd *head, int count)
@@ -74,7 +82,7 @@ int	clean_wait(t_cmd *head, int count)
 	int		i;
 	int		status;
 	int		last_status;
-	
+
 	cur = head;
 	i = 0;
 	last_status = 0;
@@ -87,7 +95,11 @@ int	clean_wait(t_cmd *head, int count)
 	}
 	while (wait(&status) > 0)
 		last_status = status;
-	return (WEXITSTATUS(last_status));
+	cur = head;
+	while (cur->next)
+		cur = cur->next;
+	cur->exit_code = WEXITSTATUS(last_status);
+	return (cur->exit_code);
 }
 
 int	cmd_len(t_prompt *prompt)

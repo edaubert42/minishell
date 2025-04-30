@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/28 13:02:46 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/04/30 17:36:24 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,9 @@ void	exec_builtin(t_prompt *prompt)
 	save_out = dup(STDOUT_FILENO);
 	cmd = prompt->cmd;
 	if (cmd->infile.name)
-		open_infile(&cmd->infile);
+		open_infile(&cmd->infile, prompt->cmd);
 	if (cmd->outfile.name)
-		open_outfile(&cmd->outfile, cmd->append_mode);
+		open_outfile(&cmd->outfile, cmd->append_mode, prompt->cmd);
 	if (cmd->infile.fd != -1)
 		dup2(cmd->infile.fd, STDIN_FILENO);
 	if (cmd->outfile.fd != -1)
