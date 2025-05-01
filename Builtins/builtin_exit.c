@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 17:41:25 by edaubert          #+#    #+#             */
-/*   Updated: 2025/05/01 17:05:02 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 22:00:13 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	builtin_exit(t_cmd *cmd, t_prompt *prompt)
 	{
 		error_numeric_arg(cmd->args[1]);
 		free_all(prompt, NULL);
-		exit(255);
+		exit(2);
 	}
 	if (cmd->args[2])
 	{

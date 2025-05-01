@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/05/01 21:42:38 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 21:57:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,5 +112,7 @@ void	free_all(t_prompt *prompt, char *error_msg)
 		free(prompt->pids);
 	if (error_msg)
 		ft_putstr_fd(error_msg, STDERR_FILENO);
+	prompt->input = NULL;
+	prompt->cmd = NULL;
 	prompt = NULL;
 }
