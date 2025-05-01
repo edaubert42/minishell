@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:54:18 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 17:50:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 19:51:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ int	clean_wait(t_cmd *head, int count)
 	int		status;
 	int		last_status;
 
+	status = 0;
 	cur = head;
 	i = 0;
 	last_status = 0;

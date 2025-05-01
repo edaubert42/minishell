@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 14:50:02 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 18:50:38 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 17:07:26 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,16 @@ void	file_error(char *file, t_prompt *prompt)
 		ft_putstr_fd("minishell: permission denied: ", STDERR_FILENO);
 	ft_putstr_fd(file, STDERR_FILENO);
 	ft_putchar_fd('\n', STDERR_FILENO);
+}
+
+void	close_all_fd(void)
+{
+	int	i;
+
+	i = 3;
+	while (i < 200)
+	{	
+		close(i);
+		i++;
+	}
 }

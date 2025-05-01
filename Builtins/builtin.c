@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 17:45:56 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 17:36:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 18:49:18 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	dispatch_builtin(t_prompt *prompt, t_cmd *cmd)
 	else if (ft_strcmp(cmd->args[0], "unset") == 0)
 		builtin_unset(cmd, &prompt->env, prompt);
 	else if (ft_strcmp(cmd->args[0], "env") == 0)
-		builtin_env(prompt->env, prompt);
+		builtin_env(prompt->env, cmd);
 	else if (ft_strcmp(cmd->args[0], "exit") == 0)
 		builtin_exit(cmd, prompt);
 }

@@ -6,11 +6,25 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 19:03:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:04:00 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/minishell.h"
+
+int	only_spaces_tab(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] != ' ' && str[i] != '\t')
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 void	exit_code(t_prompt *prompt)
 {
@@ -18,7 +32,7 @@ void	exit_code(t_prompt *prompt)
 	t_cmd	*last_executed;
 
 	last_executed = NULL;
-	if (!prompt->cmd)
+	if (!prompt->cmd || !prompt->cmd->args)
 		return ;
 	cur_cmd = prompt->cmd;
 	while (cur_cmd)
@@ -51,6 +65,7 @@ void	execute(t_prompt *prompt)
 		pipe_cmds(prompt);
 		free_pipes(prompt->pipes, prompt->cmd_count - 1);
 	}
+	close_all_fd();
 	exit_code(prompt);
 	setup_interactive_signals();
 }

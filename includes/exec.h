@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:12:50 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 15:46:20 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 19:58:14 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,10 @@ void	if_not_int(int status, const char *what, t_prompt *prompt, t_cmd *cmd);
 void	exit_error(t_cmd *cmd, char *msg);
 int		report_error(const char *what, t_prompt *prompt, t_cmd *cmd);
 void	report_cmd_not_found(const char *cmd, t_prompt *prompt, t_cmd *cur_cmd);
+void	close_all_fd(void);
 
 // exec.c
 void	execute(t_prompt *prompt);
+int		only_spaces_tab(char *str);
 
 #endif

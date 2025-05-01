@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 15:36:01 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/30 19:09:52 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 21:43:04 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,6 @@ int	is_not_file(int type)
 		return (0);
 	return (1);
 }
-
 /*
 void	print_list(t_token *tokens)
 {

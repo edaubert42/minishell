@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 15:46:57 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 17:50:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 16:37:58 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ int	pipe_cmds(t_prompt *prompt)
 		current = current->next;
 		i++;
 	}
+	close_all_fd();
 	close_pipes(prompt->pipes, prompt->cmd_count - 1);
 	return (clean_wait(prompt->cmd, prompt->cmd_count));
 }

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 16:51:36 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 11:59:49 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 21:42:38 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,11 @@ void	free_tab(char **tab)
 	if (!tab)
 		return ;
 	while (tab[i])
-		free(tab[i++]);
+	{	
+		free(tab[i]);
+		tab[i] = NULL;
+		i++;
+	}
 	free(tab);
 }
 

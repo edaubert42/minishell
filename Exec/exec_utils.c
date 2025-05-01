@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 09:59:46 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 15:42:13 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 21:43:23 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,9 @@ void	if_not_int(int status, const char *what, t_prompt *prompt, t_cmd *cmd)
 
 void	exit_error(t_cmd *cmd, char *msg)
 {
+	(void)cmd;
 	if (msg)
 		ft_putstr_fd(msg, STDERR_FILENO);
-	if (cmd && cmd->cmd_free == 0)
-	{
-		free_cmd(cmd);
-		cmd->cmd_free = 1;
-		free(cmd);
-	}
 	exit(EXIT_FAILURE);
 }
 
@@ -69,3 +64,11 @@ void	report_cmd_not_found(const char *cmd, t_prompt *prompt, t_cmd *cur_cmd)
 	if (prompt)
 		cur_cmd->exit_code = 127;
 }
+
+//dans exit_error apres putstr
+	// if (cmd && cmd->cmd_free == 0)
+	// {
+	// 	cmd->cmd_free = 1;
+	// 	free_cmd(cmd);
+	// 	free(cmd);
+	// }

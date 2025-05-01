@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 18:29:59 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/30 19:07:21 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 18:03:49 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		i++;
 	if (!ft_strcmp(cmd->output_file[i], file))
 	{
+		if (cmd->outfile.fd > 0 && cmd->outfile.fd != STDOUT_FILENO)
+			close(cmd->outfile.fd);
 		fd = open_right_mode(cmd->output_file[i], cmd->append_mode);
 		if (fd == -1)
 		{
@@ -42,11 +44,9 @@ int	try_open_output_files(t_cmd *cmd, char *file, t_prompt *prompt)
 			cmd->file_error = 2;
 			return (cmd->exit_code = 1);
 		}
-		if (fd >= 0 && fd != STDOUT_FILENO)
-			close(fd);
 		else
 		{
-			cmd->outfile.name = ft_strdup(cmd->output_file[i]);
+			cmd->outfile.name = cmd->output_file[i];
 			cmd->outfile.fd = fd;
 		}
 	}
@@ -63,6 +63,8 @@ int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 		i++;
 	if (!ft_strcmp(cmd->input_file[i], file))
 	{
+		if (cmd->infile.fd > 0 && cmd->infile.fd != STDIN_FILENO)
+			close(cmd->infile.fd);
 		fd = open(cmd->input_file[i], O_RDONLY);
 		if (fd == -1)
 		{
@@ -71,15 +73,13 @@ int	try_open_input_files(t_cmd *cmd, char *file, t_prompt *prompt)
 			cmd->executed = -1;
 			return (cmd->exit_code = 1);
 		}
-		if (cmd->input_file[i + 1])
-			close(fd);
 		else
 		{
-			cmd->infile.name = ft_strdup(cmd->input_file[i]);
+			cmd->infile.name = cmd->input_file[i];
 			cmd->infile.fd = fd;
 		}
 	}
-	return (0);
+	return (close(cmd->infile.fd), 0);
 }
 
 void	open_files(t_prompt *prompt, t_token *token)

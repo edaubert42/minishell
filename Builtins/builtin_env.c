@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 18:44:38 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/30 19:42:18 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 18:48:50 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	**dup_env(char **env)
 	return (new_env);
 }
 
-int	builtin_env(char **env, t_prompt *prompt)
+int	builtin_env(char **env, t_cmd *cmd)
 {
 	int	i;
 
@@ -62,6 +62,6 @@ int	builtin_env(char **env, t_prompt *prompt)
 			printf("%s\n", env[i]);
 		i++;
 	}
-	prompt->exit_code = 0;
+	cmd->exit_code = 0;
 	return (1);
 }

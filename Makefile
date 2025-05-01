@@ -6,7 +6,7 @@
 #    By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/21 10:12:21 by jbensimo          #+#    #+#              #
-#    Updated: 2025/04/29 18:40:59 by edaubert         ###   ########.fr        #
+#    Updated: 2025/05/01 21:31:14 by edaubert         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,7 @@ SRCS	= 	main.c handle_signal.c \
 			Parsing/parsing_free_2.c \
 			Parsing/parsing_tokenization_args.c \
 			Parsing/parsing_tokenization_quotes.c \
+			Parsing/parsing_tokenization_quotes_2.c \
 			Parsing/parsing_tokenization_operators.c \
 			Parsing/parsing_tokenization_operators_2.c \
 			Parsing/parsing_utils.c \

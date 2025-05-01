@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 15:13:48 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 16:09:40 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/01 19:52:21 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	spawn_and_wait(t_cmd *cmd, t_prompt *prompt, char *path)
 	pid_t	pid;
 	int		status;
 
+	status = 0;
 	if_not_int((pid = fork()) != -1, "fork", prompt, cmd);
 	if (pid == 0)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: YonathanetSarah <YonathanetSarah@studen    +#+  +:+       +#+        */
+/*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:04:45 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/27 19:02:18 by YonathanetS      ###   ########.fr       */
+/*   Updated: 2025/05/01 18:48:57 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int		builtin_echo(t_cmd *cmd, t_prompt *prompt);
 // builtin_env.c
 int		var_is_here(char *var, char **env);
 char	**dup_env(char **env);
-int		builtin_env(char **env, t_prompt *prompt);
+int		builtin_env(char **env, t_cmd *cmd);
 
 // builtin_exit.c
 void	error_numeric_arg(char *str);
