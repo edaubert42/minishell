@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/05/02 11:08:39 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:29:37 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ void	setup_heredoc_signals(void)
 	sa.sa_flags = 0;
 	sigaction(SIGINT, &sa, NULL);
 	sa.sa_handler = SIG_IGN;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
 	sigaction(SIGQUIT, &sa, NULL);
 }
 
@@ -34,9 +36,11 @@ int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (1);
-	while (!prompt->heredoc_interrupted)
+	rl_catch_signals = 0;
+	while (1)
 	{
-		rl_catch_signals = 0;
+		if (g_signal == SIGINT)
+			break ;
 		line = readline("> ");
 		if (!line)
 			return (setup_interactive_signals(), close(fd), 1);
