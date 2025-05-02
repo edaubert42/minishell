@@ -6,11 +6,12 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/05/02 11:29:37 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 12:23:39 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include "termios.h"
 
 void	setup_heredoc_signals(void)
 {
@@ -36,15 +37,13 @@ int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (1);
-	rl_catch_signals = 0;
 	while (1)
 	{
-		if (g_signal == SIGINT)
-			break ;
 		line = readline("> ");
-		if (!line)
-			return (setup_interactive_signals(), close(fd), 1);
-		if (ft_strcmp(line, delimiter) == 0 || g_signal == SIGINT)
+		if (!line || g_signal == SIGINT)
+			return (try_free(line), line = NULL,
+				setup_interactive_signals(), close(fd), 1);
+		if (ft_strcmp(line, delimiter) == 0)
 		{
 			free(line);
 			line = NULL;
@@ -87,7 +86,6 @@ void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	}
 	else
 	{	
-		g_signal = 0;
 		prompt->heredoc_interrupted = 1;
 		cur_cmd->exit_code = 130;
 		prompt->exit_code = 130;
