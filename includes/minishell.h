@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 11:06:49 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/04/30 17:58:15 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:08:55 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 # include <limits.h>
 # include <errno.h>
 # include <dirent.h>
+# include <sys/ioctl.h>
 # include "parsing.h"
 # include "exec.h"
 # include "builtin.h"

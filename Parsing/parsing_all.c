@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 16:32:03 by edaubert          #+#    #+#             */
-/*   Updated: 2025/05/01 21:45:43 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 10:59:57 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,10 @@ int	parse_input(t_prompt *prompt)
 	free_tokens(token);
 	if (prompt->heredoc_interrupted)
 	{
+		try_free(prompt->input);
+		prompt->input = NULL;
 		prompt->heredoc_interrupted = 0;
-		return (rl_on_new_line(), rl_replace_line("", 0), 1);
+		return (1);//rl_on_new_line(), rl_replace_line("", 0), 1);
 	}
 	return (0);
 }

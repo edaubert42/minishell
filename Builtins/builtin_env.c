@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 18:44:38 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/05/01 18:48:50 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 09:48:34 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@ int	var_is_here(char *var, char **env)
 	pos = find_pos_equal(var);
 	while (env[i])
 	{
-		if (ft_strncmp(var, env[i], pos) == 0 && env[i][pos] == '=')
+		if (ft_strncmp(var, env[i], pos) == 0
+			&& (env[i][pos] == '=' || env[i][pos] == '\0'))
 			return (1);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 19:39:53 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/05/01 20:04:00 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 09:58:07 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,11 @@ int	only_spaces_tab(char *str)
 	int	i;
 
 	i = 0;
-	while (str[i])
-	{
-		if (str[i] != ' ' && str[i] != '\t')
-			return (0);
+	while (str[i] && (str[i] == ' ' || str[i] == '\t'))
 		i++;
-	}
-	return (1);
+	if (str[i] == '\0')
+		return (1);
+	return (0);
 }
 
 void	exit_code(t_prompt *prompt)

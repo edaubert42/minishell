@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:21:05 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 19:41:24 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:07:45 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,19 @@ void	setup_execution_signals(void)
 
 void	sigint_heredoc_handler(int sig)
 {
-	(void)sig;
-	g_signal = SIGINT;
-	ft_putstr_fd("\n", STDOUT_FILENO);
-	rl_done = 1;
+	g_signal = sig;
+	write(STDOUT_FILENO, "^C\n", 3);     // Affiche ^C comme un terminal
+	rl_replace_line("", 0);             // Vide la ligne en cours
+	rl_done = 1;    
+	// if (g_signal == SIGINT)
+	// {	
+	// 	ft_putstr_fd("\n", STDOUT_FILENO);
+	// 	rl_done = 1;
+	// 	close_all_fd();
+	// }
+	// if (g_signal == SIGABRT)
+	// {
+	// 	ft_putstr_fd("\n", STDOUT_FILENO);
+	// 	close_all_fd();
+	// }
 }

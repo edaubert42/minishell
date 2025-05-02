@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 22:16:59 by YonathanetS       #+#    #+#             */
-/*   Updated: 2025/04/30 15:20:20 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:08:39 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,16 @@ int	create_heredoc(char *delimiter, char *filename, t_prompt *prompt)
 	fd = open(filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (1);
-	while (1)
+	while (!prompt->heredoc_interrupted)
 	{
+		rl_catch_signals = 0;
 		line = readline("> ");
-		if (!line || g_signal == SIGINT)
-			return (setup_interactive_signals(), try_free(line), close(fd), 1);
-		if (ft_strcmp(line, delimiter) == 0)
+		if (!line)
+			return (setup_interactive_signals(), close(fd), 1);
+		if (ft_strcmp(line, delimiter) == 0 || g_signal == SIGINT)
 		{
 			free(line);
+			line = NULL;
 			break ;
 		}
 		line = handle_var_heredoc(line, prompt);
@@ -81,10 +83,10 @@ void	start_heredoc(t_token *cur, t_cmd *cur_cmd, t_prompt *prompt)
 	}
 	else
 	{	
+		g_signal = 0;
 		prompt->heredoc_interrupted = 1;
 		cur_cmd->exit_code = 130;
 		prompt->exit_code = 130;
-		g_signal = 0;
 	}
 	free(tmp_name);
 }

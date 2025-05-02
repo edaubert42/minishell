@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 12:27:28 by edaubert          #+#    #+#             */
-/*   Updated: 2025/04/29 18:06:14 by edaubert         ###   ########.fr       */
+/*   Updated: 2025/05/02 10:18:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,21 +42,20 @@ int	check_unclosed_quotes(t_prompt *prompt)
 	while (prompt->input[++i])
 	{
 		if (!quote && (prompt->input[i] == '"' || prompt->input[i] == '\''))
-			quote = prompt->input[i];
-		while (prompt->input[i] && prompt->input[i] != quote)
-			i++;
-		if (!prompt->input[i])
-			break ;
-		if (prompt->input[i] == quote)
+		{	
+			quote = prompt->input[i++];
+			while (prompt->input[i] && prompt->input[i] != quote)
+				i++;
+			if (!prompt->input[i])
+				break ;
 			quote = 0;
+		}
 	}
 	if (quote)
 	{
 		ft_putstr_fd("minishell: syntax error: ", STDERR_FILENO);
 		ft_putstr_fd("unclosed quote\n", STDERR_FILENO);
-		add_history(prompt->input);
-		prompt->exit_code = 2;
-		return (-1);
+		return (prompt->exit_code = 2, -1);
 	}
 	return (0);
 }
