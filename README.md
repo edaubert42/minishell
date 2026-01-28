@@ -90,6 +90,13 @@ make          # builds libft/libft.a, then ./minishell
 
 Other targets: `make clean` removes the objects, `make fclean` also removes `minishell` and `libft/libft.a`, `make re` rebuilds everything. The build uses `-Wall -Wextra -Werror` and links `-lreadline -lcurses`. The Makefile also adds the Homebrew readline path (`/opt/homebrew/opt/readline`), which is harmless on Linux.
 
+Without readline installed, use Docker instead:
+
+```bash
+docker build -t minishell .
+docker run --rm -it minishell
+```
+
 `./minishell` takes no argument and needs a non-empty environment, otherwise it prints a message and exits with 1.
 
 ## Usage examples
