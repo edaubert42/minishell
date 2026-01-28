@@ -28,3 +28,10 @@ test
 infile
 outfile
 infile_big
+
+# Fichiers heredoc temporaires
+.heredoc_*
+
+# Fichiers de test
+out
+readline.supp

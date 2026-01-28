@@ -6,7 +6,7 @@
 /*   By: edaubert <edaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 14:50:02 by jbensimo          #+#    #+#             */
-/*   Updated: 2025/05/01 17:07:26 by edaubert         ###   ########.fr       */
+/*   Updated: 2026/01/28 12:00:54 by edaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	close_all_fd(void)
 	int	i;
 
 	i = 3;
-	while (i < 200)
+	while (i < 1024)
 	{	
 		close(i);
 		i++;
