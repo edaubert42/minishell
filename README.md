@@ -15,6 +15,11 @@ This is a heredoc
 minishell> exit
 ```
 
+## My part
+
+- The parsing: tokenisation, quotes, variable expansion, the command list and the syntax checks (`Parsing/`).
+- Signal handling (`handle_signal.c`), and work on the builtins `echo`, `export` and `exit`.
+
 ## Features
 
 **Builtins.** They run inside the shell process, so `cd` and `export` change the shell itself (see [Execution](#execution)).
